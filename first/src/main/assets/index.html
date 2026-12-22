@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>첫째 낚시학습</title>
+  <style>
+    /*
+     * 3가지 사물/공간 후보:
+     * 1. 바닷가 공부방과 낚시 부두: 하늘바다빛(#E6F6FF) 배경 위에서 오늘의 모험(한글·영어·숫자·두뇌퍼즐) 표지판을 깨고 부두로 나가 물고기를 낚는 공부방.
+     * 2. 공룡 탐험 지도: 풀빛 잔디 위의 보물섬 지도.
+     * 3. 알록달록 자석 칠판: 교실의 초록 칠판과 자석 글자.
+     *
+     * 선택: [바닷가 공부방과 낚시 부두] — 우아공 스타일의 '오늘의 모험(Day 루틴)'을 아이가 원하는 순서대로 완료하고, 매 챕터마다 낚시 보상을 얻으며 부모 탭에서 진도·문항·보상을 관리한다.
+     */
+    :root {
+      --bg: #E6F6FF;
+      --bg-dot: #CFEBFB;
+      --surface: #FFFFFF;
+      --surface-soft: #F5FBFF;
+      --ink: #172B3A;
+      --ink-muted: #556D80;
+      --border: #C5E2F5;
+      --blue: #0EA5E9;
+      --blue-dark: #0284C7;
+      --green: #10B981;
+      --green-dark: #059669;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --coral: #F43F5E;
+      --coral-dark: #E11D48;
+      --purple: #8B5CF6;
+      --shadow: 0 6px 0 rgba(14, 116, 144, 0.16);
+      --radius: 22px;
+      --font-display: 'Jua', 'Pretendard', sans-serif;
+      --font-body: 'Pretendard', sans-serif;
+      --font-hand: 'Gaegu', 'Jua', sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #10202E;
+        --bg-dot: #172C3E;
+        --surface: #182B3C;
+        --surface-soft: #20364A;
+        --ink: #F0F9FF;
+        --ink-muted: #93B4CC;
+        --border: #2B4861;
+        --shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 2px, transparent 2px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title { font-family: var(--font-display); font-size: 24px; margin: 0; }
+    .brand-sub { font-size: 13px; color: var(--ink-muted); margin: 2px 0 0; }
+
+    .badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+    .pill {
+      min-height: 44px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .chapter-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .chapter-btn {
+      min-height: 62px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      border: 3px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      box-shadow: var(--shadow);
+    }
+    .chapter-btn:active { transform: translateY(3px); }
+    .chapter-btn.active { background: var(--blue); border-color: var(--blue-dark); color: #FFFFFF; }
+    .chapter-btn.done-chap:not(.active) { border-color: var(--green); }
+    .chapter-btn.fishing-btn.unlocked { background: var(--amber); border-color: var(--amber-dark); color: #FFFFFF; }
+    .chapter-meta { font-size: 12px; font-family: var(--font-body); opacity: 0.85; }
+
+    .board {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .step-dots { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .step-dot { width: 24px; height: 10px; border-radius: 999px; background: var(--border); }
+    .step-dot.done { background: var(--green); }
+    .step-dot.current { background: var(--blue); }
+
+    .prompt-card {
+      background: var(--surface-soft);
+      border: 2.5px dashed var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .big-word { font-family: var(--font-display); font-size: 38px; letter-spacing: 3px; }
+    .blank-box {
+      display: inline-block; min-width: 48px; padding: 0 10px; border-radius: 12px;
+      background: rgba(245, 158, 11, 0.2); border: 2.5px dashed var(--amber); color: var(--amber-dark);
+    }
+
+    .count-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 380px; }
+    .count-item { width: 50px; height: 50px; }
+
+    .options-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; max-width: 460px; margin: 0 auto; }
+    .opt-btn {
+      min-height: 74px; border-radius: 18px; border: 3px solid var(--border);
+      background: var(--surface); color: var(--ink);
+      font-family: var(--font-display); font-size: 30px;
+      cursor: pointer; box-shadow: var(--shadow);
+    }
+    .opt-btn:active { transform: translateY(3px); }
+    .opt-btn.correct { background: var(--green); border-color: var(--green-dark); color: #FFFFFF; }
+    .opt-btn.wrong { background: var(--coral); border-color: var(--coral-dark); color: #FFFFFF; }
+
+    .canvas-wrap {
+      position: relative; background: #FFFDF7; border: 3px solid var(--border);
+      border-radius: 20px; height: 220px; overflow: hidden; touch-action: none;
+    }
+    @media (prefers-color-scheme: dark) { .canvas-wrap { background: #132535; } }
+    .guide-text {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-hand); font-size: clamp(88px, 22vw, 132px); font-weight: 700;
+      color: rgba(14, 165, 233, 0.22); pointer-events: none; letter-spacing: 6px;
+    }
+    canvas.draw-pad { position: relative; z-index: 2; width: 100%; height: 100%; display: block; touch-action: none; }
+
+    .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-pill {
+      min-height: 48px; padding: 10px 18px; border-radius: 16px; border: 2.5px solid var(--border);
+      background: var(--surface-soft); color: var(--ink); font-family: var(--font-display); font-size: 17px;
+      cursor: pointer; box-shadow: 0 4px 0 rgba(14, 116, 144, 0.14);
+    }
+    .btn-pill.primary { background: var(--green); border-color: var(--green-dark); color: #FFFFFF; }
+    .btn-pill.reward { background: var(--amber); border-color: var(--amber-dark); color: #FFFFFF; font-size: 20px; min-height: 56px; padding: 12px 26px; }
+    .btn-pill.danger { background: var(--coral); border-color: var(--coral-dark); color: #FFFFFF; }
+
+    .feedback { min-height: 36px; text-align: center; font-family: var(--font-display); font-size: 19px; color: var(--green-dark); }
+    @media (prefers-color-scheme: dark) { .feedback { color: #6EE7B7; } }
+
+    .sea-wrap {
+      position: relative; border-radius: 22px; overflow: hidden;
+      border: 3px solid var(--blue-dark);
+      background: linear-gradient(180deg, #BAE6FD 0%, #38BDF8 24%, #0284C7 68%, #0369A1 100%);
+      height: 330px; touch-action: none;
+    }
+    canvas#seaCanvas { width: 100%; height: 100%; display: block; }
+    .fish-dex { display: flex; gap: 8px; flex-wrap: wrap; }
+    .dex-chip { padding: 6px 12px; border-radius: 12px; background: var(--surface-soft); border: 2px solid var(--border); font-family: var(--font-display); font-size: 15px; }
+
+    /* 부모 모드 패널 */
+    .parent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .parent-card {
+      background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .parent-card h3 { font-family: var(--font-display); margin: 0; font-size: 18px; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-chip {
+      min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 2px solid var(--border);
+      background: var(--surface); color: var(--ink); font-family: var(--font-display); font-size: 15px; cursor: pointer;
+    }
+    .mini-chip.on { background: var(--blue); border-color: var(--blue-dark); color: #FFFFFF; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">🦕 첫째 낚시학습 · <span id="dayBadge">Day 1</span></h1>
+        <p class="brand-sub">원하는 순서대로 오늘의 모험을 깨고 낚시하러 가요!</p>
+      </div>
+      <div class="badges">
+        <button class="pill" id="speedBtn">🐢 천천히</button>
+        <div class="pill">🎟️ <span id="ticketCount">0</span>회</div>
+        <div class="pill">🐟 <span id="fishTotal">0</span>마리</div>
+        <button class="pill" id="parentModeBtn">🔒 부모</button>
+      </div>
+    </header>
+
+    <nav class="chapter-grid" id="chapterNav"></nav>
+    <section class="board" id="board"></section>
+  </main>
+
+  <script>
+    const SVGS = {
+      dino: `<svg viewBox="0 0 100 100" fill="none"><path d="M32 76V62C22 60 15 53 16 44C17 34 28 31 37 35L45 22C49 16 58 14 66 18C73 22 74 30 69 36C65 40 60 40 57 45V76H47V64H41V76H32Z" fill="#10B981"/><circle cx="59" cy="24" r="3" fill="#FFF"/><circle cx="60" cy="24" r="1.5" fill="#111"/></svg>`,
+      lion: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="52" r="32" fill="#F59E0B"/><circle cx="50" cy="52" r="22" fill="#FDE68A"/><circle cx="42" cy="49" r="3" fill="#222"/><circle cx="58" cy="49" r="3" fill="#222"/><path d="M43 63C46 67 54 67 57 63" stroke="#222" stroke-width="3" stroke-linecap="round"/></svg>`,
+      bus: `<svg viewBox="0 0 100 100" fill="none"><rect x="12" y="28" width="76" height="42" rx="12" fill="#F59E0B"/><rect x="20" y="36" width="16" height="16" rx="4" fill="#E0F2FE"/><rect x="42" y="36" width="16" height="16" rx="4" fill="#E0F2FE"/><rect x="64" y="36" width="16" height="16" rx="4" fill="#E0F2FE"/><circle cx="30" cy="74" r="9" fill="#334155"/><circle cx="70" cy="74" r="9" fill="#334155"/></svg>`,
+      train: `<svg viewBox="0 0 100 100" fill="none"><rect x="14" y="36" width="72" height="34" rx="10" fill="#0EA5E9"/><rect x="54" y="24" width="26" height="20" rx="6" fill="#0284C7"/><rect x="22" y="22" width="12" height="16" rx="4" fill="#F43F5E"/><circle cx="30" cy="74" r="9" fill="#334155"/><circle cx="52" cy="74" r="9" fill="#334155"/><circle cx="74" cy="74" r="9" fill="#334155"/></svg>`,
+      apple: `<svg viewBox="0 0 100 100" fill="none"><path d="M50 30C42 26 24 30 24 52C24 72 38 82 48 80C50 80 50 80 52 80C62 82 76 72 76 52C76 30 58 26 50 30Z" fill="#F43F5E"/><ellipse cx="60" cy="22" rx="9" ry="5" transform="rotate(-20 60 22)" fill="#10B981"/></svg>`,
+      milk: `<svg viewBox="0 0 100 100" fill="none"><polygon points="34,26 66,26 72,38 28,38" fill="#BAE6FD"/><rect x="28" y="38" width="44" height="44" rx="6" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/><rect x="34" y="50" width="32" height="18" rx="4" fill="#0EA5E9"/></svg>`,
+      dog: `<svg viewBox="0 0 100 100" fill="none"><ellipse cx="26" cy="48" rx="10" ry="20" transform="rotate(15 26 48)" fill="#B45309"/><ellipse cx="74" cy="48" rx="10" ry="20" transform="rotate(-15 74 48)" fill="#B45309"/><circle cx="50" cy="52" r="24" fill="#F59E0B"/><circle cx="42" cy="48" r="3.5" fill="#222"/><circle cx="58" cy="48" r="3.5" fill="#222"/><ellipse cx="50" cy="57" rx="6" ry="4" fill="#222"/></svg>`,
+      cat: `<svg viewBox="0 0 100 100" fill="none"><polygon points="28,44 34,20 48,36" fill="#FB7185"/><polygon points="72,44 66,20 52,36" fill="#FB7185"/><circle cx="50" cy="54" r="24" fill="#FDA4AF"/><circle cx="41" cy="50" r="3.5" fill="#222"/><circle cx="59" cy="50" r="3.5" fill="#222"/></svg>`,
+      grape: `<svg viewBox="0 0 100 100" fill="none"><circle cx="42" cy="42" r="10" fill="#8B5CF6"/><circle cx="58" cy="42" r="10" fill="#8B5CF6"/><circle cx="35" cy="56" r="10" fill="#7C3AED"/><circle cx="50" cy="56" r="10" fill="#8B5CF6"/><circle cx="65" cy="56" r="10" fill="#7C3AED"/><circle cx="50" cy="70" r="10" fill="#6D28D9"/><path d="M50 32V18" stroke="#15803D" stroke-width="4" stroke-linecap="round"/></svg>`,
+      fish: `<svg viewBox="0 0 100 100" fill="none"><ellipse cx="48" cy="50" rx="26" ry="18" fill="#0EA5E9"/><polygon points="70,50 88,36 88,64" fill="#0284C7"/><circle cx="35" cy="46" r="3.5" fill="#FFF"/></svg>`
+    };
+
+    const ALL_QUESTIONS = {
+      hangul: [
+        { type: "quiz", prompt: "공룡의 첫 글자는?", maskBefore: "", maskAfter: "룡", answer: "공", choices: ["공", "사", "기"], svg: SVGS.dino, audio: "audio/dino.mp3" },
+        { type: "trace", prompt: "손가락으로 '사자' 따라 쓰기", word: "사자", svg: SVGS.lion, audio: "audio/lion.mp3" },
+        { type: "quiz", prompt: "버스의 첫 글자는?", maskBefore: "", maskAfter: "스", answer: "버", choices: ["우", "버", "사"], svg: SVGS.bus, audio: "audio/bus.mp3" },
+        { type: "quiz", prompt: "기차의 첫 글자는?", maskBefore: "", maskAfter: "차", answer: "기", choices: ["포", "기", "강"], svg: SVGS.train, audio: "audio/train.mp3" },
+        { type: "trace", prompt: "손가락으로 '우유' 따라 쓰기", word: "우유", svg: SVGS.milk, audio: "audio/milk.mp3" },
+        { type: "quiz", prompt: "사과의 첫 글자는?", maskBefore: "", maskAfter: "과", answer: "사", choices: ["사", "버", "공"], svg: SVGS.apple, audio: "audio/apple_ko.mp3" },
+        { type: "quiz", prompt: "강아지의 첫 글자는?", maskBefore: "", maskAfter: "아지", answer: "강", choices: ["포", "강", "기"], svg: SVGS.dog, audio: "audio/dog.mp3" },
+        { type: "trace", prompt: "손가락으로 '포도' 따라 쓰기", word: "포도", svg: SVGS.grape, audio: "audio/grape.mp3" }
+      ],
+      english: [
+        { type: "quiz", prompt: "Apple(사과)의 첫 알파벳은?", maskBefore: "", maskAfter: "pple", answer: "A", choices: ["A", "B", "C"], svg: SVGS.apple, audio: "audio/apple.mp3" },
+        { type: "trace", prompt: "손가락으로 'B' 따라 쓰기", word: "B", svg: SVGS.bus, audio: "audio/b_bus.mp3" },
+        { type: "quiz", prompt: "Cat(고양이)의 첫 알파벳은?", maskBefore: "", maskAfter: "at", answer: "C", choices: ["D", "A", "C"], svg: SVGS.cat, audio: "audio/cat.mp3" },
+        { type: "quiz", prompt: "Dino(공룡)의 첫 알파벳은?", maskBefore: "", maskAfter: "ino", answer: "D", choices: ["D", "F", "G"], svg: SVGS.dino, audio: "audio/d_dino.mp3" },
+        { type: "trace", prompt: "손가락으로 'F' 따라 쓰기", word: "F", svg: SVGS.fish, audio: "audio/f_fish.mp3" },
+        { type: "quiz", prompt: "Grape(포도)의 첫 알파벳은?", maskBefore: "", maskAfter: "rape", answer: "G", choices: ["E", "G", "L"], svg: SVGS.grape, audio: "audio/g_grape.mp3" },
+        { type: "quiz", prompt: "Lion(사자)의 첫 알파벳은?", maskBefore: "", maskAfter: "ion", answer: "L", choices: ["L", "B", "D"], svg: SVGS.lion, audio: "audio/l_lion.mp3" },
+        { type: "trace", prompt: "손가락으로 'E' 따라 쓰기", word: "E", svg: SVGS.dino, audio: "audio/e_elephant.mp3" }
+      ],
+      number: [
+        { type: "count", prompt: "공룡이 모두 몇 마리일까요?", count: 1, answer: "1", choices: ["1", "2", "3"], svg: SVGS.dino, audio: "audio/one.mp3" },
+        { type: "count", prompt: "버스가 모두 몇 대일까요?", count: 2, answer: "2", choices: ["1", "2", "4"], svg: SVGS.bus, audio: "audio/two.mp3" },
+        { type: "count", prompt: "물고기가 모두 몇 마리일까요?", count: 3, answer: "3", choices: ["2", "3", "4"], svg: SVGS.fish, audio: "audio/three.mp3" },
+        { type: "trace", prompt: "손가락으로 숫자 '4' 따라 쓰기", word: "4", svg: SVGS.apple, audio: "audio/four.mp3" },
+        { type: "trace", prompt: "손가락으로 숫자 '5' 따라 쓰기", word: "5", svg: SVGS.dino, audio: "audio/five.mp3" },
+        { type: "count", prompt: "사과가 모두 몇 개일까요?", count: 6, answer: "6", choices: ["5", "6", "7"], svg: SVGS.apple, audio: "audio/six.mp3" },
+        { type: "count", prompt: "포도가 모두 몇 송이일까요?", count: 7, answer: "7", choices: ["6", "7", "8"], svg: SVGS.grape, audio: "audio/seven.mp3" },
+        { type: "trace", prompt: "손가락으로 숫자 '8' 따라 쓰기", word: "8", svg: SVGS.fish, audio: "audio/eight.mp3" }
+      ],
+      puzzle: [
+        { type: "quiz", prompt: "규칙 찾기! 다음은 누구 차례일까요?", maskBefore: "🦕 🦁 🦕 ", maskAfter: "", answer: "🦁", choices: ["🦁", "🚌", "🍎"], svg: SVGS.lion, audio: "audio/good.mp3" },
+        { type: "quiz", prompt: "규칙 찾기! 빈칸에 들어갈 색깔 모양은?", maskBefore: "🔴 🔵 🔴 ", maskAfter: "", answer: "🔵", choices: ["🟡", "🔵", "🟢"], svg: SVGS.fish, audio: "audio/good.mp3" },
+        { type: "quiz", prompt: "다른 하나를 찾아볼까요?", maskBefore: "🍎 🍇 🍌 ", maskAfter: "", answer: "🚌", choices: ["🚌", "🍊", "🍓"], svg: SVGS.bus, audio: "audio/good.mp3" },
+        { type: "quiz", prompt: "규칙 찾기! 다음 숫자는 무엇일까요?", maskBefore: "1 · 2 · 3 · ", maskAfter: "", answer: "4", choices: ["4", "6", "2"], svg: SVGS.dino, audio: "audio/four.mp3" },
+        { type: "quiz", prompt: "규칙 찾기! 다음은 누구 차례일까요?", maskBefore: "🐟 🐙 🐟 ", maskAfter: "", answer: "🐙", choices: ["🐙", "🦈", "🐢"], svg: SVGS.fish, audio: "audio/good.mp3" },
+        { type: "quiz", prompt: "탈것만 골라 볼까요?", maskBefore: "기차 · 버스 · ", maskAfter: "", answer: "🚗", choices: ["🍎", "🚗", "🐶"], svg: SVGS.train, audio: "audio/good.mp3" }
+      ]
+    };
+
+    const FISH_SPECIES = [
+      { id: "mackerel", name: "고등어", emoji: "🐟", size: 28, speed: 1.5 },
+      { id: "nemo", name: "니모", emoji: "🐠", size: 24, speed: 1.7 },
+      { id: "shark", name: "아기 상어", emoji: "🦈", size: 36, speed: 2.1 },
+      { id: "octopus", name: "문어", emoji: "🐙", size: 26, speed: 1.2 },
+      { id: "turtle", name: "바다거북", emoji: "🐢", size: 30, speed: 1.0 }
+    ];
+
+    const SPEEDS = [
+      { rate: 0.78, label: "🐢 아주 천천히" },
+      { rate: 0.88, label: "🐢 천천히" },
+      { rate: 1.0, label: "🙂 보통" }
+    ];
+
+    // 부모 설정 로드
+    function getRewardPerChapter() { return Number(localStorage.getItem("k1_cfg_reward") || 5); }
+    function getDailyCount() { return Number(localStorage.getItem("k1_cfg_count") || 6); }
+    function getEnabledSubjects() {
+      const raw = localStorage.getItem("k1_cfg_subjects");
+      return raw ? JSON.parse(raw) : { hangul: true, english: true, number: true, puzzle: true };
+    }
+    function getDayNum() { return Number(localStorage.getItem("k1_day") || 1); }
+
+    let speedIdx = Number(localStorage.getItem("k1_speed_idx") ?? 1);
+    if (speedIdx < 0 || speedIdx >= SPEEDS.length) speedIdx = 1;
+
+    let currentTab = sessionStorage.getItem("k1_tab") || "hangul";
+    let stepIdx = { hangul: 0, english: 0, number: 0, puzzle: 0 };
+    let cleared = {
+      hangul: localStorage.getItem("k1_clear_hangul") === "1",
+      english: localStorage.getItem("k1_clear_english") === "1",
+      number: localStorage.getItem("k1_clear_number") === "1",
+      puzzle: localStorage.getItem("k1_clear_puzzle") === "1"
+    };
+    let parentUnlocked = false;
+    let animId = null;
+
+    const audioPlayer = new Audio();
+    audioPlayer.preservesPitch = true;
+    function playClip(src) {
+      if (!src) return;
+      try {
+        const rate = SPEEDS[speedIdx].rate;
+        audioPlayer.pause();
+        audioPlayer.src = src;
+        audioPlayer.currentTime = 0;
+        audioPlayer.playbackRate = rate;
+        audioPlayer.onloadedmetadata = () => { audioPlayer.playbackRate = rate; };
+        const p = audioPlayer.play();
+        if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
+    }
+
+    function getTickets() { return Number(localStorage.getItem("k1_tickets") || 0); }
+    function setTickets(n) { localStorage.setItem("k1_tickets", String(Math.max(0, n))); syncNav(); }
+    function getFishTotal() { return Number(localStorage.getItem("k1_fish_total") || 0); }
+    function addFishCatch(name) {
+      localStorage.setItem("k1_fish_total", String(getFishTotal() + 1));
+      const c = Number(localStorage.getItem(`k1_dex_${name}`) || 0) + 1;
+      localStorage.setItem(`k1_dex_${name}`, String(c));
+      syncNav();
+    }
+    function addSolvedLog() {
+      localStorage.setItem("k1_solved_total", String(Number(localStorage.getItem("k1_solved_total") || 0) + 1));
+    }
+
+    function syncSpeedBtn() {
+      const btn = document.getElementById("speedBtn");
+      if (btn) btn.textContent = SPEEDS[speedIdx].label;
+    }
+
+    document.getElementById("speedBtn").addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      localStorage.setItem("k1_speed_idx", String(speedIdx));
+      syncSpeedBtn();
+    });
+
+    document.getElementById("parentModeBtn").addEventListener("click", () => {
+      if (currentTab === "parent") {
+        currentTab = "hangul";
+        parentUnlocked = false;
+      } else {
+        currentTab = "parent";
+      }
+      render();
+    });
+
+    function syncNav() {
+      syncSpeedBtn();
+      document.getElementById("dayBadge").textContent = `Day ${getDayNum()}`;
+      const tickets = getTickets();
+      const rewardAmt = getRewardPerChapter();
+      document.getElementById("ticketCount").textContent = rewardAmt >= 99 ? "무제한" : String(tickets);
+      document.getElementById("fishTotal").textContent = String(getFishTotal());
+      document.getElementById("parentModeBtn").textContent = currentTab === "parent" ? "👶 아이 모드" : "🔒 부모";
+
+      const enabled = getEnabledSubjects();
+      const dailyCount = getDailyCount();
+      const nav = document.getElementById("chapterNav");
+      const defs = [
+        { key: "hangul", label: "가 한글" },
+        { key: "english", label: "A 영어" },
+        { key: "number", label: "123 숫자" },
+        { key: "puzzle", label: "🧩 두뇌퍼즐" }
+      ];
+
+      nav.innerHTML = defs.filter((d) => enabled[d.key]).map((d) => {
+        const total = Math.min(dailyCount, ALL_QUESTIONS[d.key].length);
+        const meta = cleared[d.key] ? "완료 ★" : `${stepIdx[d.key]}/${total}`;
+        return `
+          <button class="chapter-btn ${currentTab === d.key ? "active" : ""} ${cleared[d.key] ? "done-chap" : ""}" data-tab="${d.key}">
+            <span>${d.label}</span>
+            <span class="chapter-meta">${meta}</span>
+          </button>
+        `;
+      }).join("") + `
+        <button class="chapter-btn fishing-btn ${currentTab === "fishing" ? "active" : ""} ${tickets > 0 || rewardAmt >= 99 ? "unlocked" : ""}" data-tab="fishing">
+          <span>🎣 낚시터</span>
+          <span class="chapter-meta">${rewardAmt >= 99 ? "무제한 오픈" : tickets > 0 ? `${tickets}회 가능` : "챕터 깨고 받기"}</span>
+        </button>
+      `;
+    }
+
+    function renderChapter(key) {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+      const limit = getDailyCount();
+      const list = ALL_QUESTIONS[key].slice(0, limit);
+      const idx = stepIdx[key];
+      const board = document.getElementById("board");
+
+      if (idx >= list.length) {
+        const rewardAmt = getRewardPerChapter();
+        if (!cleared[key]) {
+          cleared[key] = true;
+          localStorage.setItem(`k1_clear_${key}`, "1");
+          if (rewardAmt < 99) setTickets(getTickets() + rewardAmt);
+          // 모든 켜진 챕터 클리어 시 Day 증가 체크
+          const enabled = getEnabledSubjects();
+          const allDone = Object.keys(enabled).filter((k) => enabled[k]).every((k) => cleared[k]);
+          if (allDone) {
+            localStorage.setItem("k1_day", String(getDayNum() + 1));
+          }
+        }
+        syncNav();
+        board.innerHTML = `
+          <div class="prompt-card" style="padding:28px 18px;">
+            <div style="font-size:52px;">🎉🎣</div>
+            <h2 style="font-family:var(--font-display);font-size:28px;margin:0;">챕터 클리어!</h2>
+            <p style="font-size:17px;color:var(--ink-muted);margin:0;">
+              ${rewardAmt >= 99 ? "무제한 낚시터가 열려 있어요!" : `낚시 티켓 ${rewardAmt}장을 받았어요. 지금 바로 물고기 잡으러 갈까요?`}
+            </p>
+            <div class="btn-row" style="margin-top:8px;">
+              <button class="btn-pill reward" id="goFishBtn">🎣 낚시하러 가기!</button>
+              <button class="btn-pill" id="replayBtn">다시 풀기</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("goFishBtn").addEventListener("click", () => {
+          currentTab = "fishing";
+          sessionStorage.setItem("k1_tab", currentTab);
+          render();
+        });
+        document.getElementById("replayBtn").addEventListener("click", () => {
+          stepIdx[key] = 0;
+          render();
+        });
+        return;
+      }
+
+      const item = list[idx];
+      const dots = list.map((_, i) => `<span class="step-dot ${i < idx ? "done" : i === idx ? "current" : ""}"></span>`).join("");
+
+      let bodyHtml = "";
+      if (item.type === "quiz") {
+        bodyHtml = `
+          <div class="prompt-card">
+            <div style="width:96px;height:96px;">${item.svg}</div>
+            <div style="font-family:var(--font-display);font-size:22px;">${item.prompt}</div>
+            <div class="big-word">${item.maskBefore}<span class="blank-box" id="blankBox">?</span>${item.maskAfter}</div>
+            <button class="btn-pill" id="speakHintBtn">🔊 소리 듣기</button>
+          </div>
+          <div class="options-grid">
+            ${item.choices.map((c) => `<button class="opt-btn" data-val="${c}">${c}</button>`).join("")}
+          </div>
+          <div class="feedback" id="fb"></div>
+        `;
+      } else if (item.type === "count") {
+        const icons = Array.from({ length: item.count }).map(() => `<div class="count-item">${item.svg}</div>`).join("");
+        bodyHtml = `
+          <div class="prompt-card">
+            <div style="font-family:var(--font-display);font-size:22px;">${item.prompt}</div>
+            <div class="count-items">${icons}</div>
+          </div>
+          <div class="options-grid">
+            ${item.choices.map((c) => `<button class="opt-btn" data-val="${c}">${c}</button>`).join("")}
+          </div>
+          <div class="feedback" id="fb"></div>
+        `;
+      } else if (item.type === "trace") {
+        bodyHtml = `
+          <div class="prompt-card" style="padding:14px;">
+            <div style="font-family:var(--font-display);font-size:22px;">${item.prompt}</div>
+            <button class="btn-pill" id="speakHintBtn">🔊 소리 듣기</button>
+          </div>
+          <div class="canvas-wrap">
+            <div class="guide-text">${item.word}</div>
+            <canvas class="draw-pad" id="tracePad"></canvas>
+          </div>
+          <div class="btn-row">
+            <button class="btn-pill" id="clearPadBtn">지우기</button>
+            <button class="btn-pill primary" id="donePadBtn">다 썼어요! →</button>
+          </div>
+          <div class="feedback" id="fb"></div>
+        `;
+      }
+
+      board.innerHTML = `
+        <div class="progress-row">
+          <div class="step-dots">${dots}</div>
+          <span style="font-family:var(--font-display);color:var(--ink-muted);">${idx + 1} / ${list.length} 문제</span>
+        </div>
+        ${bodyHtml}
+      `;
+
+      const speakBtn = document.getElementById("speakHintBtn");
+      if (speakBtn) speakBtn.addEventListener("click", () => playClip(item.audio));
+
+      if (item.type === "quiz" || item.type === "count") {
+        let locked = false;
+        board.querySelectorAll(".opt-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (locked) return;
+            const fb = document.getElementById("fb");
+            if (btn.dataset.val === item.answer) {
+              locked = true;
+              btn.classList.add("correct");
+              const blank = document.getElementById("blankBox");
+              if (blank) blank.textContent = item.answer;
+              playClip(item.audio);
+              addSolvedLog();
+              fb.textContent = "정답이에요! ★";
+              setTimeout(() => {
+                stepIdx[key] += 1;
+                syncNav();
+                renderChapter(key);
+              }, 850);
+            } else {
+              btn.classList.add("wrong");
+              fb.textContent = "조금 달라요! 다시 한번 눌러 볼까요?";
+              setTimeout(() => btn.classList.remove("wrong"), 420);
+            }
+          });
+        });
+      } else if (item.type === "trace") {
+        const canvas = document.getElementById("tracePad");
+        const ctx = canvas.getContext("2d");
+        const rect = canvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.scale(dpr, dpr);
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineWidth = 15;
+        ctx.strokeStyle = "#0284C7";
+
+        let drawing = false;
+        let drawn = false;
+        const pos = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+        canvas.addEventListener("pointerdown", (e) => {
+          e.preventDefault(); canvas.setPointerCapture(e.pointerId);
+          drawing = true; drawn = true;
+          const p = pos(e);
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.1, p.y + 0.1); ctx.stroke();
+        });
+        canvas.addEventListener("pointermove", (e) => {
+          if (!drawing) return; e.preventDefault();
+          const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+        });
+        const stop = () => { drawing = false; };
+        canvas.addEventListener("pointerup", stop);
+        canvas.addEventListener("pointercancel", stop);
+
+        document.getElementById("clearPadBtn").addEventListener("click", () => {
+          ctx.clearRect(0, 0, rect.width, rect.height);
+          drawn = false;
+        });
+
+        document.getElementById("donePadBtn").addEventListener("click", () => {
+          if (!drawn) {
+            document.getElementById("fb").textContent = "연한 글씨를 손가락으로 따라 써 볼까요?";
+            return;
+          }
+          playClip("audio/good.mp3");
+          addSolvedLog();
+          stepIdx[key] += 1;
+          syncNav();
+          renderChapter(key);
+        });
+      }
+    }
+
+    function renderFishing() {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+      const board = document.getElementById("board");
+      const tickets = getTickets();
+      const rewardAmt = getRewardPerChapter();
+      const unlimited = rewardAmt >= 99;
+
+      const dexHtml = FISH_SPECIES.map((f) => {
+        const count = Number(localStorage.getItem(`k1_dex_${f.name}`) || 0);
+        return `<span class="dex-chip">${f.emoji} ${f.name} <strong>${count}</strong></span>`;
+      }).join("");
+
+      if (!unlimited && tickets <= 0) {
+        board.innerHTML = `
+          <div class="prompt-card" style="padding:26px 16px;">
+            <div style="font-size:46px;">🎣</div>
+            <h2 style="font-family:var(--font-display);font-size:24px;margin:0;">낚시 티켓이 필요해요!</h2>
+            <p style="font-size:16px;color:var(--ink-muted);margin:0;">한글 · 영어 · 숫자 · 두뇌퍼즐 중 한 챕터를 끝내면 낚시 티켓 ${rewardAmt}장을 받아요.</p>
+          </div>
+          <div>
+            <h3 style="font-family:var(--font-display);margin:0 0 8px;">지금까지 잡은 물고기 도감</h3>
+            <div class="fish-dex">${dexHtml}</div>
+          </div>
+        `;
+        return;
+      }
+
+      board.innerHTML = `
+        <div class="progress-row">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:22px;margin:0;">바다 낚시터</h2>
+            <p style="font-size:14px;color:var(--ink-muted);margin:2px 0 0;">헤엄치는 물고기 앞을 콕 누르면 낚싯줄이 내려가요!</p>
+          </div>
+          <span class="pill">${unlimited ? "무제한 자유 낚시" : `남은 횟수 ${tickets}회`}</span>
+        </div>
+        <div class="sea-wrap"><canvas id="seaCanvas"></canvas></div>
+        <div class="feedback" id="fishFb">물고기를 겨냥해 터치해 보세요!</div>
+        <div>
+          <h3 style="font-family:var(--font-display);margin:0 0 8px;">내 물고기 도감</h3>
+          <div class="fish-dex" id="fishDex">${dexHtml}</div>
+        </div>
+      `;
+
+      const canvas = document.getElementById("seaCanvas");
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+
+      const bubbles = Array.from({ length: 14 }).map(() => ({
+        x: Math.random() * W, y: 60 + Math.random() * (H - 70), r: 2 + Math.random() * 4, vy: 0.4 + Math.random() * 0.7
+      }));
+      const splashes = [];
+      let t = 0;
+
+      const fishes = Array.from({ length: 6 }).map((_, i) => {
+        const sp = FISH_SPECIES[i % FISH_SPECIES.length];
+        return { ...sp, x: Math.random() * (W - 60) + 30, y: 105 + (i * 36) % (H - 145), dir: i % 2 === 0 ? 1 : -1, phase: Math.random() * Math.PI * 2 };
+      });
+
+      let hook = { active: false, x: W / 2, y: 28, targetY: 28, returning: false, caught: null };
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (hook.active || (!unlimited && getTickets() <= 0)) return;
+        const r = canvas.getBoundingClientRect();
+        hook.active = true; hook.returning = false; hook.caught = null;
+        hook.x = e.clientX - r.left; hook.y = 32;
+        hook.targetY = Math.max(85, e.clientY - r.top);
+      });
+
+      function spawnSplash(x, y, color) {
+        for (let i = 0; i < 12; i++) {
+          const ang = (Math.PI * 2 * i) / 12;
+          splashes.push({ x, y, vx: Math.cos(ang) * (1.8 + Math.random() * 2), vy: Math.sin(ang) * (1.8 + Math.random() * 2) - 1, life: 24, color });
+        }
+      }
+
+      function drawCreature(f) {
+        const wag = Math.sin(t * 0.14 + f.phase) * 4;
+        ctx.save();
+        ctx.translate(f.x, f.y + Math.sin(t * 0.06 + f.phase) * 3);
+        if (f.dir < 0) ctx.scale(-1, 1);
+
+        if (f.id === "shark") {
+          ctx.fillStyle = "#64748B";
+          ctx.beginPath(); ctx.moveTo(-4, -14); ctx.lineTo(-14, -32); ctx.lineTo(6, -14); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-28, 0); ctx.lineTo(-46, -16 + wag); ctx.lineTo(-38, 0); ctx.lineTo(-46, 14 + wag); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(0, 0, 34, 15, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#F8FAFC"; ctx.beginPath(); ctx.ellipse(2, 6, 26, 8, 0, 0, Math.PI); ctx.fill();
+          ctx.strokeStyle = "#334155"; ctx.lineWidth = 2;
+          for (let g = 0; g < 3; g++) { ctx.beginPath(); ctx.moveTo(6 - g * 5, -4); ctx.lineTo(5 - g * 5, 5); ctx.stroke(); }
+          ctx.fillStyle = "#E11D48"; ctx.beginPath(); ctx.moveTo(16, 4); ctx.lineTo(31, 4); ctx.lineTo(22, 10); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#FFFFFF";
+          for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(18 + k * 4, 4); ctx.lineTo(20 + k * 4, 7); ctx.lineTo(22 + k * 4, 4); ctx.fill(); }
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(21, -4, 3, 0, Math.PI * 2); ctx.fill();
+        } else if (f.id === "mackerel") {
+          ctx.fillStyle = "#1D4ED8"; ctx.beginPath(); ctx.moveTo(-24, 0); ctx.lineTo(-37, -12 + wag); ctx.lineTo(-32, 0); ctx.lineTo(-37, 12 + wag); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.ellipse(0, 0, 28, 12, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#2563EB"; ctx.beginPath(); ctx.ellipse(0, -3, 27, 8, 0, Math.PI, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#1E3A8A"; ctx.lineWidth = 2.2;
+          for (let s = -16; s <= 10; s += 6) { ctx.beginPath(); ctx.moveTo(s, -9); ctx.quadraticCurveTo(s + 2, -5, s - 1, -2); ctx.stroke(); }
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(18, -2, 3, 0, Math.PI * 2); ctx.fill();
+        } else if (f.id === "nemo") {
+          ctx.fillStyle = "#EA580C"; ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(-31, -11 + wag); ctx.lineTo(-31, 11 + wag); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#FB923C"; ctx.beginPath(); ctx.ellipse(0, 0, 23, 14, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#1E293B"; ctx.lineWidth = 2;
+          [-6, 7].forEach((bx) => { ctx.fillRect(bx - 3, -12, 6, 24); ctx.strokeRect(bx - 3, -12, 6, 24); });
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(15, -3, 2.8, 0, Math.PI * 2); ctx.fill();
+        } else if (f.id === "octopus") {
+          ctx.strokeStyle = "#F43F5E"; ctx.lineWidth = 5; ctx.lineCap = "round";
+          for (let leg = -2; leg <= 2; leg++) { ctx.beginPath(); ctx.moveTo(leg * 6, 6); ctx.quadraticCurveTo(leg * 8 + wag * 0.5, 18, leg * 9 - wag * 0.6, 25); ctx.stroke(); }
+          ctx.fillStyle = "#FB7185"; ctx.beginPath(); ctx.arc(0, -2, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(-5, -2, 4.5, 0, Math.PI * 2); ctx.arc(6, -2, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-4, -2, 2.2, 0, Math.PI * 2); ctx.arc(7, -2, 2.2, 0, Math.PI * 2); ctx.fill();
+        } else if (f.id === "turtle") {
+          ctx.fillStyle = "#10B981"; ctx.beginPath(); ctx.ellipse(8, 12, 7, 12, -0.4, 0, Math.PI * 2); ctx.ellipse(-10, 11, 6, 10, 0.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(24, -2, 9, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(27, -4, 2.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#047857"; ctx.beginPath(); ctx.ellipse(-2, 0, 21, 14, 0, Math.PI, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#34D399"; ctx.beginPath(); ctx.arc(-6, -6, 4, 0, Math.PI * 2); ctx.arc(4, -7, 4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function tick() {
+        t += 1;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,255,255,0.08)";
+        for (let r = 0; r < 3; r++) {
+          ctx.beginPath(); ctx.moveTo(50 + r * 140, 0); ctx.lineTo(120 + r * 140, 0); ctx.lineTo(180 + r * 140, H); ctx.lineTo(70 + r * 140, H); ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle = "#EAB308"; ctx.fillRect(0, H - 22, W, 22);
+        ctx.strokeStyle = "#15803D"; ctx.lineWidth = 6; ctx.lineCap = "round";
+        [36, 62, W - 45, W - 75].forEach((sx, idx) => {
+          ctx.beginPath(); ctx.moveTo(sx, H - 16); ctx.quadraticCurveTo(sx + Math.sin(t * 0.05 + idx) * 8, H - 45, sx + 4, H - 68); ctx.stroke();
+        });
+        ctx.fillStyle = "rgba(255,255,255,0.28)";
+        ctx.beginPath(); ctx.moveTo(0, 48);
+        for (let wx = 0; wx <= W; wx += 20) ctx.lineTo(wx, 46 + Math.sin(wx * 0.04 + t * 0.07) * 4);
+        ctx.lineTo(W, 56); ctx.lineTo(0, 56); ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        bubbles.forEach((b) => {
+          b.y -= b.vy; if (b.y < 52) { b.y = H - 24; b.x = Math.random() * W; }
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(hook.x, 0); ctx.lineTo(hook.x, hook.y); ctx.stroke();
+        ctx.fillStyle = "#F43F5E"; ctx.beginPath(); ctx.arc(hook.x, hook.y, 7, 0, Math.PI * 2); ctx.fill();
+
+        if (hook.active) {
+          if (!hook.returning) {
+            hook.y += 10;
+            for (const f of fishes) {
+              if (Math.hypot(f.x - hook.x, f.y - hook.y) < f.size + 18) {
+                hook.caught = f; hook.returning = true; spawnSplash(f.x, f.y, "#FFFFFF"); break;
+              }
+            }
+            if (hook.y >= hook.targetY || hook.y >= H - 24) hook.returning = true;
+          } else {
+            hook.y -= 10;
+            if (hook.caught) { hook.caught.x = hook.x; hook.caught.y = hook.y + 12; }
+            if (hook.y <= 32) {
+              hook.active = false;
+              if (hook.caught) {
+                const caught = hook.caught;
+                addFishCatch(caught.name);
+                if (!unlimited) setTickets(getTickets() - 1);
+                playClip("audio/catch.mp3");
+                spawnSplash(hook.x, 46, "#FACC15");
+                document.getElementById("fishFb").textContent = `와! ${caught.emoji} ${caught.name}를 잡았어요!`;
+                document.getElementById("fishDex").innerHTML = FISH_SPECIES.map((f) => {
+                  const count = Number(localStorage.getItem(`k1_dex_${f.name}`) || 0);
+                  return `<span class="dex-chip">${f.emoji} ${f.name} <strong>${count}</strong></span>`;
+                }).join("");
+                caught.x = caught.dir > 0 ? -40 : W + 40;
+                caught.y = 105 + Math.random() * (H - 145);
+                if (!unlimited && getTickets() <= 0) { setTimeout(renderFishing, 900); return; }
+              } else {
+                document.getElementById("fishFb").textContent = "아깝다! 물고기 조금 앞을 눌러 볼까요?";
+              }
+            }
+          }
+        }
+
+        fishes.forEach((f) => {
+          if (hook.caught !== f) {
+            f.x += f.speed * f.dir;
+            if (f.x > W + 45) f.x = -45;
+            if (f.x < -45) f.x = W + 45;
+          }
+          drawCreature(f);
+        });
+
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const p = splashes[i]; p.x += p.vx; p.y += p.vy; p.life -= 1;
+          ctx.fillStyle = p.color; ctx.globalAlpha = Math.max(0, p.life / 24);
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+          if (p.life <= 0) splashes.splice(i, 1);
+        }
+
+        animId = requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    function renderParent() {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+      const board = document.getElementById("board");
+
+      if (!parentUnlocked) {
+        const a = 4 + Math.floor(Math.random() * 5);
+        const b = 3 + Math.floor(Math.random() * 5);
+        const ans = a + b;
+        const choices = [ans, ans + 2, ans - 1].sort(() => Math.random() - 0.5);
+        board.innerHTML = `
+          <div class="prompt-card" style="padding:28px 16px;">
+            <div style="font-size:40px;">🔒</div>
+            <h2 style="font-family:var(--font-display);margin:0;">부모 확인</h2>
+            <p style="margin:0;color:var(--ink-muted);">보호자 전용 설정입니다. 아래 덧셈 정답을 눌러 주세요.</p>
+            <div style="font-family:var(--font-display);font-size:32px;margin:8px 0;">${a} + ${b} = ?</div>
+            <div class="options-grid" style="max-width:340px;">
+              ${choices.map((c) => `<button class="opt-btn parent-ans" data-v="${c}">${c}</button>`).join("")}
+            </div>
+            <div class="feedback" id="pFb"></div>
+          </div>
+        `;
+        board.querySelectorAll(".parent-ans").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (Number(btn.dataset.v) === ans) {
+              parentUnlocked = true;
+              renderParent();
+            } else {
+              document.getElementById("pFb").textContent = "정답이 아니에요. 다시 눌러 주세요.";
+            }
+          });
+        });
+        return;
+      }
+
+      const enabled = getEnabledSubjects();
+      const dailyCount = getDailyCount();
+      const rewardAmt = getRewardPerChapter();
+      const solvedTotal = Number(localStorage.getItem("k1_solved_total") || 0);
+
+      board.innerHTML = `
+        <div class="progress-row">
+          <div>
+            <h2 style="font-family:var(--font-display);margin:0;font-size:22px;">👨‍👩‍👦 부모 관리 모드</h2>
+            <p style="margin:2px 0 0;font-size:14px;color:var(--ink-muted);">Day ${getDayNum()} · 누적 해결 ${solvedTotal}문제 · 잡은 물고기 ${getFishTotal()}마리</p>
+          </div>
+          <button class="btn-pill primary" id="exitParentBtn">아이 모드로 돌아가기</button>
+        </div>
+
+        <div class="parent-grid">
+          <div class="parent-card">
+            <h3>📚 챕터 켜기 / 끄기</h3>
+            <div class="chip-row">
+              ${[
+                ["hangul", "한글"],
+                ["english", "영어"],
+                ["number", "숫자"],
+                ["puzzle", "두뇌퍼즐"]
+              ].map(([k, lbl]) => `<button class="mini-chip subj-toggle ${enabled[k] ? "on" : ""}" data-k="${k}">${lbl}</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="parent-card">
+            <h3>📝 챕터당 문항 수</h3>
+            <div class="chip-row">
+              ${[4, 6, 8].map((n) => `<button class="mini-chip cnt-btn ${dailyCount === n ? "on" : ""}" data-n="${n}">${n}문항</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="parent-card">
+            <h3>🎣 챕터 완료 시 낚시 횟수</h3>
+            <div class="chip-row">
+              ${[
+                [3, "3회"],
+                [5, "5회"],
+                [10, "10회"],
+                [15, "15회"],
+                [99, "무제한"]
+              ].map(([n, lbl]) => `<button class="mini-chip rew-btn ${rewardAmt === n ? "on" : ""}" data-n="${n}">${lbl}</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="parent-card">
+            <h3>🎟️ 낚시 티켓 & 진행 관리</h3>
+            <div class="chip-row">
+              <button class="mini-chip" id="add5Tickets">+5회 추가</button>
+              <button class="mini-chip" id="resetTodayBtn">오늘 모험 새로 풀기</button>
+              <button class="mini-chip" id="resetTicketsBtn">티켓 0으로</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("exitParentBtn").addEventListener("click", () => {
+        currentTab = "hangul";
+        parentUnlocked = false;
+        render();
+      });
+
+      board.querySelectorAll(".subj-toggle").forEach((b) => {
+        b.addEventListener("click", () => {
+          const cur = getEnabledSubjects();
+          const k = b.dataset.k;
+          const onCount = Object.values(cur).filter(Boolean).length;
+          if (cur[k] && onCount <= 1) return;
+          cur[k] = !cur[k];
+          localStorage.setItem("k1_cfg_subjects", JSON.stringify(cur));
+          syncNav();
+          renderParent();
+        });
+      });
+
+      board.querySelectorAll(".cnt-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          localStorage.setItem("k1_cfg_count", b.dataset.n);
+          stepIdx = { hangul: 0, english: 0, number: 0, puzzle: 0 };
+          syncNav();
+          renderParent();
+        });
+      });
+
+      board.querySelectorAll(".rew-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          localStorage.setItem("k1_cfg_reward", b.dataset.n);
+          syncNav();
+          renderParent();
+        });
+      });
+
+      document.getElementById("add5Tickets").addEventListener("click", () => {
+        setTickets(getTickets() + 5);
+        renderParent();
+      });
+
+      document.getElementById("resetTicketsBtn").addEventListener("click", () => {
+        setTickets(0);
+        renderParent();
+      });
+
+      document.getElementById("resetTodayBtn").addEventListener("click", () => {
+        stepIdx = { hangul: 0, english: 0, number: 0, puzzle: 0 };
+        ["hangul", "english", "number", "puzzle"].forEach((k) => {
+          cleared[k] = false;
+          localStorage.removeItem(`k1_clear_${k}`);
+        });
+        syncNav();
+        renderParent();
+      });
+    }
+
+    function render() {
+      syncNav();
+      if (currentTab === "parent") renderParent();
+      else if (currentTab === "fishing") renderFishing();
+      else renderChapter(currentTab);
+    }
+
+    document.getElementById("chapterNav").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chapter-btn");
+      if (!btn) return;
+      currentTab = btn.dataset.tab;
+      sessionStorage.setItem("k1_tab", currentTab);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

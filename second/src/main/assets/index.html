@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>둘째 낚시놀이</title>
+  <style>
+    /*
+     * 3가지 사물/공간 후보:
+     * 1. 폭신한 거실 연못 매트: 따뜻한 연두·크림빛 거실 매트(#F3FBE7) 위에 손바닥만 한 큰 동물·숫자 블록과 미니 연못 낚시판이 놓인 아기 놀이터.
+     * 2. 해님 나무 보드: 햇살 노랑 나무 판자 위 큰 자석 버튼.
+     * 3. 몽실몽실 구름 책: 하늘색 구름 모양의 헝겊 책.
+     *
+     * 선택: [폭신한 거실 연못 매트] — 2024년 8월생 둘째가 큼지막한 블록을 꾹꾹 누르며 말을 따라 하고, 챕터를 마칠 때마다 연못에서 큰 물고기를 손가락으로 톡 건드려 낚는 아기 맞춤 놀이터 + 부모 모드.
+     */
+    :root {
+      --bg: #F3FBE7;
+      --bg-dot: #E1F2C9;
+      --surface: #FFFFFF;
+      --surface-soft: #FAFFF3;
+      --ink: #22301C;
+      --ink-muted: #5C6F52;
+      --border: #CBE2B0;
+      --green: #22C55E;
+      --green-dark: #16A34A;
+      --amber: #F59E0B;
+      --amber-dark: #D97706;
+      --blue: #0EA5E9;
+      --blue-dark: #0284C7;
+      --shadow: 0 6px 0 rgba(77, 124, 15, 0.16);
+      --radius: 26px;
+      --font-display: 'Jua', 'Pretendard', sans-serif;
+      --font-body: 'Pretendard', sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #182315;
+        --bg-dot: #21301C;
+        --surface: #22301D;
+        --surface-soft: #2A3B24;
+        --ink: #F4FCEB;
+        --ink-muted: #A9C29B;
+        --border: #3B5233;
+        --shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      margin: 0; padding: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 2px, transparent 2px);
+      background-size: 26px 26px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand-title { font-family: var(--font-display); font-size: 24px; margin: 0; }
+    .brand-sub { font-size: 13px; color: var(--ink-muted); margin: 2px 0 0; }
+
+    .pill {
+      min-height: 44px; padding: 6px 14px; border-radius: 999px;
+      background: var(--surface); border: 2.5px solid var(--border);
+      font-family: var(--font-display); font-size: 16px; color: var(--ink);
+      display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow); cursor: pointer;
+    }
+
+    .chapter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 560px) { .chapter-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .chapter-btn {
+      min-height: 64px; padding: 10px; border-radius: 20px; border: 3px solid var(--border);
+      background: var(--surface); color: var(--ink); font-family: var(--font-display); font-size: 18px;
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      box-shadow: var(--shadow);
+    }
+    .chapter-btn:active { transform: translateY(3px); }
+    .chapter-btn.active { background: var(--green); border-color: var(--green-dark); color: #FFFFFF; }
+    .chapter-btn.fishing-btn.unlocked { background: var(--amber); border-color: var(--amber-dark); color: #FFFFFF; }
+    .chapter-meta { font-size: 12px; font-family: var(--font-body); opacity: 0.88; }
+
+    .board {
+      background: var(--surface); border: 3px solid var(--border); border-radius: var(--radius);
+      padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 16px;
+    }
+
+    .big-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 600px) { .big-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .big-tile {
+      min-height: 146px; padding: 16px 10px; border-radius: 24px; border: 3.5px solid var(--border);
+      color: #22301C; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; box-shadow: var(--shadow); position: relative;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .big-tile:active, .big-tile.pop { transform: scale(1.04); }
+    .big-tile.visited::after { content: "★"; position: absolute; top: 10px; right: 14px; font-size: 24px; color: #F59E0B; }
+
+    .tile-main { font-family: var(--font-display); font-size: 26px; line-height: 1.1; }
+    .tile-badge {
+      padding: 4px 12px; border-radius: 999px; background: #FFFFFF;
+      font-family: var(--font-display); font-size: 16px; color: #22301C;
+      box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+    }
+
+    .reward-box {
+      padding: 18px; border-radius: 22px; background: rgba(245, 158, 11, 0.14);
+      border: 3px solid var(--amber); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+    }
+    .btn-reward {
+      min-height: 58px; padding: 12px 26px; border-radius: 20px; border: 3px solid var(--amber-dark);
+      background: var(--amber); color: #FFFFFF; font-family: var(--font-display); font-size: 21px;
+      cursor: pointer; box-shadow: 0 5px 0 rgba(180, 83, 9, 0.25);
+    }
+
+    .pond-wrap {
+      position: relative; height: 340px; border-radius: 24px; overflow: hidden;
+      border: 4px solid var(--blue-dark);
+      background: linear-gradient(180deg, #E0F2FE 0%, #7DD3FC 22%, #0EA5E9 75%, #0284C7 100%);
+      touch-action: none;
+    }
+    canvas#pondCanvas { width: 100%; height: 100%; display: block; }
+
+    .feedback { min-height: 36px; text-align: center; font-family: var(--font-display); font-size: 20px; color: var(--green-dark); }
+    @media (prefers-color-scheme: dark) { .feedback { color: #86EFAC; } }
+
+    .parent-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .parent-card {
+      background: var(--surface-soft); border: 2px solid var(--border); border-radius: 18px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .parent-card h3 { font-family: var(--font-display); margin: 0; font-size: 18px; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mini-chip {
+      min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 2px solid var(--border);
+      background: var(--surface); color: var(--ink); font-family: var(--font-display); font-size: 15px; cursor: pointer;
+    }
+    .mini-chip.on { background: var(--green); border-color: var(--green-dark); color: #FFFFFF; }
+    .opt-btn {
+      min-height: 68px; border-radius: 18px; border: 3px solid var(--border);
+      background: var(--surface); color: var(--ink); font-family: var(--font-display); font-size: 28px; cursor: pointer; box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">🐶 둘째 낚시놀이 · <span id="dayBadge">Day 1</span></h1>
+        <p class="brand-sub">큰 그림을 다 누르면 연못에서 물고기를 잡아요!</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="pill" id="speedBtn">🐢 아주 천천히</button>
+        <div class="pill">🎟️ <span id="ticketBadge">0</span>회</div>
+        <div class="pill">🐟 <span id="fishCount">0</span>마리</div>
+        <button class="pill" id="parentModeBtn">🔒 부모</button>
+      </div>
+    </header>
+
+    <nav class="chapter-grid" id="chapterNav"></nav>
+    <section class="board" id="board"></section>
+  </main>
+
+  <script>
+    const SVGS = {
+      dog: `<svg width="72" height="72" viewBox="0 0 100 100" fill="none"><ellipse cx="26" cy="48" rx="10" ry="20" transform="rotate(15 26 48)" fill="#B45309"/><ellipse cx="74" cy="48" rx="10" ry="20" transform="rotate(-15 74 48)" fill="#B45309"/><circle cx="50" cy="52" r="24" fill="#F59E0B"/><circle cx="42" cy="48" r="3.5" fill="#222"/><circle cx="58" cy="48" r="3.5" fill="#222"/><ellipse cx="50" cy="57" rx="6" ry="4" fill="#222"/></svg>`,
+      bus: `<svg width="72" height="72" viewBox="0 0 100 100" fill="none"><rect x="12" y="28" width="76" height="42" rx="12" fill="#F59E0B"/><rect x="20" y="36" width="16" height="16" rx="4" fill="#E0F2FE"/><rect x="42" y="36" width="16" height="16" rx="4" fill="#E0F2FE"/><rect x="64" y="36" width="16" height="16" rx="4" fill="#E0F2FE"/><circle cx="30" cy="74" r="9" fill="#334155"/><circle cx="70" cy="74" r="9" fill="#334155"/></svg>`,
+      lion: `<svg width="72" height="72" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="52" r="32" fill="#F59E0B"/><circle cx="50" cy="52" r="22" fill="#FDE68A"/><circle cx="42" cy="49" r="3" fill="#222"/><circle cx="58" cy="49" r="3" fill="#222"/></svg>`,
+      apple: `<svg width="72" height="72" viewBox="0 0 100 100" fill="none"><path d="M50 30C42 26 24 30 24 52C24 72 38 82 48 80C50 80 50 80 52 80C62 82 76 72 76 52C76 30 58 26 50 30Z" fill="#F43F5E"/><ellipse cx="60" cy="22" rx="9" ry="5" transform="rotate(-20 60 22)" fill="#22C55E"/></svg>`,
+      cat: `<svg width="72" height="72" viewBox="0 0 100 100" fill="none"><polygon points="28,44 34,20 48,36" fill="#FB7185"/><polygon points="72,44 66,20 52,36" fill="#FB7185"/><circle cx="50" cy="54" r="24" fill="#FDA4AF"/><circle cx="41" cy="50" r="3.5" fill="#222"/><circle cx="59" cy="50" r="3.5" fill="#222"/></svg>`,
+      train: `<svg width="72" height="72" viewBox="0 0 100 100" fill="none"><rect x="14" y="36" width="72" height="34" rx="10" fill="#0EA5E9"/><rect x="54" y="24" width="26" height="20" rx="6" fill="#0284C7"/><rect x="22" y="22" width="12" height="16" rx="4" fill="#F43F5E"/><circle cx="30" cy="74" r="9" fill="#334155"/><circle cx="52" cy="74" r="9" fill="#334155"/><circle cx="74" cy="74" r="9" fill="#334155"/></svg>`,
+      dino: `<svg width="72" height="72" viewBox="0 0 100 100" fill="none"><path d="M32 76V62C22 60 15 53 16 44C17 34 28 31 37 35L45 22C49 16 58 14 66 18C73 22 74 30 69 36C65 40 60 40 57 45V76H47V64H41V76H32Z" fill="#10B981"/><circle cx="59" cy="24" r="3" fill="#FFF"/><circle cx="60" cy="24" r="1.5" fill="#111"/></svg>`,
+      egg: `<svg width="72" height="72" viewBox="0 0 100 100" fill="none"><ellipse cx="50" cy="52" rx="22" ry="29" fill="#FEF3C7" stroke="#F59E0B" stroke-width="4"/></svg>`,
+      fish: `<svg width="72" height="72" viewBox="0 0 100 100" fill="none"><ellipse cx="48" cy="50" rx="26" ry="18" fill="#0EA5E9"/><polygon points="70,50 88,36 88,64" fill="#0284C7"/><circle cx="35" cy="46" r="3.5" fill="#FFF"/></svg>`
+    };
+
+    const ALL_CHAPTERS = {
+      hangul: [
+        { id: "h1", label: "강아지", sub: "멍멍!", audio: "audio/dog.mp3", bg: "#FEF3C7", visual: SVGS.dog },
+        { id: "h2", label: "버스", sub: "빵빵!", audio: "audio/bus.mp3", bg: "#E0F2FE", visual: SVGS.bus },
+        { id: "h3", label: "사자", sub: "어흥!", audio: "audio/lion.mp3", bg: "#FFEDD5", visual: SVGS.lion },
+        { id: "h4", label: "고양이", sub: "야옹!", audio: "audio/cat.mp3", bg: "#FFE4E6", visual: SVGS.cat },
+        { id: "h5", label: "기차", sub: "칙칙폭폭!", audio: "audio/train.mp3", bg: "#E0F2FE", visual: SVGS.train },
+        { id: "h6", label: "공룡", sub: "크앙!", audio: "audio/dino.mp3", bg: "#DCFCE7", visual: SVGS.dino }
+      ],
+      english: [
+        { id: "e1", label: "A", sub: "Apple 사과", audio: "audio/a_apple.mp3", bg: "#FFE4E6", visual: SVGS.apple },
+        { id: "e2", label: "B", sub: "Bus 버스", audio: "audio/b_bus.mp3", bg: "#FEF9C3", visual: SVGS.bus },
+        { id: "e3", label: "C", sub: "Cat 고양이", audio: "audio/c_cat.mp3", bg: "#FCE7F3", visual: SVGS.cat },
+        { id: "e4", label: "D", sub: "Dog 강아지", audio: "audio/d_dog.mp3", bg: "#FEF3C7", visual: SVGS.dog },
+        { id: "e5", label: "E", sub: "Egg 달걀", audio: "audio/e_egg.mp3", bg: "#FFFBEB", visual: SVGS.egg },
+        { id: "e6", label: "F", sub: "Fish 물고기", audio: "audio/f_fish.mp3", bg: "#E0F2FE", visual: SVGS.fish }
+      ],
+      number: [
+        { id: "n1", label: "1", sub: "하나!", audio: "audio/one.mp3", bg: "#DCFCE7", visual: `<div style="font-size:44px;">🍎</div>` },
+        { id: "n2", label: "2", sub: "둘!", audio: "audio/two.mp3", bg: "#E0F2FE", visual: `<div style="font-size:38px;">🍎🍎</div>` },
+        { id: "n3", label: "3", sub: "셋!", audio: "audio/three.mp3", bg: "#FEF3C7", visual: `<div style="font-size:34px;">🍎🍎🍎</div>` },
+        { id: "n4", label: "4", sub: "넷!", audio: "audio/four.mp3", bg: "#FFE4E6", visual: `<div style="font-size:28px;">🍎🍎🍎🍎</div>` },
+        { id: "n5", label: "5", sub: "다섯!", audio: "audio/five.mp3", bg: "#F3E8FF", visual: `<div style="font-size:24px;">🍎🍎🍎🍎🍎</div>` }
+      ]
+    };
+
+    const SPEEDS = [
+      { rate: 0.75, label: "🐢 아주 천천히" },
+      { rate: 0.85, label: "🐢 천천히" },
+      { rate: 1.0, label: "🙂 보통" }
+    ];
+
+    function getRewardAmt() { return Number(localStorage.getItem("k2_cfg_reward") || 5); }
+    function getDailyCount() { return Number(localStorage.getItem("k2_cfg_count") || 6); }
+    function getEnabledSubjects() {
+      const raw = localStorage.getItem("k2_cfg_subjects");
+      return raw ? JSON.parse(raw) : { hangul: true, english: true, number: true };
+    }
+    function getDayNum() { return Number(localStorage.getItem("k2_day") || 1); }
+
+    let speedIdx = Number(localStorage.getItem("k2_speed_idx") ?? 0);
+    if (speedIdx < 0 || speedIdx >= SPEEDS.length) speedIdx = 0;
+
+    let currentTab = sessionStorage.getItem("k2_tab") || "hangul";
+    let visited = {
+      hangul: JSON.parse(localStorage.getItem("k2_vis_hangul") || "[]"),
+      english: JSON.parse(localStorage.getItem("k2_vis_english") || "[]"),
+      number: JSON.parse(localStorage.getItem("k2_vis_number") || "[]")
+    };
+    let parentUnlocked = false;
+    let animId = null;
+
+    const audioPlayer = new Audio();
+    audioPlayer.preservesPitch = true;
+    function playClip(src) {
+      if (!src) return;
+      try {
+        const rate = SPEEDS[speedIdx].rate;
+        audioPlayer.pause();
+        audioPlayer.src = src;
+        audioPlayer.currentTime = 0;
+        audioPlayer.playbackRate = rate;
+        audioPlayer.onloadedmetadata = () => { audioPlayer.playbackRate = rate; };
+        const p = audioPlayer.play();
+        if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
+    }
+
+    function getTickets() { return Number(localStorage.getItem("k2_tickets") || 0); }
+    function setTickets(n) { localStorage.setItem("k2_tickets", String(Math.max(0, n))); syncNav(); }
+    function getFishCount() { return Number(localStorage.getItem("k2_fish_count") || 0); }
+    function addFish() { localStorage.setItem("k2_fish_count", String(getFishCount() + 1)); syncNav(); }
+
+    function syncSpeedBtn() {
+      const btn = document.getElementById("speedBtn");
+      if (btn) btn.textContent = SPEEDS[speedIdx].label;
+    }
+
+    document.getElementById("speedBtn").addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      localStorage.setItem("k2_speed_idx", String(speedIdx));
+      syncSpeedBtn();
+    });
+
+    document.getElementById("parentModeBtn").addEventListener("click", () => {
+      if (currentTab === "parent") { currentTab = "hangul"; parentUnlocked = false; }
+      else currentTab = "parent";
+      render();
+    });
+
+    function syncNav() {
+      syncSpeedBtn();
+      document.getElementById("dayBadge").textContent = `Day ${getDayNum()}`;
+      const tickets = getTickets();
+      const rewardAmt = getRewardAmt();
+      document.getElementById("ticketBadge").textContent = rewardAmt >= 99 ? "무제한" : String(tickets);
+      document.getElementById("fishCount").textContent = String(getFishCount());
+      document.getElementById("parentModeBtn").textContent = currentTab === "parent" ? "👶 아기 모드" : "🔒 부모";
+
+      const enabled = getEnabledSubjects();
+      const limit = getDailyCount();
+      const nav = document.getElementById("chapterNav");
+      const defs = [
+        { key: "hangul", label: "🐶 한글" },
+        { key: "english", label: "🔤 영어" },
+        { key: "number", label: "1️⃣2️⃣ 숫자" }
+      ];
+
+      nav.innerHTML = defs.filter((d) => enabled[d.key]).map((d) => {
+        const total = Math.min(limit, ALL_CHAPTERS[d.key].length);
+        const doneCount = visited[d.key].filter((id) => ALL_CHAPTERS[d.key].slice(0, total).some((x) => x.id === id)).length;
+        return `
+          <button class="chapter-btn ${currentTab === d.key ? "active" : ""}" data-tab="${d.key}">
+            <span>${d.label}</span>
+            <span class="chapter-meta">${doneCount >= total ? "완료 ★" : `${doneCount}/${total}`}</span>
+          </button>
+        `;
+      }).join("") + `
+        <button class="chapter-btn fishing-btn ${currentTab === "fishing" ? "active" : ""} ${tickets > 0 || rewardAmt >= 99 ? "unlocked" : ""}" data-tab="fishing">
+          <span>🎣 낚시</span>
+          <span class="chapter-meta">${rewardAmt >= 99 ? "무제한" : tickets > 0 ? `${tickets}번 잡기` : "챕터 깨기"}</span>
+        </button>
+      `;
+    }
+
+    function renderChapter(key) {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+      const limit = getDailyCount();
+      const items = ALL_CHAPTERS[key].slice(0, limit);
+      const vis = visited[key];
+      const isDone = items.every((it) => vis.includes(it.id));
+      const rewardAmt = getRewardAmt();
+      const board = document.getElementById("board");
+
+      board.innerHTML = `
+        <div class="big-grid">
+          ${items.map((it) => `
+            <button class="big-tile ${vis.includes(it.id) ? "visited" : ""}" data-id="${it.id}" style="background:${it.bg};">
+              ${it.visual}
+              <span class="tile-main">${it.label}</span>
+              <span class="tile-badge">${it.sub}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="feedback" id="fb">큰 그림을 꾹 눌러 보세요!</div>
+        ${isDone ? `
+          <div class="reward-box">
+            <div style="font-family:var(--font-display);font-size:21px;">🎉 다 눌렀어요! 물고기 잡으러 갈까요?</div>
+            <button class="btn-reward" id="goPondBtn">🎣 낚시하러 가기!</button>
+          </div>
+        ` : ""}
+      `;
+
+      board.querySelectorAll(".big-tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          const it = items.find((x) => x.id === tile.dataset.id);
+          tile.classList.remove("pop"); void tile.offsetWidth; tile.classList.add("pop");
+          playClip(it.audio);
+          document.getElementById("fb").textContent = `${it.label}! ${it.sub}`;
+
+          if (!visited[key].includes(it.id)) {
+            visited[key].push(it.id);
+            localStorage.setItem(`k2_vis_${key}`, JSON.stringify(visited[key]));
+            const nowDone = items.every((x) => visited[key].includes(x.id));
+            if (nowDone) {
+              if (rewardAmt < 99) setTickets(getTickets() + rewardAmt);
+              const enabled = getEnabledSubjects();
+              const allChapDone = Object.keys(enabled).filter((k) => enabled[k]).every((k) => {
+                const subItems = ALL_CHAPTERS[k].slice(0, getDailyCount());
+                return subItems.every((x) => visited[k].includes(x.id));
+              });
+              if (allChapDone) localStorage.setItem("k2_day", String(getDayNum() + 1));
+              renderChapter(key);
+              return;
+            }
+            tile.classList.add("visited");
+            syncNav();
+          }
+        });
+      });
+
+      const goBtn = document.getElementById("goPondBtn");
+      if (goBtn) {
+        goBtn.addEventListener("click", () => {
+          currentTab = "fishing";
+          sessionStorage.setItem("k2_tab", currentTab);
+          render();
+        });
+      }
+    }
+
+    function renderFishing() {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+      const board = document.getElementById("board");
+      const tickets = getTickets();
+      const rewardAmt = getRewardAmt();
+      const unlimited = rewardAmt >= 99;
+
+      if (!unlimited && tickets <= 0) {
+        board.innerHTML = `
+          <div class="reward-box" style="padding:26px 16px;">
+            <div style="font-size:46px;">🎣</div>
+            <h2 style="font-family:var(--font-display);margin:0;">낚시 기회가 필요해요!</h2>
+            <p style="margin:0;color:var(--ink-muted);">한글 · 영어 · 숫자 챕터 중 하나를 다 누르면 ${rewardAmt}번 잡을 수 있어요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      board.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <h2 style="font-family:var(--font-display);font-size:22px;margin:0;">연못 물고기 잡기!</h2>
+          <span class="pill">${unlimited ? "무제한 잡기" : `남은 기회 ${tickets}번`}</span>
+        </div>
+        <div class="pond-wrap"><canvas id="pondCanvas"></canvas></div>
+        <div class="feedback" id="pondFb">큰 물고기를 손가락으로 톡! 눌러 보세요</div>
+      `;
+
+      const canvas = document.getElementById("pondCanvas");
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.scale(dpr, dpr);
+      const W = rect.width;
+      const H = rect.height;
+
+      const palette = [
+        { id: "mackerel", name: "고등어", emoji: "🐟", size: 36 },
+        { id: "shark", name: "아기 상어", emoji: "🦈", size: 42 },
+        { id: "nemo", name: "니모", emoji: "🐠", size: 32 },
+        { id: "octopus", name: "문어", emoji: "🐙", size: 34 },
+        { id: "turtle", name: "바다거북", emoji: "🐢", size: 36 }
+      ];
+
+      const bubbles = Array.from({ length: 12 }).map(() => ({
+        x: Math.random() * W, y: 60 + Math.random() * (H - 70), r: 3 + Math.random() * 4, vy: 0.4 + Math.random() * 0.6
+      }));
+      const splashes = [];
+      let t = 0;
+
+      const fishes = palette.map((p, i) => ({
+        ...p, x: 60 + i * 75, y: 92 + i * 48, dir: i % 2 === 0 ? 1 : -1, speed: 0.85, phase: Math.random() * Math.PI * 2
+      }));
+
+      let hook = { active: false, x: W / 2, y: 24, caught: null };
+
+      canvas.addEventListener("pointerdown", (e) => {
+        if (hook.active || (!unlimited && getTickets() <= 0)) return;
+        const r = canvas.getBoundingClientRect();
+        const px = e.clientX - r.left;
+        const py = e.clientY - r.top;
+
+        let target = null;
+        for (const f of fishes) {
+          if (Math.hypot(f.x - px, f.y - py) < f.size + 36) { target = f; break; }
+        }
+        if (!target) return;
+
+        hook.active = true; hook.caught = target; hook.x = target.x; hook.y = target.y;
+        for (let i = 0; i < 14; i++) {
+          const ang = (Math.PI * 2 * i) / 14;
+          splashes.push({ x: target.x, y: target.y, vx: Math.cos(ang) * 2.5, vy: Math.sin(ang) * 2.5, life: 26 });
+        }
+        playClip("audio/catch.mp3");
+        addFish();
+        if (!unlimited) setTickets(getTickets() - 1);
+        document.getElementById("pondFb").textContent = `우와! ${target.emoji} ${target.name} 잡았어요! 🎉`;
+      });
+
+      function drawCreature(f) {
+        const wag = Math.sin(t * 0.12 + f.phase) * 5;
+        ctx.save();
+        ctx.translate(f.x, f.y + Math.sin(t * 0.06 + f.phase) * 3);
+        if (f.dir < 0) ctx.scale(-1, 1);
+
+        if (f.id === "shark") {
+          ctx.fillStyle = "#64748B";
+          ctx.beginPath(); ctx.moveTo(-4, -16); ctx.lineTo(-16, -36); ctx.lineTo(8, -16); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(-32, 0); ctx.lineTo(-50, -18 + wag); ctx.lineTo(-42, 0); ctx.lineTo(-50, 16 + wag); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(0, 0, 38, 17, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#F8FAFC"; ctx.beginPath(); ctx.ellipse(2, 7, 29, 9, 0, 0, Math.PI); ctx.fill();
+          ctx.fillStyle = "#E11D48"; ctx.beginPath(); ctx.moveTo(18, 4); ctx.lineTo(34, 4); ctx.lineTo(25, 11); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#FFFFFF";
+          for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.moveTo(20 + k * 4, 4); ctx.lineTo(22 + k * 4, 8); ctx.lineTo(24 + k * 4, 4); ctx.fill(); }
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(24, -5, 3.5, 0, Math.PI * 2); ctx.fill();
+        } else if (f.id === "mackerel") {
+          ctx.fillStyle = "#1D4ED8"; ctx.beginPath(); ctx.moveTo(-28, 0); ctx.lineTo(-42, -14 + wag); ctx.lineTo(-36, 0); ctx.lineTo(-42, 14 + wag); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#E2E8F0"; ctx.beginPath(); ctx.ellipse(0, 0, 32, 14, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#2563EB"; ctx.beginPath(); ctx.ellipse(0, -4, 31, 9, 0, Math.PI, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#1E3A8A"; ctx.lineWidth = 2.6;
+          for (let s = -18; s <= 12; s += 7) { ctx.beginPath(); ctx.moveTo(s, -11); ctx.quadraticCurveTo(s + 2, -6, s - 1, -2); ctx.stroke(); }
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(21, -2, 3.5, 0, Math.PI * 2); ctx.fill();
+        } else if (f.id === "nemo") {
+          ctx.fillStyle = "#EA580C"; ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(-35, -13 + wag); ctx.lineTo(-35, 13 + wag); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#FB923C"; ctx.beginPath(); ctx.ellipse(0, 0, 26, 16, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#FFFFFF"; ctx.strokeStyle = "#1E293B"; ctx.lineWidth = 2.2;
+          [-7, 8].forEach((bx) => { ctx.fillRect(bx - 3.5, -14, 7, 28); ctx.strokeRect(bx - 3.5, -14, 7, 28); });
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(17, -3, 3.2, 0, Math.PI * 2); ctx.fill();
+        } else if (f.id === "octopus") {
+          ctx.strokeStyle = "#F43F5E"; ctx.lineWidth = 6; ctx.lineCap = "round";
+          for (let leg = -2; leg <= 2; leg++) { ctx.beginPath(); ctx.moveTo(leg * 7, 8); ctx.quadraticCurveTo(leg * 9 + wag * 0.5, 22, leg * 10 - wag * 0.6, 30); ctx.stroke(); }
+          ctx.fillStyle = "#FB7185"; ctx.beginPath(); ctx.arc(0, -2, 19, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#FFFFFF"; ctx.beginPath(); ctx.arc(-6, -2, 5.2, 0, Math.PI * 2); ctx.arc(7, -2, 5.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(-5, -2, 2.5, 0, Math.PI * 2); ctx.arc(8, -2, 2.5, 0, Math.PI * 2); ctx.fill();
+        } else if (f.id === "turtle") {
+          ctx.fillStyle = "#10B981"; ctx.beginPath(); ctx.ellipse(9, 14, 8, 14, -0.4, 0, Math.PI * 2); ctx.ellipse(-11, 13, 7, 12, 0.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(27, -2, 10, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0F172A"; ctx.beginPath(); ctx.arc(31, -4, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#047857"; ctx.beginPath(); ctx.ellipse(-2, 0, 24, 16, 0, Math.PI, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#34D399"; ctx.beginPath(); ctx.arc(-7, -7, 4.5, 0, Math.PI * 2); ctx.arc(5, -8, 4.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function tick() {
+        t += 1;
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#EAB308"; ctx.fillRect(0, H - 20, W, 20);
+        ctx.strokeStyle = "#15803D"; ctx.lineWidth = 7; ctx.lineCap = "round";
+        [34, W - 40].forEach((sx, idx) => {
+          ctx.beginPath(); ctx.moveTo(sx, H - 15); ctx.quadraticCurveTo(sx + Math.sin(t * 0.05 + idx) * 8, H - 46, sx + 4, H - 70); ctx.stroke();
+        });
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        bubbles.forEach((b) => {
+          b.y -= b.vy; if (b.y < 44) { b.y = H - 22; b.x = Math.random() * W; }
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        if (hook.active && hook.caught) {
+          hook.y -= 9; hook.caught.x = hook.x; hook.caught.y = hook.y + 16;
+          ctx.strokeStyle = "#FFFFFF"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(hook.x, 0); ctx.lineTo(hook.x, hook.y); ctx.stroke();
+          if (hook.y <= 24) {
+            const f = hook.caught; f.x = f.dir > 0 ? -45 : W + 45; f.y = 92 + Math.random() * (H - 135);
+            hook.active = false; hook.caught = null;
+            if (!unlimited && getTickets() <= 0) { setTimeout(renderFishing, 900); return; }
+          }
+        }
+
+        fishes.forEach((f) => {
+          if (hook.caught !== f) {
+            f.x += f.speed * f.dir;
+            if (f.x > W + 50) f.x = -50;
+            if (f.x < -50) f.x = W + 50;
+          }
+          drawCreature(f);
+        });
+
+        for (let i = splashes.length - 1; i >= 0; i--) {
+          const p = splashes[i]; p.x += p.vx; p.y += p.vy; p.life -= 1;
+          ctx.fillStyle = "#FFFFFF"; ctx.globalAlpha = Math.max(0, p.life / 26);
+          ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.globalAlpha = 1;
+          if (p.life <= 0) splashes.splice(i, 1);
+        }
+
+        animId = requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    function renderParent() {
+      if (animId) { cancelAnimationFrame(animId); animId = null; }
+      const board = document.getElementById("board");
+
+      if (!parentUnlocked) {
+        const a = 3 + Math.floor(Math.random() * 5);
+        const b = 4 + Math.floor(Math.random() * 5);
+        const ans = a + b;
+        const choices = [ans, ans + 1, ans - 2].sort(() => Math.random() - 0.5);
+        board.innerHTML = `
+          <div class="reward-box" style="padding:26px 16px;">
+            <div style="font-size:40px;">🔒</div>
+            <h2 style="font-family:var(--font-display);margin:0;">부모 확인</h2>
+            <p style="margin:0;color:var(--ink-muted);">보호자 전용 설정입니다. 덧셈 정답을 눌러 주세요.</p>
+            <div style="font-family:var(--font-display);font-size:32px;margin:8px 0;">${a} + ${b} = ?</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:340px;">
+              ${choices.map((c) => `<button class="opt-btn parent-ans" data-v="${c}">${c}</button>`).join("")}
+            </div>
+            <div class="feedback" id="pFb"></div>
+          </div>
+        `;
+        board.querySelectorAll(".parent-ans").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (Number(btn.dataset.v) === ans) { parentUnlocked = true; renderParent(); }
+            else document.getElementById("pFb").textContent = "정답이 아니에요. 다시 눌러 주세요.";
+          });
+        });
+        return;
+      }
+
+      const enabled = getEnabledSubjects();
+      const dailyCount = getDailyCount();
+      const rewardAmt = getRewardAmt();
+
+      board.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h2 style="font-family:var(--font-display);margin:0;font-size:22px;">👨‍👩‍👦 둘째 부모 관리 모드</h2>
+            <p style="margin:2px 0 0;font-size:14px;color:var(--ink-muted);">Day ${getDayNum()} · 잡은 물고기 ${getFishCount()}마리</p>
+          </div>
+          <button class="mini-chip on" id="exitParentBtn">아기 모드로 돌아가기</button>
+        </div>
+
+        <div class="parent-grid">
+          <div class="parent-card">
+            <h3>📚 챕터 켜기 / 끄기</h3>
+            <div class="chip-row">
+              ${[["hangul", "한글"], ["english", "영어"], ["number", "숫자"]].map(([k, lbl]) =>
+                `<button class="mini-chip subj-toggle ${enabled[k] ? "on" : ""}" data-k="${k}">${lbl}</button>`
+              ).join("")}
+            </div>
+          </div>
+
+          <div class="parent-card">
+            <h3>📝 챕터당 카드 수</h3>
+            <div class="chip-row">
+              ${[3, 5, 6].map((n) => `<button class="mini-chip cnt-btn ${dailyCount === n ? "on" : ""}" data-n="${n}">${n}개</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="parent-card">
+            <h3>🎣 챕터 완료 시 낚시 횟수</h3>
+            <div class="chip-row">
+              ${[[3, "3회"], [5, "5회"], [10, "10회"], [15, "15회"], [99, "무제한"]].map(([n, lbl]) =>
+                `<button class="mini-chip rew-btn ${rewardAmt === n ? "on" : ""}" data-n="${n}">${lbl}</button>`
+              ).join("")}
+            </div>
+          </div>
+
+          <div class="parent-card">
+            <h3>🎟️ 낚시 기회 & 진행 관리</h3>
+            <div class="chip-row">
+              <button class="mini-chip" id="add5Tickets">+5회 추가</button>
+              <button class="mini-chip" id="resetTodayBtn">오늘 놀이 새로 하기</button>
+              <button class="mini-chip" id="resetTicketsBtn">기회 0으로</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("exitParentBtn").addEventListener("click", () => {
+        currentTab = "hangul"; parentUnlocked = false; render();
+      });
+
+      board.querySelectorAll(".subj-toggle").forEach((b) => {
+        b.addEventListener("click", () => {
+          const cur = getEnabledSubjects();
+          const k = b.dataset.k;
+          if (cur[k] && Object.values(cur).filter(Boolean).length <= 1) return;
+          cur[k] = !cur[k];
+          localStorage.setItem("k2_cfg_subjects", JSON.stringify(cur));
+          syncNav(); renderParent();
+        });
+      });
+
+      board.querySelectorAll(".cnt-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          localStorage.setItem("k2_cfg_count", b.dataset.n);
+          syncNav(); renderParent();
+        });
+      });
+
+      board.querySelectorAll(".rew-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          localStorage.setItem("k2_cfg_reward", b.dataset.n);
+          syncNav(); renderParent();
+        });
+      });
+
+      document.getElementById("add5Tickets").addEventListener("click", () => { setTickets(getTickets() + 5); renderParent(); });
+      document.getElementById("resetTicketsBtn").addEventListener("click", () => { setTickets(0); renderParent(); });
+      document.getElementById("resetTodayBtn").addEventListener("click", () => {
+        ["hangul", "english", "number"].forEach((k) => { visited[k] = []; localStorage.removeItem(`k2_vis_${k}`); });
+        syncNav(); renderParent();
+      });
+    }
+
+    function render() {
+      syncNav();
+      if (currentTab === "parent") renderParent();
+      else if (currentTab === "fishing") renderFishing();
+      else renderChapter(currentTab);
+    }
+
+    document.getElementById("chapterNav").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chapter-btn");
+      if (!btn) return;
+      currentTab = btn.dataset.tab;
+      sessionStorage.setItem("k2_tab", currentTab);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
