@@ -2,9 +2,17 @@ package com.uagong.kidsfirst;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.WindowManager;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -20,13 +28,22 @@ public class MainActivity extends Activity {
     private static final String VIRTUAL_HOST = "appassets.local";
     private WebView webView;
     private long lastBackTime = 0;
+    private String requestedMode = "auto";
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        // 노치·펀치홀 화면에서도 가로/세로 모두 꽉 차게 (API 28+)
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams attrs = getWindow().getAttributes();
+            attrs.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            getWindow().setAttributes(attrs);
+        }
+
         webView = new WebView(this);
+        webView.setBackgroundColor(0xFFFFFFFF);
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();
@@ -37,6 +54,9 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(true);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
+
+        // 웹의 화면 방향 버튼(🔄 자동/가로/세로) → 실제 Activity 방향 제어 브리지
+        webView.addJavascriptInterface(new OrientationBridge(), "AndroidApp");
 
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
@@ -65,6 +85,37 @@ public class MainActivity extends Activity {
         webView.loadUrl("https://" + VIRTUAL_HOST + "/index.html");
     }
 
+    /** JS의 AndroidApp.setOrientation('auto'|'landscape'|'portrait') 브리지 */
+    public class OrientationBridge {
+        @JavascriptInterface
+        public void setOrientation(final String mode) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    applyRequestedOrientation(mode);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public String getOrientation() {
+            return requestedMode;
+        }
+    }
+
+    private void applyRequestedOrientation(String mode) {
+        if (mode == null) mode = "auto";
+        requestedMode = mode;
+        if ("landscape".equals(mode)) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);
+        } else if ("portrait".equals(mode)) {
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT);
+        } else {
+            // 기기의 '자동 회전' 설정과 무관하게 센서를 따라 4방향 회전 (fullSensor)
+            setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
+        }
+    }
+
     private String getMimeType(String path) {
         if (path.endsWith(".html")) return "text/html";
         if (path.endsWith(".js")) return "application/javascript";
@@ -82,7 +133,16 @@ public class MainActivity extends Activity {
     }
 
     private void applyImmersiveMode() {
-        getWindow().getDecorView().setSystemUiVisibility(
+        View decor = getWindow().getDecorView();
+        if (Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            WindowInsetsController controller = getWindow().getInsetsController();
+            if (controller != null) {
+                controller.hide(WindowInsets.Type.systemBars());
+                controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+            }
+        }
+        decor.setSystemUiVisibility(
             View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                 | View.SYSTEM_UI_FLAG_FULLSCREEN
                 | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
@@ -90,6 +150,34 @@ public class MainActivity extends Activity {
                 | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
                 | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
         );
+    }
+
+    /** 회전·폴드(플립) 펼침/접힘 시: Activity 재생성 없이 이머시브 모드와 WebView 레이아웃을 다시 적용 */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        applyImmersiveMode();
+        if (webView != null) {
+            ViewGroup.LayoutParams lp = webView.getLayoutParams();
+            if (lp != null) {
+                lp.width = ViewGroup.LayoutParams.MATCH_PARENT;
+                lp.height = ViewGroup.LayoutParams.MATCH_PARENT;
+                webView.setLayoutParams(lp);
+            }
+            webView.requestLayout();
+            webView.invalidate();
+            webView.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    applyImmersiveMode();
+                    if (webView != null) {
+                        // 웹 쪽 레이아웃·캔버스를 새 크기로 즉시 다시 계산
+                        webView.evaluateJavascript(
+                            "window.dispatchEvent(new Event('resize'));", null);
+                    }
+                }
+            }, 120);
+        }
     }
 
     @Override

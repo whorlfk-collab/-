@@ -1,7 +1,16 @@
-# 우리아이 공부방 (Kids Study Room) v3.0.2
+# 우리아이 공부방 (Kids Study Room) v3.0.3
 
 두 아이를 위해 만든 **통합 맞춤 학습·놀이 앱**입니다.  
 한 앱 안에서 아이 프로필(이름 + 생년월)을 선택하면, 만 나이에 따라 **베이비(만 1~2세) · 키즈(만 3~4세) · 주니어(만 5세+)** 커리큘럼과 게임 난이도가 자동으로 맞춰집니다.
+
+## v3.0.3 주요 변경 사항
+
+- 🔄 **화면 방향 전환 수정 (가로 ↔ 세로)** — 안드로이드 앱의 화면 방향을 `fullUser` → **`fullSensor`** 로 바꿔, 스마트폰의 ‘화면 자동 회전’ 설정이 꺼져 있어도 기기를 돌리면 가로/세로가 실제로 회전합니다.
+- 📱 **폴더블(갤럭시 Z 플립) 대응** — `resizeableActivity="true"`, `configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"` 적용 + `onConfigurationChanged()`에서 이머시브 모드와 WebView 레이아웃을 다시 적용. 플립을 접은 좁은 화면(360×800·344×882), 편 가로(800×360·882×344), 펼친 화면 모두에서 레이아웃·캔버스가 새 크기로 즉시 다시 계산됩니다.
+- 🔄 **화면 방향 버튼 (🔄 자동 → 가로 → 세로)** — 상단 탭 줄에 방향 버튼을 추가했습니다. 부모 모드 `📱 화면 방향` 설정에서도 고를 수 있습니다.
+  - **안드로이드 앱**: 버튼이 WebView 브리지(`AndroidApp.setOrientation('auto'|'landscape'|'portrait')`)로 실제 OS 화면 방향을 제어합니다.
+  - **아이폰 미니앱 등 세로 고정 뷰어**: ‘가로’를 누르면 화면을 90° 돌린 가로 미리보기로 전환되어, 폰을 옆으로 돌려 가로 레이아웃을 그대로 볼 수 있습니다. (CSS 컨테이너 단위 `cqw/cqh` 기반으로 회전 상태에서도 글자·여백·캔버스가 정확히 맞춰집니다)
+- 🧪 **검증** — Playwright로 390×844 ↔ 844×390(동적 전환), 360×800 ↔ 800×360(플립), 344×882 ↔ 882×344(플립 베이비), 1000×600(갤럭시 탭 S6 Lite), 800×800(정사각)에서 가로↔세로 전환 시 레이아웃 전환·가로 넘침 0건·`pageerror` 0건을 확인했습니다.
 
 ## v3.0.2 주요 변경 사항
 
@@ -34,12 +43,12 @@
 - 통합 앱: [`kids-study-room.apk`](../../releases/latest/download/kids-study-room.apk)
 - 기존 첫째 공부방 덮어쓰기용 동일 파일: [`kids-first-fishing.apk`](../../releases/latest/download/kids-first-fishing.apk)
 - 패키지명 `com.uagong.kidsfirst`, 기존과 같은 디버그 서명 키라 이전 버전 위에 덮어쓰기 설치할 수 있습니다.
-- 화면 방향은 `fullUser`로 자유 회전을 지원합니다.
+- 화면 방향은 `fullSensor`로 자동 회전(기기 센서)을 따르며, 상단의 `🔄` 버튼으로 자동/가로/세로를 고정할 수 있습니다.
 
 ## 프로젝트 구조
 
 ```
-first/   통합 우리아이 공부방 앱 (com.uagong.kidsfirst, v3.0.2)
+first/   통합 우리아이 공부방 앱 (com.uagong.kidsfirst, v3.0.3)
 second/  이전 둘째 놀이방 소스 (v3.0.0 릴리스에는 통합 앱 1종만 배포)
 ```
 
