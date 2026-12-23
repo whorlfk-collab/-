@@ -938,6 +938,7 @@
     return base;
   }
   function isSoundFirst(){ return lsGet('k1_cfg_soundfirst', '1') === '1'; }
+  function isBilingual(){ return lsGet('k1_cfg_bilingual', '1') === '1'; }
 
   const state = {
     day: Math.min(30, Math.max(1, Number(lsGet('k1_day', 1)) || 1)),
@@ -997,33 +998,107 @@
     if (m && window.APP_AUDIO && window.APP_AUDIO[m[1]]) return window.APP_AUDIO[m[1]];
     return p;
   }
-  let seqToken = 0, seqTimer = null;
+  /* v3.0.1 한·영 연속 재생: 한국어 클립 뒤에 짝이 되는 영어 클립을 300ms 간격으로 이어 듣는다 */
+  const BI_GAP = 300;
+  const BI_KO_TO_EN = [
+    { re: /^audio\/ko_w_(.+)\.mp3$/, to: id => 'audio/en_w_' + id + '.mp3' },
+    { re: /^audio\/ko_num_(\d+)\.mp3$/, to: id => 'audio/en_num_' + id + '.mp3' },
+    { re: /^audio\/ko_fish_(.+)\.mp3$/, to: id => 'audio/en_fish_' + id + '.mp3' },
+    { re: /^audio\/ko_abc_(.+)\.mp3$/, to: id => 'audio/en_word_' + id + '.mp3' }
+  ];
+  const BI_EN_TO_KO = { re: /^audio\/en_word_(.+)\.mp3$/, to: id => 'audio/ko_abc_' + id + '.mp3' };
+  function enFollowFor(src){
+    if (!src) return null;
+    for (const p of BI_KO_TO_EN) { const m = p.re.exec(src); if (m) return p.to(m[1]); }
+    return null;
+  }
+  function koMeaningFor(src){
+    if (!src) return null;
+    const m = BI_EN_TO_KO.re.exec(src); return m ? BI_EN_TO_KO.to(m[1]) : null;
+  }
+  function listSrc(it){ return (typeof it === 'string') ? it : (it && it.src); }
+  function biSeq(list){
+    if (!list || !list.length) return list || [];
+    if (!isBilingual()) return Array.isArray(list) ? list.slice() : list;
+    const out = [];
+    list.forEach((raw, idx) => {
+      const it = (typeof raw === 'string') ? { src: raw } : Object.assign({}, raw);
+      const prev = idx > 0 ? listSrc(list[idx - 1]) : null;
+      const next = idx < list.length - 1 ? listSrc(list[idx + 1]) : null;
+      const add = enFollowFor(it.src) || koMeaningFor(it.src);
+      if (!add) { out.push(it); return; }
+      if (next === add) {
+        // 이미 짝이 바로 뒤에 있으면 두 클립 사이 간격만 한·영 간격(300ms)으로 맞춘다
+        it.gap = Math.max(it.gap === undefined ? 0 : it.gap, BI_GAP);
+        out.push(it); return;
+      }
+      if (prev === add) {
+        // 한국어 뜻이 영어 뒤에 이미 붙어 있으면 그 사이 간격을 맞춘다
+        const prevOut = out.length ? out[out.length - 1] : null;
+        if (prevOut && (prevOut.gap === undefined || prevOut.gap < BI_GAP)) prevOut.gap = BI_GAP;
+        out.push(it); return;
+      }
+      const afterGap = it.gap === undefined ? 200 : it.gap;
+      out.push(Object.assign({}, it, { gap: BI_GAP }));
+      out.push({ src: add, gap: afterGap });
+    });
+    return out;
+  }
+  function fishCatchItems(f, isNew, delay){
+    const cheer = f.rarity === 'legendary' ? 'audio/c_legend.mp3' : (f.rarity === 'rare' ? 'audio/c_rare.mp3' : 'audio/c_bigfish.mp3');
+    const bi = isBilingual();
+    const items = [
+      { src: cheer, gap: 320, delay: delay || 0 },
+      { src: 'audio/ko_fish_' + f.id + '.mp3', gap: bi ? BI_GAP : 200 }
+    ];
+    if (bi) items.push({ src: 'audio/en_fish_' + f.id + '.mp3', gap: isNew ? 420 : 200 });
+    if (isNew) items.push({ src: 'audio/c_newdex.mp3' });
+    return items;
+  }
+  let seqToken = 0, seqTimer = null, seqLaterTimers = new Set();
+  function clearVoiceTimers(){
+    if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; }
+    seqLaterTimers.forEach(id => clearTimeout(id));
+    seqLaterTimers.clear();
+  }
   function stopVoice(){
     seqToken++;
-    if (seqTimer) { clearTimeout(seqTimer); seqTimer = null; }
+    clearVoiceTimers();
     try { voice.pause(); } catch(e){}
-    voice.onended = null;
+    voice.onended = null; voice.onloadedmetadata = null;
+  }
+  function seqLater(ms, fn){
+    const token = seqToken;
+    const id = setTimeout(() => { seqLaterTimers.delete(id); if (token === seqToken) fn(); }, ms);
+    seqLaterTimers.add(id);
+    return id;
   }
   function playSeq(list, onDone){
     stopVoice();
+    list = list || [];
+    if (!list.length) { if (onDone) onDone(); return; }
     const token = seqToken;
     let i = 0;
     const next = () => {
       if (token !== seqToken) return;
       if (i >= list.length) { if (onDone) onDone(); return; }
-      const it = (typeof list[i] === 'string') ? { src: list[i] } : list[i];
-      i++;
-      const rate = it.rate || getSpeed();
-      try {
-        voice.src = resolveSrc(it.src);
-        voice.currentTime = 0;
-        voice.playbackRate = rate;
-        voice.defaultPlaybackRate = rate;
-        voice.onloadedmetadata = () => { try { voice.playbackRate = rate; } catch(e){} };
-        voice.onended = () => { seqTimer = setTimeout(next, it.gap === undefined ? 200 : it.gap); };
-        const p = voice.play();
-        if (p && p.catch) p.catch(() => { seqTimer = setTimeout(next, 120); });
-      } catch(e){ seqTimer = setTimeout(next, 100); }
+      const raw = list[i++];
+      const it = (typeof raw === 'string') ? { src: raw } : raw;
+      const start = () => {
+        if (token !== seqToken) return;
+        const rate = it.rate || getSpeed();
+        try {
+          voice.src = resolveSrc(it.src);
+          voice.currentTime = 0;
+          voice.playbackRate = rate;
+          voice.defaultPlaybackRate = rate;
+          voice.onloadedmetadata = () => { try { voice.playbackRate = rate; } catch(e){} };
+          voice.onended = () => { if (token !== seqToken) return; seqTimer = setTimeout(next, it.gap === undefined ? 200 : it.gap); };
+          const p = voice.play();
+          if (p && p.catch) p.catch(() => { if (token !== seqToken) return; seqTimer = setTimeout(next, 120); });
+        } catch(e){ seqTimer = setTimeout(next, 100); }
+      };
+      if (it.delay) seqTimer = setTimeout(start, it.delay); else start();
     };
     next();
   }
@@ -2560,7 +2635,8 @@
 
   function go(newTab, subj){
     studyToken++;
-    stopFishing(); stopGames();
+    clearPromptTimer(); clearAdvanceTimer();
+    stopVoice(); stopFishing(); stopGames();
     if (newTab === 'fishing') { newTab = 'games'; currentGame = 'fishing'; }
     if (newTab === 'parent') { if (tab === 'parent') { parentUnlocked = false; newTab = 'home'; } }
     if (newTab === 'games' && tab !== 'games' && !currentGame) { /* keep hub */ }
@@ -2572,6 +2648,7 @@
   }
 
   function render(){
+    clearPromptTimer(); clearAdvanceTimer();
     stopVoice();
     stopFishing(); stopGames();
     syncHeader();
@@ -2927,7 +3004,7 @@
     }));
 
     // tools
-    $('#listenPrompt').addEventListener('click', () => { playSfx('click'); stopVoice(); playSeq(q.autoSeq, () => { revealVeil(); }); });
+    $('#listenPrompt').addEventListener('click', () => { playSfx('click'); stopVoice(); playSeq(biSeq(q.autoSeq), () => { revealVeil(); }); });
     $$('[data-listen]', main).forEach(b => b.addEventListener('click', () => { playSfx('click'); const l = q.listen[Number(b.dataset.listen)]; playSeq([l.src]); }));
     $('#hintBtn').addEventListener('click', () => showHint());
 
@@ -2939,21 +3016,25 @@
     }
 
     if (q.repeat) {
-      $('#repeatListen').addEventListener('click', () => { playSfx('click'); playSeq(q.repeat.audio); });
+      $('#repeatListen').addEventListener('click', () => { playSfx('click'); playSeq(biSeq(q.repeat.audio)); });
       $('#spokeBtn').addEventListener('click', onSpoke);
     }
 
     bindAnswerInteractions();
     if (q.type === 'hangulTrace' || q.type === 'engTrace' || q.type === 'numTrace') bindTrace();
 
-    // auto prompt voice
+    // auto prompt voice (한·영 연속 듣기 켜짐이면 한국어 뒤 영어까지 이어서)
     const token = ++studyToken;
-    seqTimer = setTimeout(() => {
+    clearPromptTimer(); clearAdvanceTimer();
+    promptTimer = setTimeout(() => {
+      promptTimer = null;
       if (token !== studyToken) return;
-      playSeq(q.autoSeq, () => { if (token === studyToken) { revealVeil(); if (q.repeat) { /* leave repeat visible */ } } });
+      playSeq(biSeq(q.autoSeq), () => { if (token === studyToken) { revealVeil(); if (q.repeat) { /* leave repeat visible */ } } });
     }, 320);
   }
-  let studyToken = 0;
+  let studyToken = 0, promptTimer = null, advanceTimer = null;
+  function clearPromptTimer(){ if (promptTimer) { clearTimeout(promptTimer); promptTimer = null; } }
+  function clearAdvanceTimer(){ if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; } }
 
   function revealVeil(){
     const veil = $('#veil');
@@ -2972,7 +3053,7 @@
     const hb = $('#hintBubble'), ht = $('#hintText');
     hb.classList.add('show'); ht.textContent = q.hintText || '천천히 다시 살펴보세요!';
     $('#hintBtn').classList.remove('glow');
-    playSeq(q.hintAudio || ['audio/h_hangul.mp3']);
+    playSeq(biSeq(q.hintAudio || ['audio/h_hangul.mp3']));
     // visual clue highlight
     const zone = $('#answerZone');
     if (q.type === 'hangulFirst') { const bl = $('#veil .blank'); if (bl) bl.classList.add('hint-glow'); }
@@ -3023,10 +3104,11 @@
         fxBurst(r.left + r.width / 2, r.top + r.height / 2, 46);
         cheerPop(pick(['대단해!', '정답!', '멋져!', '최고!']));
         state.solvedTotal += 1; bumpStat('solved');
-        playSeq(q.correctAudio || ['audio/c_cheer2.mp3']);
+        playSeq(biSeq(q.correctAudio || ['audio/c_cheer2.mp3']));
         const delay = q.type === 'compare' ? 1500 : 1650;
         const tok = studyToken;
-        seqTimer = setTimeout(() => { if (tok === studyToken) advanceAfterCorrect(); }, delay);
+        clearAdvanceTimer();
+        advanceTimer = setTimeout(() => { advanceTimer = null; if (tok === studyToken) advanceAfterCorrect(); }, delay);
       } else {
         wrongGentle(btn);
       }
@@ -3081,8 +3163,8 @@
       cheerPop(pick(['대단해!', '잘 썼어!', '최고!']));
       const fb = $('#feedback'); fb.classList.remove('warn'); fb.textContent = '정말 잘 썼어요! ★';
       state.solvedTotal += 1; bumpStat('solved');
-      playSeq(q.correctAudio || ['audio/c_cheer2.mp3']);
-      const tok = studyToken; seqTimer = setTimeout(() => { if (tok === studyToken) advanceAfterCorrect(); }, 1500);
+      playSeq(biSeq(q.correctAudio || ['audio/c_cheer2.mp3']));
+      const tok = studyToken; clearAdvanceTimer(); advanceTimer = setTimeout(() => { advanceTimer = null; if (tok === studyToken) advanceAfterCorrect(); }, 1500);
     });
   }
 
@@ -3254,8 +3336,8 @@
     if (got) {
       $('#mKo', bg).addEventListener('click', () => playSeq(['audio/ko_fish_' + f.id + '.mp3']));
       $('#mEn', bg).addEventListener('click', () => playSeq(['audio/en_fish_' + f.id + '.mp3']));
-      $('#mBoth', bg).addEventListener('click', () => playSeq(['audio/ko_fish_' + f.id + '.mp3', { src: 'audio/en_fish_' + f.id + '.mp3', gap: 260 }]));
-      if (c > 0) playSeq(['audio/ko_fish_' + f.id + '.mp3']);
+      $('#mBoth', bg).addEventListener('click', () => playSeq([{ src: 'audio/ko_fish_' + f.id + '.mp3', gap: BI_GAP }, { src: 'audio/en_fish_' + f.id + '.mp3', gap: 260 }]));
+      if (c > 0) playSeq(biSeq(['audio/ko_fish_' + f.id + '.mp3']));
     }
     const close = () => { stopVoice(); bg.remove(); };
     $('#mClose', bg).addEventListener('click', close);
@@ -3459,8 +3541,7 @@
       caught = true; lastFish = hit.f;
       const result = recordCatch(hit.f, hit.ci);
       playSfx(hit.f.rarity === 'legendary' ? 'bigcatch' : 'fanfare');
-      playSeq([hit.f.rarity === 'rare' ? 'audio/c_rare.mp3' : 'audio/c_bigfish.mp3']);
-      if (result.newRecord) setTimeout(() => playSeq(['audio/c_newdex.mp3']), 1400);
+      playSeq(fishCatchItems(hit.f, result.isNew, 0));
       fxBurst(W * .5, H * .4, 70, { power: 1.3 });
       cheerPop(result.newRecord ? '🏆 신기록!' : (hit.ci.grade === '대물!' ? '대물이다!!' : '잡았다!'));
       for (let i = 0; i < 16; i++) particles.push({ x: hit.x, y: hit.y, vx: (Math.random() - .5) * 5, vy: -2 - Math.random() * 4, life: 1 });
@@ -3644,9 +3725,7 @@
       const result = recordCatch(f, ci);
       const isNew = result.isNew;
       playSfx(rare === 'legendary' ? 'bigcatch' : 'fanfare');
-      const v = rare === 'legendary' ? 'audio/c_legend.mp3' : (rare === 'rare' ? 'audio/c_rare.mp3' : 'audio/c_bigfish.mp3');
-      setTimeout(() => { if (running && tab === 'games') playSeq([v]); }, 350);
-      if (isNew) setTimeout(() => { if (running && tab === 'games') playSeq(['audio/c_newdex.mp3']); }, 2300);
+      playSeq(fishCatchItems(f, isNew, 350));
       fxBurst(W * .5, H * .38, result.newRecord ? 120 : (rare === 'legendary' ? 100 : 70), { power: 1.4 });
       cheerPop(result.newRecord ? '🏆 신기록!' : (ci.grade === '대물!' ? '대물이다!!' : (rare === 'legendary' ? '전설 대어!!' : (rare === 'rare' ? '희귀 대어!' : '낚았다!'))));
       setStage('DONE');
@@ -4172,7 +4251,7 @@
       floaters.push({ x: hit.x, y: hit.y, text: '+' + gain, life: 1 });
       playSfx(hit.type === 'star' ? 'star' : 'pop', .85);
       fxBurst(rect.left + hit.x, rect.top + hit.y, hit.type === 'star' ? 22 : 9, { power: .65, up: 1 });
-      if (hit.type === 'fish') setTimeout(() => { try { playSeq([{ src: 'audio/ko_fish_' + hit.f.id + '.mp3', gap: 0 }]); } catch(_){} }, 0);
+      if (hit.type === 'fish') playSeq(biSeq([{ src: 'audio/ko_fish_' + hit.f.id + '.mp3', gap: 200 }]));
       setTimeout(() => { objects = objects.filter(o => o !== hit); }, 90);
     }
     canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); tapPop(e); });
@@ -4451,6 +4530,7 @@
     const dailyCount = getDailyCount();
     const rewardAmt = getReward();
     const sf = isSoundFirst();
+    const bi = isBilingual();
     const summaries = profiles.map(profileSummary);
     const activeSummary = summaries.find(x => x.id === activeId) || summaries[0];
     const tierOver = lsGet('k1_cfg_tier', 'auto');
@@ -4518,8 +4598,9 @@
             <h3>🔊 소리 · 속도 설정</h3>
             <div class="chip-row">
               <button class="mini-chip ${sf ? 'on' : ''}" id="soundFirstBtn">👂 소리 먼저 ${sf ? 'ON' : 'OFF'}</button>
+              <button class="mini-chip ${bi ? 'on' : ''}" id="bilingualBtn">🌐 한·영 연속 듣기 ${bi ? 'ON' : 'OFF'}</button>
             </div>
-            <p style="margin:0;font-size:.66rem;color:var(--muted);line-height:1.3">ON이면 문제가 뜰 때 음성을 먼저 듣고 글자가 드러나요.</p>
+            <p style="margin:0;font-size:.66rem;color:var(--muted);line-height:1.3">소리 먼저 ON이면 문제가 뜰 때 음성을 먼저 듣고 글자가 드러나요.<br>한·영 연속 듣기 ON이면 한국어 낱말·숫자·물고기 이름을 읽은 뒤 0.3초 뒤에 영어 음성을 이어서 들려줘요.</p>
             <h3 style="margin-top:.1rem">🐢 음성 속도</h3>
             <div class="chip-row">
               ${SPEEDS.map((r, i) => `<button class="mini-chip spd-btn ${speedIdx === i ? 'on' : ''}" data-i="${i}">${r}배속</button>`).join('')}
@@ -4585,6 +4666,7 @@
     $('#add5Tickets').addEventListener('click', () => { playSfx('click'); state.tickets += 5; saveState(); syncHeader(); renderParent(); });
     $('#resetTicketsBtn').addEventListener('click', () => { playSfx('click'); state.tickets = 0; saveState(); syncHeader(); renderParent(); });
     $('#soundFirstBtn').addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_soundfirst', isSoundFirst() ? '0' : '1'); renderParent(); });
+    $('#bilingualBtn').addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_bilingual', isBilingual() ? '0' : '1'); renderParent(); });
     $$('.spd-btn', main).forEach(b => b.addEventListener('click', () => { playSfx('click'); speedIdx = Number(b.dataset.i); lsSet('k1_speed_idx', speedIdx); syncHeader(); renderParent(); playSeq(['audio/c_cheer1.mp3']); }));
     $$('.tier-chip[data-ti]', main).forEach(b => b.addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_tier', b.dataset.ti); tier = currentTier(); syncHeader(); renderParent(); }));
     $$('.mini-select[data-glvl]', main).forEach(sel => sel.addEventListener('change', () => { playSfx('click'); lsSet('k1_cfg_lvl_' + sel.dataset.glvl, sel.value); renderParent(); }));
