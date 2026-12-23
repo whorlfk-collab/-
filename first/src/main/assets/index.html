@@ -453,6 +453,159 @@
   .toast{ position:fixed; left:50%; bottom: 3.5vh; transform:translateX(-50%); z-index:980; background: rgba(15,48,70,.95); color:#fff; font-family:'Jua',sans-serif; font-size: clamp(.9rem, 2.4vh, 1.15rem); padding:.4rem 1rem; border-radius:999px; animation: toastIn .25s; pointer-events:none; }
   @keyframes toastIn{ from{ opacity:0; transform: translate(-50%, 10px);} to{ opacity:1; transform: translate(-50%,0);} }
   .hidden{ display:none !important; }
+
+  /* ══════════════ 반응형: 좁은 화면 · 세로 스마트폰 · 짧은 가로 화면 ══════════════ */
+  .study-top{ flex-wrap:wrap; row-gap:.28rem; column-gap:.22rem; overflow:visible; }
+  .subj-pill{ font-size: clamp(.7rem, min(2.1vh, 1.05vw), .98rem); padding: 0 clamp(4px, .55vw, 10px); }
+  .dots{ flex:0 1 auto; flex-wrap:wrap; gap:.2rem; }
+  .dot{ width: clamp(8px, 1.05vw, 16px); height: clamp(6px, 1.2vh, 10px); }
+  .dot.now{ width: clamp(14px, 1.6vw, 26px); }
+  .overlay-card{ overflow-y:auto; }
+
+  /* 스마트폰 가로(짧은 높이)에서 상단/여백을 살짝 줄여 학습 카드가 넉넉히 보이게 */
+  @media (orientation: landscape) and (max-height: 470px){
+    .topbar{ height: clamp(40px, 10vh, 48px); }
+    .main{ padding: 4px clamp(6px, 1.2vw, 12px) 4px; }
+    .panel{ padding: 5px clamp(6px, 1vw, 10px); }
+  }
+
+  @media (orientation: portrait){
+    html{ font-size: clamp(14px, 4.05vw, 22px); }
+    html, body{ height:auto; min-height:100%; }
+    body{ min-height:100dvh; overflow-x:hidden; overflow-y:auto; }
+    .app{ height:auto; min-height:100dvh; overflow:visible; }
+    .main{ flex:1 0 auto; }
+    .view{ height:auto; min-height:0; }
+
+    /* 헤더: 1행 브랜드+배지, 2행 탭 (필요하면 자연스럽게 줄바꿈) */
+    .topbar{ position:sticky; top:0; height:auto; flex-wrap:wrap; padding:6px 8px; gap:6px 8px; }
+    .brand{ flex:0 1 auto; gap:.35rem; }
+    .brand-img{ height:32px; }
+    .brand-name{ font-size: clamp(15px, 4vw, 21px); }
+    .brand-sub{ display:none; }
+    .hbadges{ flex:1 1 auto; justify-content:flex-end; flex-wrap:wrap; gap:.22rem; }
+    .pill{ height:30px; padding:0 6px; font-size: clamp(10.5px, 2.6vw, 14px); border-width:2px; }
+    .tabs{ order:3; flex:1 0 100%; justify-content:space-between; gap:.25rem; overflow:visible; }
+    .tab-btn{ flex:1 1 0; min-width:0; justify-content:center; height:36px; padding:0 3px; font-size: clamp(11px, 3vw, 16px); gap:.15rem; }
+
+    /* 홈: 지도 → 오늘의 모험 세로 배치 */
+    .home-grid{ grid-template-columns: minmax(0,1fr); height:auto; gap:10px; }
+    .map-panel{ padding:8px 10px; }
+    .map-title{ font-size:1.15rem; }
+    .map-stage{ flex:0 0 auto; aspect-ratio: 6 / 5.25; }
+    .day-node .n{ font-size: clamp(1rem, 4.4vw, 1.5rem); }
+    .day-node .mk{ font-size: clamp(.62rem, 2.7vw, .9rem); }
+    .today-col{ min-height:0; }
+    .today-card{ flex:0 0 auto; gap:10px; }
+    .mascot{ height:72px; }
+    .speech .day-tag{ font-size:.82rem; }
+    .speech .say{ font-size:1.02rem; }
+    .mission-grid{ flex:0 0 auto; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:minmax(62px, auto); }
+    .mission-card{ padding:8px 10px; gap:.5rem; }
+    .mission-ico{ width:40px; height:40px; font-size:1.45rem; border-radius:.8rem; }
+    .mission-name{ font-size:.94rem; }
+    .today-foot{ flex-wrap:wrap; }
+    .go-btn{ min-height:48px; }
+    .fish-candy{ min-height:48px; font-size:.9rem; }
+
+    /* 학습: 문제 패널 → 답 패널 세로 배치, 세로 스크롤 허용 */
+    .study-grid{ grid-template-columns: minmax(0,1fr); height:auto; gap:10px; }
+    .q-panel{ gap:.38rem; padding:8px 11px; }
+    .subj-pill{ height:36px; font-size: clamp(12px, 3.4vw, 16px); padding:0 10px; }
+    .counter{ font-size:.82rem; }
+    .dots{ gap:.25rem; }
+    .dot{ width:11px; height:7px; }
+    .dot.now{ width:20px; }
+    .q-area{ flex:0 0 auto; overflow:visible; gap:.3rem; padding:.1rem 0; }
+    .q-prompt{ font-size:1.02rem; }
+    .q-emoji{ font-size: clamp(3.2rem, 19vw, 5.4rem); }
+    .q-word{ font-size: clamp(2.1rem, 12.5vw, 3.6rem); }
+    .q-tools{ gap:.35rem; }
+    .btn{ min-height:42px; font-size:.88rem; padding:.2rem 12px; }
+    .btn.mic-btn{ min-height:44px; font-size:.86rem; padding:.2rem 10px; }
+    .repeat-box{ flex-wrap:nowrap; gap:5px; }
+    .repeat-text{ flex:1 1 0; min-width:0; }
+    .repeat-big{ white-space:normal; font-size: clamp(1.05rem, 5vw, 1.5rem); }
+    .repeat-box .mic-btn{ flex:0 0 auto; }
+    .veil-cover{ width:max(100%, min(20rem, 84vw)); white-space:nowrap; font-size:.82rem; }
+    .hint-bubble{ width:100%; }
+    .answer-panel{ min-height: clamp(210px, 52vw, 360px); padding:10px 12px; }
+    .answer-zone{ overflow:visible; }
+    .opt-grid{ gap:8px; }
+    .opt-btn{ min-height: clamp(72px, 20vw, 120px); font-size: clamp(1.7rem, 8.5vw, 2.6rem); }
+    .opt-btn.emoji{ font-size: clamp(2.4rem, 13vw, 4.2rem); }
+    .opt-grid.four{ max-width:100%; }
+    .num-opt{ font-size: clamp(1.5rem, 7vw, 2.4rem) !important; }
+    .count-items{ max-height:none; gap:4px; }
+    .count-item{ font-size: clamp(1.3rem, 6.4vw, 2rem); }
+    .compare-row{ height:auto; }
+    .compare-card{ min-height: clamp(90px, 30vw, 170px); }
+    .compare-card.big .c-emoji{ font-size: clamp(3rem, 15vw, 5.4rem); }
+    .canvas-wrap{ flex:0 0 auto; height: clamp(190px, 52vw, 320px); }
+    .guide-text{ font-size: min(30vw, 150px); }
+
+    /* 도감: 4열 세로 그리드, 모달은 위아래 배치 */
+    .dex-head{ flex-wrap:wrap; row-gap:6px; }
+    .dex-title{ font-size:1.15rem; }
+    .filter-row{ flex-wrap:wrap; }
+    .dex-grid{ grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:auto; gap:6px; }
+    .dex-card{ aspect-ratio: 1 / 1.06; padding:4px 2px; }
+    .dex-card .dc-name{ font-size:.72rem; }
+    .modal-bg{ padding:12px; overflow-y:auto; }
+    .modal{ flex-direction:column; width:100%; max-width:100%; max-height:none; padding:14px; gap:10px; text-align:center; }
+    .modal canvas{ width: min(72vw, 300px); }
+    .modal-info{ align-items:center; width:100%; }
+    .modal-row{ justify-content:center; }
+    .modal-info > .dc-rarity{ align-self:center !important; }
+
+    /* 낚시: 바다 → 사이드 패널 세로 배치 */
+    .fish-grid{ grid-template-columns: minmax(0,1fr); height:auto; gap:10px; }
+    .sea-panel{ height: clamp(300px, 56vh, 520px); }
+    .side-panel{ gap:.5rem; padding:10px 12px; }
+    .side-title{ font-size:1.1rem; }
+    .step-item{ font-size:.88rem; padding:.25rem .5rem; }
+    .fish-tip-box img{ height:72px; }
+    .fish-tip{ font-size:.88rem; }
+    .side-foot{ margin-top:.4rem; }
+    .sea-btn{ min-height:52px; font-size:1.15rem; }
+    .sea-hud{ bottom:6px; gap:4px; }
+    .sea-note{ font-size:.8rem; padding:0 8px; line-height:1.2; }
+    .land-inner{ flex-direction:column; text-align:center; gap:8px; padding:12px; max-height:92%; overflow-y:auto; }
+    .land-canvas{ width: min(58vw, 220px); }
+    .land-info{ align-items:center; }
+    .land-row{ justify-content:center; }
+    .locked-panel{ flex-direction:column; text-align:center; padding:16px 12px; gap:10px; }
+    .locked-img{ height:140px; }
+    .locked-text{ align-items:center; }
+    .locked-text .reward-chips{ justify-content:center; }
+
+    /* 부모 모드: 1열 카드 + 세로 스크롤 */
+    .parent-grid{ grid-template-columns: minmax(0,1fr); grid-template-rows:none; grid-auto-rows:auto; flex:0 0 auto; gap:8px; }
+    .parent-card{ overflow:visible; padding:10px 12px; gap:.4rem; }
+    .parent-card h3{ font-size:1rem; }
+    .mini-chip{ height:36px; font-size:.82rem; padding:0 11px; }
+    .week{ height:48px; }
+    .overlay{ padding:14px; }
+    .overlay-card{ width:100%; max-width:100%; padding:14px 16px; }
+    .overlay-row{ flex-wrap:wrap; }
+    .toast{ max-width:92vw; text-align:center; }
+  }
+
+  /* 360px급 좁은 세로 화면: 헤더 글자·간격을 더 조여 2줄 안에 들어오게 */
+  @media (orientation: portrait) and (max-width: 420px){
+    .brand-img{ display:none; }
+    .brand-name{ font-size:15px; }
+    .pill{ font-size:10.5px; padding:0 5px; height:28px; }
+    .tab-btn{ font-size:11.5px; padding:0 2px; letter-spacing:-.02em; }
+    .hbadges{ gap:3px; }
+  }
+
+  /* 태블릿 세로처럼 넓은 세로 화면은 2열 배치 */
+  @media (orientation: portrait) and (min-width: 560px){
+    .parent-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .mission-grid{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .dex-grid{ grid-template-columns: repeat(6, minmax(0,1fr)); }
+  }
 </style>
 </head>
 <body>
@@ -1661,18 +1814,25 @@
     const st = currentStudy; const q = st.q; const zone = $('#answerZone');
     const canvas = $('#tracePad');
     const ctx = canvas.getContext('2d');
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.max(1, Math.floor(rect.width * dpr)); canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(10, Math.min(22, rect.height * .075)); ctx.strokeStyle = '#0284C7';
+    let cw = 0, ch = 0;
+    function sizePad(){
+      const rect = canvas.getBoundingClientRect(); if (!rect.width || !rect.height) return;
+      cw = rect.width; ch = rect.height;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.max(1, Math.floor(cw * dpr)); canvas.height = Math.max(1, Math.floor(ch * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(8, Math.min(22, ch * .075)); ctx.strokeStyle = '#0284C7';
+    }
+    sizePad();
+    const padRo = new ResizeObserver(() => { if (!canvas.isConnected) { padRo.disconnect(); return; } sizePad(); });
+    padRo.observe(canvas);
     let drawing = false, drawn = false;
     const pos = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     canvas.addEventListener('pointerdown', e => { if (st.answered) return; e.preventDefault(); try { canvas.setPointerCapture(e.pointerId); } catch(_){} drawing = true; drawn = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + .1, p.y + .1); ctx.stroke(); });
     canvas.addEventListener('pointermove', e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
     const stop = () => { drawing = false; };
     canvas.addEventListener('pointerup', stop); canvas.addEventListener('pointercancel', stop);
-    $('#clearPadBtn').addEventListener('click', () => { playSfx('click'); ctx.clearRect(0, 0, rect.width, rect.height); drawn = false; });
+    $('#clearPadBtn').addEventListener('click', () => { playSfx('click'); ctx.clearRect(0, 0, cw, ch); drawn = false; });
     $('#donePadBtn').addEventListener('click', () => {
       if (st.answered) return;
       if (!drawn) { const fb = $('#feedback'); fb.classList.add('warn'); fb.textContent = '연한 글씨 위를 손가락으로 따라 써 볼까요?'; playSeq(['audio/c_noproblem2.mp3']); return; }
@@ -1825,7 +1985,7 @@
     const c = state.dex[f.id] || 0; const got = c > 0;
     const bg = document.createElement('div'); bg.className = 'modal-bg';
     bg.innerHTML = `<div class="modal">
-      <canvas id="modalCanvas"></canvas>
+      <canvas id="modalCanvas" data-fish="${f.id}" data-sil="${got ? '0' : '1'}"></canvas>
       <div class="modal-info">
         <span class="dc-rarity rarity-${f.rarity}" style="align-self:flex-start;position:static;font-size:.75rem;padding:.1rem .5rem;border-radius:999px">${RARITY_NAME[f.rarity]}</span>
         <h2 class="modal-name">${got ? esc(f.ko) : '???'}</h2>
@@ -2518,6 +2678,17 @@
     });
     $('#parentDexBtn').addEventListener('click', () => { playSfx('click'); go('dex'); });
   }
+
+  /* 화면 회전·리사이즈 시 도감 썸네일과 모달 그림을 다시 그림 */
+  let thumbResizeTimer = null;
+  addEventListener('resize', () => {
+    clearTimeout(thumbResizeTimer);
+    thumbResizeTimer = setTimeout(() => {
+      if (tab === 'dex') $$('.dex-card canvas', main).forEach(cv => drawFishThumb(cv, cv.dataset.fish, { silhouette: cv.dataset.sil === '1' }));
+      const mc = $('#modalCanvas');
+      if (mc && mc.dataset.fish) drawFishThumb(mc, mc.dataset.fish, { silhouette: mc.dataset.sil === '1' });
+    }, 220);
+  });
 
   /* ══════════════ events & init ══════════════ */
   document.getElementById('mainTabs').addEventListener('click', (e) => {

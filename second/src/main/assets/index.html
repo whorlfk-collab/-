@@ -276,6 +276,143 @@
   .toast{ position:fixed; left:50%; bottom:3.5vh; transform:translateX(-50%); z-index:980; background: rgba(25,60,15,.95); color:#fff; font-family:'Jua',sans-serif; font-size: clamp(.9rem, 2.4vh, 1.15rem); padding:.4rem 1rem; border-radius:999px; animation: toastIn .25s; pointer-events:none; }
   @keyframes toastIn{ from{ opacity:0; transform: translate(-50%, 10px);} to{ opacity:1; transform: translate(-50%,0);} }
   .hidden{ display:none !important; }
+
+  /* ══════════════ 반응형: 좁은 화면 · 세로 스마트폰 · 짧은 가로 화면 ══════════════ */
+  .study-top{ flex-wrap:wrap; row-gap:.28rem; overflow:visible; }
+  .overlay-card{ overflow-y:auto; }
+
+  @media (orientation: landscape) and (max-height: 470px){
+    .topbar{ height: clamp(40px, 10vh, 48px); }
+    .main{ padding: 4px clamp(6px, 1.2vw, 12px) 4px; }
+    .panel{ padding: 5px clamp(6px, 1vw, 10px); }
+  }
+
+  @media (orientation: portrait){
+    html{ font-size: clamp(14px, 4.05vw, 22px); }
+    html, body{ height:auto; min-height:100%; }
+    body{ min-height:100dvh; overflow-x:hidden; overflow-y:auto; }
+    .app{ height:auto; min-height:100dvh; overflow:visible; }
+    .main{ flex:1 0 auto; }
+    .view{ height:auto; min-height:0; }
+
+    /* 헤더: 1행 브랜드+배지, 2행 탭 */
+    .topbar{ position:sticky; top:0; height:auto; flex-wrap:wrap; padding:6px 8px; gap:6px 8px; }
+    .brand{ flex:0 1 auto; gap:.35rem; }
+    .brand-img{ height:32px; }
+    .brand-name{ font-size: clamp(15px, 4vw, 21px); }
+    .brand-sub{ display:none; }
+    .hbadges{ flex:1 1 auto; justify-content:flex-end; flex-wrap:wrap; gap:.22rem; }
+    .pill{ height:30px; padding:0 6px; font-size: clamp(10.5px, 2.6vw, 14px); border-width:2px; }
+    .tabs{ order:3; flex:1 0 100%; justify-content:space-between; gap:.25rem; overflow:visible; }
+    .tab-btn{ flex:1 1 0; min-width:0; justify-content:center; height:36px; padding:0 3px; font-size: clamp(11px, 3vw, 16px); gap:.15rem; }
+
+    /* 홈 */
+    .home-grid{ grid-template-columns: minmax(0,1fr); height:auto; gap:10px; }
+    .map-panel{ padding:8px 10px; }
+    .map-title{ font-size:1.15rem; }
+    .map-stage{ flex:0 0 auto; aspect-ratio: 6 / 5.25; }
+    .day-node .n{ font-size: clamp(1rem, 4.4vw, 1.5rem); }
+    .day-node .mk{ font-size: clamp(.62rem, 2.7vw, .9rem); }
+    .today-col{ min-height:0; }
+    .today-card{ flex:0 0 auto; gap:10px; }
+    .mascot{ height:72px; }
+    .speech .day-tag{ font-size:.82rem; }
+    .speech .say{ font-size:1.02rem; }
+    .mission-grid{ flex:0 0 auto; grid-template-rows:none; grid-auto-rows:minmax(96px, auto); }
+    .mission-card{ padding:8px 6px; }
+    .mission-ico{ width:40px; height:40px; font-size:1.45rem; border-radius:.8rem; }
+    .mission-name{ font-size:.94rem; }
+    .today-foot{ flex-wrap:wrap; }
+    .go-btn{ min-height:48px; }
+    .sticker-row{ flex-wrap:wrap; row-gap:4px; }
+    .fish-candy{ min-height:48px; font-size:.9rem; }
+
+    /* 놀이방: 카드 그리드 → 큰 카드 패널 세로 배치 */
+    .study-grid{ grid-template-columns: minmax(0,1fr); height:auto; gap:10px; }
+    .subj-pill{ height:36px; font-size: clamp(12px, 3.4vw, 16px); padding:0 10px; }
+    .counter{ font-size:.82rem; }
+    .big-grid{ flex:0 0 auto; grid-auto-rows:auto; gap:8px; margin-top:8px; }
+    .big-tile{ aspect-ratio: 1 / 1.08; padding:4px 2px; }
+    .tile-emoji{ font-size: clamp(2.1rem, 10vw, 3.4rem); }
+    .tile-word{ font-size: clamp(.95rem, 4.4vw, 1.3rem); }
+    .tile-badge{ font-size:.68rem; }
+    .tile-fruits span{ font-size: clamp(.75rem, 3vw, 1rem); }
+    .feature-panel{ flex:0 0 auto; gap:.5rem; padding:10px 12px; }
+    .fprompt span{ font-size:.95rem; }
+    .fcard{ flex:0 0 auto; min-height: clamp(230px, 58vw, 360px); }
+    .f-emoji{ font-size: clamp(3rem, 17vw, 5.4rem); }
+    .f-word{ font-size: clamp(1.9rem, 10.5vw, 3.4rem); }
+    .f-fruits span{ font-size: clamp(1.1rem, 4.4vw, 1.7rem); }
+    .f-sub{ font-size:1rem; }
+    .f-en{ font-size:.88rem; }
+    .q-tools{ gap:.35rem; }
+    .btn{ min-height:42px; font-size:.88rem; padding:.2rem 12px; }
+    .btn.mic-btn{ min-height:44px; font-size:.86rem; padding:.2rem 10px; }
+    .repeat-box{ flex-wrap:nowrap; gap:5px; }
+    .repeat-text{ flex:1 1 0; min-width:0; }
+    .repeat-big{ white-space:normal; font-size: clamp(1.05rem, 5vw, 1.5rem); }
+    .repeat-box .mic-btn{ flex:0 0 auto; }
+    .veil-cover{ width:max(100%, min(20rem, 84vw)); white-space:nowrap; font-size:.82rem; }
+    .hint-bubble{ width:100%; }
+    .reward-box{ flex-wrap:wrap; }
+    .btn-reward{ min-height:46px; }
+
+    /* 도감: 4열 세로 그리드, 모달은 위아래 배치 */
+    .dex-head{ flex-wrap:wrap; row-gap:6px; }
+    .dex-title{ font-size:1.15rem; }
+    .filter-row{ flex-wrap:wrap; }
+    .dex-grid{ grid-template-columns: repeat(4, minmax(0,1fr)); grid-template-rows:none; grid-auto-rows:auto; gap:6px; }
+    .dex-card{ aspect-ratio: 1 / 1.06; padding:4px 2px; }
+    .dex-card .dc-name{ font-size:.76rem; }
+    .dex-card .dc-en{ font-size:.58rem; }
+    .modal-bg{ padding:12px; overflow-y:auto; }
+    .modal{ flex-direction:column; width:100%; max-width:100%; max-height:none; padding:14px; gap:10px; text-align:center; }
+    .modal canvas{ width: min(72vw, 300px); }
+    .modal-info{ align-items:center; width:100%; }
+    .modal-row{ justify-content:center; }
+    .modal-info > .dc-rarity{ align-self:center !important; }
+
+    /* 연못 낚시: 연못 → 사이드 패널 세로 배치 */
+    .fish-grid{ grid-template-columns: minmax(0,1fr); height:auto; gap:10px; }
+    .pond-panel{ height: clamp(300px, 56vh, 520px); }
+    .pond-bottom{ font-size:.84rem; padding:0 10px; line-height:1.2; bottom:6px; }
+    .pond-msg{ font-size:1rem; max-width:92%; white-space:normal; text-align:center; }
+    .side-panel{ gap:.5rem; padding:10px 12px; }
+    .side-title{ font-size:1.1rem; }
+    .fish-tip-box img{ height:72px; }
+    .fish-tip{ font-size:.88rem; }
+    .side-foot{ margin-top:.4rem; }
+    .locked-panel{ flex-direction:column; text-align:center; padding:16px 12px; gap:10px; }
+    .locked-img{ height:140px; }
+    .locked-text{ align-items:center; }
+    .locked-text .reward-chips{ justify-content:center; }
+
+    /* 부모 모드: 1열 카드 + 세로 스크롤 */
+    .parent-grid{ grid-template-columns: minmax(0,1fr); grid-template-rows:none; grid-auto-rows:auto; flex:0 0 auto; gap:8px; }
+    .parent-card{ overflow:visible; padding:10px 12px; gap:.4rem; }
+    .parent-card h3{ font-size:1rem; }
+    .mini-chip{ height:36px; font-size:.82rem; padding:0 11px; }
+    .week{ height:48px; }
+    .overlay{ padding:14px; }
+    .overlay-card{ width:100%; max-width:100%; padding:14px 16px; }
+    .overlay-row{ flex-wrap:wrap; }
+    .toast{ max-width:92vw; text-align:center; }
+  }
+
+  /* 360px급 좁은 세로 화면: 헤더·탭 글자를 더 조임 */
+  @media (orientation: portrait) and (max-width: 420px){
+    .brand-img{ display:none; }
+    .brand-name{ font-size:15px; }
+    .pill{ font-size:10.5px; padding:0 5px; height:28px; }
+    .tab-btn{ font-size:11.5px; padding:0 2px; letter-spacing:-.03em; gap:.1rem; }
+    .hbadges{ gap:3px; }
+  }
+
+  /* 태블릿 세로처럼 넓은 세로 화면은 2열 배치 */
+  @media (orientation: portrait) and (min-width: 560px){
+    .parent-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .dex-grid{ grid-template-columns: repeat(6, minmax(0,1fr)); }
+  }
 </style>
 </head>
 <body>
@@ -1082,7 +1219,7 @@
     const c = state.dex[f.id] || 0; const got = c > 0;
     const bg = document.createElement('div'); bg.className = 'modal-bg';
     bg.innerHTML = `<div class="modal">
-      <canvas id="modalCanvas"></canvas>
+      <canvas id="modalCanvas" data-fish="${f.id}" data-sil="${got ? '0' : '1'}"></canvas>
       <div class="modal-info">
         <span class="dc-rarity rarity-${f.rarity}" style="align-self:flex-start;position:static;font-size:.75rem;padding:.1rem .6rem;border-radius:999px">${RARITY_NAME[f.rarity]}</span>
         <h2 class="modal-name">${got ? esc(f.ko) : '???'}</h2>
@@ -1474,6 +1611,17 @@
     });
     $('#parentDexBtn').addEventListener('click', () => { playSfx('click'); go('dex'); });
   }
+
+  /* 화면 회전·리사이즈 시 도감 썸네일과 모달 그림을 다시 그림 */
+  let thumbResizeTimer = null;
+  addEventListener('resize', () => {
+    clearTimeout(thumbResizeTimer);
+    thumbResizeTimer = setTimeout(() => {
+      if (tab === 'dex') $$('.dex-card canvas', main).forEach(cv => drawFishThumb(cv, cv.dataset.fish, { silhouette: cv.dataset.sil === '1' }));
+      const mc = $('#modalCanvas');
+      if (mc && mc.dataset.fish) drawFishThumb(mc, mc.dataset.fish, { silhouette: mc.dataset.sil === '1' });
+    }, 220);
+  });
 
   /* ══════════════ events & init ══════════════ */
   document.getElementById('mainTabs').addEventListener('click', (e) => {
