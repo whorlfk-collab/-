@@ -436,7 +436,7 @@
   .stat-row{ display:flex; gap:.35rem; }
   .stat-box{ flex:1 1 0; background: var(--panel); border: 2px solid var(--line); border-radius: .8rem; padding: .18rem .3rem; text-align:center; }
   .stat-box b{ display:block; font-family:'Jua',sans-serif; font-size: clamp(1rem, 2.9cqh, 1.45rem); color: var(--blueD); }
-  .stat-box span{ font-size:.65rem; color: var(--muted); }
+  .stat-box span{ font-size:.65rem; color: var(--muted); word-break:keep-all; overflow-wrap:normal; line-height:1.12; display:block; }
   .week{ display:flex; align-items:flex-end; gap:.22rem; height: clamp(34px, 8cqh, 58px); }
   .wk{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; gap:.1rem; height:100%; justify-content:flex-end; }
   .wk i{ display:block; width:100%; border-radius:.25rem .25rem 0 0; background: var(--blue); min-height:2px; opacity:.85; }
@@ -1060,11 +1060,27 @@
   .pet-petbtn .fi{ font-size:clamp(1.1rem,3.6cqh,1.7rem); line-height:1; }
 
   /* ══════════════ v3.2.0: 부모 모드 과목별 학습 난이도 ══════════════ */
-  .subj-lvl-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3rem .5rem; }
-  .subj-lvl-grid label{ display:flex; align-items:center; justify-content:space-between; gap:.25rem; font-family:'Jua',sans-serif; font-size:clamp(.66rem,1.85cqh,.84rem); }
-  .subj-lvl-grid .mini-select{ height:30px; font-size:.72rem; }
+  /* v3.2.1: 과목별 학습 난이도 — 한 줄에 [아이콘+과목명] … [드롭다운] (1열, 라벨 줄바꿈 금지) */
+  .subj-lvl-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:.28rem; }
+  .subj-lvl-grid label{ display:flex; align-items:center; justify-content:space-between; gap:.4rem; font-family:'Jua',sans-serif; font-size:clamp(.68rem,1.9cqh,.86rem); white-space:nowrap; min-width:0; }
+  .subj-lvl-grid label .sl-name{ flex:0 1 auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .subj-lvl-grid .mini-select{ height:30px; font-size:.72rem; flex:0 0 auto; min-width:4.4em; }
+  html.orient-portrait .subj-lvl-grid label{ font-size:.9rem; }
+  html.orient-portrait .subj-lvl-grid .mini-select{ height:34px; font-size:.82rem; }
   .game-pick .game-card.g-fishing, .game-pick .game-card.g-pet, .game-pick .game-card.g-racing, .game-pick .game-card.g-cook, .game-pick .game-card.g-pop{ grid-column:auto; }
   html.orient-portrait .game-pick .game-card.g-fishing, html.orient-portrait .game-pick .game-card.g-pet, html.orient-portrait .game-pick .game-card.g-racing{ grid-column:auto; }
+
+  /* ══════════════ v3.2.1: 낚시 5회 · 요리 3회 세트 / 부모 모드 라벨 정리 ══════════════ */
+  .land-session{ font-family:'Jua',sans-serif; font-size:clamp(.78rem,2.05cqh,.96rem); color:#166534; background:#F0FDF4; border:2.5px solid #86EFAC; border-radius:.85rem; padding:.2rem .55rem; line-height:1.25; word-break:keep-all; }
+  .land-session b{ color:#15803D; }
+  @media (prefers-color-scheme: dark){ .land-session{ background:#12301F; color:#86EFAC; border-color:#166534; } .land-session b{ color:#86EFAC; } }
+  .land-session.done{ background:#FFFBEB; border-color:#FBBF24; color:#92400E; }
+  .land-session.done b{ color:#B45309; }
+  @media (prefers-color-scheme: dark){ .land-session.done{ background:#3A3011; color:#FCD34D; border-color:#B45309; } .land-session.done b{ color:#FCD34D; } }
+  html.orient-portrait .land-session{ font-size:.76rem; text-align:center; }
+  html.orient-short .land-session{ font-size:.7rem; padding:.12rem .45rem; }
+  .fish-session, .cook-session{ flex:0 0 auto; }
+  .fish-session .ps-top b, .cook-session .ps-top b{ font-size:1.08em; }
 
 </style>
 </head>
@@ -4752,6 +4768,41 @@
     bg.addEventListener('click', e => { if (e.target === bg) close(); });
   }
 
+  /* ══════════════ v3.2.1: 낚시 5회 · 요리 3회 세션 (티켓 1장으로 여러 번) ══════════════ */
+  const FISH_SET_SIZE = 5;
+  const COOK_SET_SIZE = 3;
+  let fishSetLeft = FISH_SET_SIZE;   // 이번 세트에 남은 낚시 횟수
+  let cookSetLeft = COOK_SET_SIZE;   // 이번 코스에 남은 요리 수
+
+  function updateFishSessionDom(){
+    const txt = $('#fishSessionText'), fill = $('#fishSessionFill'), lbl = $('#fishSessionLabel');
+    if (txt) txt.textContent = fishSetLeft + ' / ' + FISH_SET_SIZE;
+    if (fill) fill.style.width = Math.round(fishSetLeft / FISH_SET_SIZE * 100) + '%';
+    if (lbl) lbl.textContent = fishSetLeft > 0 ? '🎣 이번 세트 남은 횟수' : '🎉 이번 세트 완료!';
+    const pill = $('#fishTicketPill'); if (pill) pill.textContent = unlimited() ? '무제한 🍬' : '🎟️ ' + state.tickets + '장';
+  }
+  function fishLandSessionHtml(){
+    if (fishSetLeft > 0) return '🎣 이번 세트 남은 횟수 <b>' + fishSetLeft + '/' + FISH_SET_SIZE + '</b> · 다음 물고기도 잡아 보자!';
+    const canAgain = unlimited() || state.tickets > 0;
+    return '🎉 ' + FISH_SET_SIZE + '마리 낚기 세트 완료! ' + (canAgain
+      ? '티켓 1장으로 <b>한 세트 더</b> 놀 수 있어요!'
+      : '티켓이 없어요. 오늘의 공부를 하나 끝내면 <b>티켓</b>을 받을 수 있어요!');
+  }
+  function updateCookSessionDom(){
+    const txt = $('#cookSessionText'), fill = $('#cookSessionFill'), lbl = $('#cookSessionLabel');
+    if (txt) txt.textContent = cookSetLeft + ' / ' + COOK_SET_SIZE;
+    if (fill) fill.style.width = Math.round(cookSetLeft / COOK_SET_SIZE * 100) + '%';
+    if (lbl) lbl.textContent = cookSetLeft > 0 ? '🍳 이번 코스 남은 요리' : '🎉 코스 완료!';
+    const pill = $('#cookTicketPill'); if (pill) pill.textContent = '🎟️ ' + (unlimited() ? '무제한' : state.tickets + '장');
+  }
+  function grantPetXp(gain){
+    const pet = Object.assign({ level:1, xp:0, stage:0, fed:0, name:'' }, state.pet || {});
+    pet.xp += gain; let leveled = false;
+    while (pet.xp >= pet.level * 40) { pet.xp -= pet.level * 40; pet.level += 1; leveled = true; }
+    state.pet = pet; saveState(); syncHeader();
+    return { leveled, level: pet.level };
+  }
+
   /* ══════════════ FISHING (staged, realistic tempo) ══════════════ */
   const RARITY_W = { common: 70, rare: 22, legendary: 8 };
   const FISH_SCALE = { anchor: .62, mackerel: .72, clownfish: .72, puffer: .78, squid: .78, crab: .8, shrimp: .72, ray: .85, octopus: .8, jellyfish: .8, starfish: .72, clam: .75, babyshark: .95, turtle: .95, dolphin: 1.0, seal: .95, seahorse: .72, lobster: .85, nautilus: .78, whale: 1.3, goldcarp: .95, rainbowjelly: 1.0, giantsquid: 1.15, treasure: .95 };
@@ -4765,9 +4816,10 @@
 
   function renderFishing(){
     if (!fishUnlocked()) { renderFishingLocked(); return; }
+    spendTicket();                                  // v3.2.1: 입장 시 티켓 1장만! 이번 세트 동안 5마리까지 무료
+    fishSetLeft = FISH_SET_SIZE;
     if (gameLevel('fishing') === 'easy') { renderEasyFishing(); return; }
     const found = dexFoundCount();
-    const unlocked = fishUnlocked();
     main.innerHTML = `
       <div class="view fish-grid">
         <section class="sea-panel" id="seaPanel">
@@ -4798,6 +4850,7 @@
                 <div class="land-en" id="landEn"></div>
                 <div class="land-desc" id="landDesc"></div>
                 <div class="land-metrics" id="landMetrics"></div>
+                <div class="land-session" id="landSession"></div>
                 <div class="land-row">
                   <button class="btn blue" id="lcKo">🔊 한글 듣기</button>
                   <button class="btn amber" id="lcEn">🔊 English</button>
@@ -4811,7 +4864,11 @@
         <section class="panel side-panel">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:.4rem">
             <h2 class="side-title">🎣 보상 낚시터</h2>
-            <span class="pill static" style="height:32px;font-size:.82rem">${unlimited() ? '무제한 🍬' : '🎟️ ' + state.tickets + '장'}</span>
+            <span class="pill static" id="fishTicketPill" style="height:32px;font-size:.82rem">${unlimited() ? '무제한 🍬' : '🎟️ ' + state.tickets + '장'}</span>
+          </div>
+          <div class="pet-session fish-session" id="fishSessionBox">
+            <div class="ps-top"><span id="fishSessionLabel">${fishSetLeft > 0 ? '🎣 이번 세트 남은 횟수' : '🎉 이번 세트 완료!'}</span><b id="fishSessionText">${fishSetLeft} / ${FISH_SET_SIZE}</b></div>
+            <div class="pet-session-bar"><i id="fishSessionFill" style="width:${Math.round(fishSetLeft / FISH_SET_SIZE * 100)}%"></i></div>
           </div>
           <div class="steps" id="fishSteps">
             <div class="step-item" data-s="IDLE"><span class="sn">1</span> 찌 던지기</div>
@@ -4872,8 +4929,7 @@
     const recWeight = !prev.maxWeight || ci.weight > prev.maxWeight;
     const newRecord = recLen || recWeight;
     state.records[f.id] = { maxLen: Math.max(prev.maxLen || 0, ci.len), maxWeight: Math.max(prev.maxWeight || 0, ci.weight) };
-    if (!unlimited()) state.tickets = Math.max(0, state.tickets - 1);
-    bumpStat('fish'); saveState(); syncHeader();
+    bumpStat('fish'); saveState(); syncHeader();   // v3.2.1: 티켓은 입장 시 1장만 차감(세트 횟수는 fishSetLeft로 관리)
     return { isNew, newRecord, rec: state.records[f.id] };
   }
   function gradeClass(g){ return g === '대물!' ? 'monster' : (g === '큼' ? 'large' : ''); }
@@ -4886,6 +4942,8 @@
     const descEl = $('#landDesc'); if (descEl) descEl.textContent = f.desc;
     const met = $('#landMetrics');
     if (met) met.innerHTML = `<span class="metric-chip">📏 ${fmtLen(ci.len)}</span><span class="metric-chip">⚖️ ${fmtWeight(ci.weight)}</span><span class="grade-badge ${gradeClass(ci.grade)}">${ci.grade}</span>${result.newRecord ? '<span class="record-badge">🏆 신기록!</span>' : ''}`;
+    const ses = $('#landSession');
+    if (ses) { ses.innerHTML = fishLandSessionHtml(); ses.classList.toggle('done', fishSetLeft <= 0); }
     const lc = canvas || $('#landCanvas');
     if (lc){
       const opts2 = { scale: rare === 'legendary' ? 1.04 : 1, sizeFactor: catchSizeFactor(f, ci.len) };
@@ -4895,7 +4953,6 @@
   }
 
   function renderEasyFishing(){
-    if (!fishUnlocked()) { renderFishingLocked(); return; }
     const found = dexFoundCount();
     main.innerHTML = `
       <div class="view fish-grid">
@@ -4912,6 +4969,7 @@
                 <div class="land-en" id="landEn"></div>
                 <div class="land-desc" id="landDesc"></div>
                 <div class="land-metrics" id="landMetrics"></div>
+                <div class="land-session" id="landSession"></div>
                 <div class="land-row">
                   <button class="btn blue" id="lcKo">🔊 한글 듣기</button>
                   <button class="btn amber" id="lcEn">🔊 English</button>
@@ -4925,7 +4983,11 @@
         <section class="panel side-panel">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:.4rem">
             <h2 class="side-title">🍼 쉬운 낚시터</h2>
-            <span class="pill static" style="height:32px;font-size:.82rem">${unlimited() ? '무제한 🍬' : '🎟️ ' + state.tickets + '장'}</span>
+            <span class="pill static" id="fishTicketPill" style="height:32px;font-size:.82rem">${unlimited() ? '무제한 🍬' : '🎟️ ' + state.tickets + '장'}</span>
+          </div>
+          <div class="pet-session fish-session" id="fishSessionBox">
+            <div class="ps-top"><span id="fishSessionLabel">${fishSetLeft > 0 ? '🎣 이번 세트 남은 횟수' : '🎉 이번 세트 완료!'}</span><b id="fishSessionText">${fishSetLeft} / ${FISH_SET_SIZE}</b></div>
+            <div class="pet-session-bar"><i id="fishSessionFill" style="width:${Math.round(fishSetLeft / FISH_SET_SIZE * 100)}%"></i></div>
           </div>
           <div class="fish-tip-box"><img src="assets/img/mascot_whale.webp" alt=""><div class="fish-tip" id="fishTip">헤엄치는 물고기를 손가락으로 톡 건드리면 잡혀요!</div></div>
           <div class="dex-mini"><div style="display:flex;justify-content:space-between;font-family:'Jua',sans-serif;font-size:.85rem"><span>🐟 도감 진행</span><span>${found} / ${D.FISH.length}종</span></div><div class="dex-mini-bar"><i style="width:${Math.round(found / D.FISH.length * 100)}%"></i></div></div>
@@ -4962,6 +5024,8 @@
       if (!hit) { rings.push({ x: px, y: py, r: 4, life: 1 }); playSfx('bubble', .35); return; }
       caught = true; lastFish = hit.f;
       const result = recordCatch(hit.f, hit.ci);
+      fishSetLeft = Math.max(0, fishSetLeft - 1);   // v3.2.1: 세트 남은 횟수 차감 (티켓 추가 차감 없음)
+      updateFishSessionDom();
       playSfx(hit.f.rarity === 'legendary' ? 'bigcatch' : 'fanfare');
       playSeq(fishCatchItems(hit.f, result.isNew, 0));
       fxBurst(W * .5, H * .4, 70, { power: 1.3 });
@@ -4969,10 +5033,9 @@
       for (let i = 0; i < 16; i++) particles.push({ x: hit.x, y: hit.y, vx: (Math.random() - .5) * 5, vy: -2 - Math.random() * 4, life: 1 });
       fillCatchCard(hit.f, hit.ci, result, $('#landCanvas'));
       landCard.classList.add('show');
-      const sidePill = $('.side-panel .pill'); if (sidePill) sidePill.textContent = unlimited() ? '무제한 🍬' : '🎟️ ' + state.tickets + '장';
       const dm = $$('.dex-mini span'); if (dm[1]) dm[1].textContent = dexFoundCount() + ' / ' + D.FISH.length + '종';
       const dbar = $('.dex-mini-bar i'); if (dbar) dbar.style.width = Math.round(dexFoundCount() / D.FISH.length * 100) + '%';
-      $('#lcAgain').textContent = (unlimited() || state.tickets > 0) ? '🎣 다시 낚시' : '🎮 게임방으로';
+      $('#lcAgain').textContent = fishSetLeft > 0 ? '🎣 다시 낚시' : ((unlimited() || state.tickets > 0) ? '🎟️ 한 세트 더 (티켓 1장)' : '📚 공부하러 가기');
     };
     if (window.PointerEvent) canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); tap(e); }, { passive: false });
     else {
@@ -4984,8 +5047,12 @@
     $('#lcDex').addEventListener('click', () => { playSfx('click'); currentGame = null; go('dex'); });
     $('#lcAgain').addEventListener('click', () => {
       playSfx('click'); landCard.classList.remove('show');
-      if (unlimited() || state.tickets > 0) { caught = false; rings = []; particles = []; makeSchool(); playSeq(['audio/c_cast.mp3']); }
-      else { currentGame = null; go('games'); }
+      if (fishSetLeft > 0) { caught = false; rings = []; particles = []; makeSchool(); playSeq(['audio/c_cast.mp3']); return; }
+      if (unlimited() || state.tickets > 0) {
+        spendTicket(); fishSetLeft = FISH_SET_SIZE; updateFishSessionDom();
+        caught = false; rings = []; particles = []; makeSchool(); playSeq(['audio/c_cast.mp3']); return;
+      }
+      currentGame = null; go('study');
     });
     function loop(now){
       if (!running) return;
@@ -5090,7 +5157,6 @@
       note.textContent = '버튼을 누르거나 바다를 톡 눌러도 돼요!';
       tip.textContent = '찌를 멀리 던져 볼까요? 준비, 던져!';
       landCard.classList.remove('show');
-      if (!unlimited() && state.tickets <= 0) { renderFishingRefresh(); }
     }
 
     function spawnRings(x, y, n, color){ for (let i = 0; i < (n || 1); i++) rings.push({ x, y, r: 4 + i * 6, max: 46 + i * 22, life: 1, color: color || 'rgba(255,255,255,.8)' }); }
@@ -5101,7 +5167,7 @@
 
     /* ① 캐스팅: 파워 게이지 (한 번 누르면 게이지가 오르내리고, 한 번 더 누르면 던진다) */
     function startCharge(){
-      if (stage !== 'IDLE' || !fishUnlocked()) return;
+      if (stage !== 'IDLE' || fishSetLeft <= 0) return;
       power = 0; powerDir = 1; chargeStart = performance.now();
       powerBox.classList.add('show'); powerFill.style.width = '0%'; powerLabel.textContent = '파워를 맞춰 한 번 더 톡!';
       setStage('CHARGE');
@@ -5181,6 +5247,8 @@
       const f = sp; if (!f) return; const rare = f.rarity;
       const ci = spCatch || rollCatch(f);
       const result = recordCatch(f, ci);
+      fishSetLeft = Math.max(0, fishSetLeft - 1);   // v3.2.1: 세트 남은 횟수 차감 (티켓 추가 차감 없음)
+      updateFishSessionDom();
       const isNew = result.isNew;
       playSfx(rare === 'legendary' ? 'bigcatch' : 'fanfare');
       playSeq(fishCatchItems(f, isNew, 350));
@@ -5189,11 +5257,9 @@
       setStage('DONE');
       fillCatchCard(f, ci, result, $('#landCanvas'));
       landCard.classList.add('show');
-      const stillCan = unlimited() || state.tickets > 0;
       const again = $('#lcAgain');
       again.style.display = '';
-      again.textContent = stillCan ? '🎣 다시 낚시' : '🏠 게임방으로';
-      const sidePill = $('.side-panel .pill'); if (sidePill) sidePill.textContent = unlimited() ? '무제한 🍬' : '🎟️ ' + state.tickets + '장';
+      again.textContent = fishSetLeft > 0 ? '🎣 다시 낚시' : ((unlimited() || state.tickets > 0) ? '🎟️ 한 세트 더 (티켓 1장)' : '📚 공부하러 가기');
       const dm = $$('.dex-mini span'); if (dm[1]) dm[1].textContent = dexFoundCount() + ' / ' + D.FISH.length + '종';
       const dbar = $('.dex-mini-bar i'); if (dbar) dbar.style.width = Math.round(dexFoundCount() / D.FISH.length * 100) + '%';
     }
@@ -5247,7 +5313,12 @@
     $('#lcKo').addEventListener('click', () => { if (sp) playSeq(['audio/ko_fish_' + sp.id + '.mp3']); });
     $('#lcEn').addEventListener('click', () => { if (sp) playSeq(['audio/en_fish_' + sp.id + '.mp3']); });
     $('#lcDex').addEventListener('click', () => { playSfx('click'); currentGame = null; go('dex'); });
-    $('#lcAgain').addEventListener('click', () => { playSfx('click'); landCard.classList.remove('show'); if (unlimited() || state.tickets > 0) resetToIdle(); else { currentGame = null; go('games'); } });
+    $('#lcAgain').addEventListener('click', () => {
+      playSfx('click'); landCard.classList.remove('show');
+      if (fishSetLeft > 0) { resetToIdle(); return; }
+      if (unlimited() || state.tickets > 0) { spendTicket(); fishSetLeft = FISH_SET_SIZE; updateFishSessionDom(); resetToIdle(); return; }
+      currentGame = null; go('study');
+    });
 
     resetToIdle();
     playSeq(['audio/c_cast.mp3']);
@@ -5494,19 +5565,19 @@
 
   /* ══════════════ GAME ROOM + 4 mini games (tier adaptive) ══════════════ */
   const GAME_DEFS = [
-    { id:'fishing', ico:'🎣', name:'낚시터', desc:'찌를 던지고 대어를 낚아요!', cls:'g-fishing', key:'fishing' },
+    { id:'fishing', ico:'🎣', name:'낚시터', desc:'티켓 1장으로 5마리 낚기', cls:'g-fishing', key:'fishing' },
     { id:'pet', ico:'🦕', name:'밥주기', desc:'맛있는 먹이를 주고 키워요!', cls:'g-pet', key:'pet' },
-    { id:'cook', ico:'🍳', name:'뚝딱 요리', desc:'재료를 순서대로 쌓아 완성!', cls:'g-cook', key:'cook' },
+    { id:'cook', ico:'🍳', name:'뚝딱 요리', desc:'티켓 1장으로 3가지 요리 코스', cls:'g-cook', key:'cook' },
     { id:'pop', ico:'🫧', name:'톡톡 터뜨리기', desc:'방울과 바다친구를 톡톡!', cls:'g-pop', key:'pop' },
     { id:'racing', ico:'🚗', name:'씽씽 레이싱', desc:'별과 보물을 모아요!', cls:'g-racing', key:'racing' }
   ];
   const GAME_DETAILS = {
     fishing: {
-      tagline:'찌를 던지고 대어를 낚아요!',
-      desc:'울퉁불퉁 바다 깊은 곳에 사는 50종 바다 친구를 낚아 도감에 모아요. 파워 게이지에 맞춰 찌를 멀리 던지고, 입질이 왔을 때 릴 핸들을 빙글빙글 감아 올려요!',
+      tagline:'티켓 1장으로 5마리까지 낚아요!',
+      desc:'티켓 1장으로 5마리까지 낚는 보상 낚시터! 울퉁불퉁 바다 깊은 곳에 사는 50종 바다 친구를 낚아 도감에 모아요. 파워 게이지에 맞춰 찌를 멀리 던지고, 입질이 왔을 때 릴 핸들을 빙글빙글 감아 올려요!',
       steps:[['🎣','화면을 톡! 파워 게이지가 움직이면 한 번 더 톡 눌러 찌를 던져요'],['👀','물속 물고기가 다가와 찌를 콕콕 건드려요'],['❗','입질 표시가 뜨면 얼른 톡! 낚싯대가 활처럼 휘어요'],['🌀','릴 핸들을 빠르게 톡톡톡! 물고기가 수면 위로 올라와요']],
       reward:'새 도감 등록 · 최고 길이/무게 신기록 도전 · 한국어·영어 이름 듣기',
-      tip:'티켓 1장으로 한 판! 잡으면 잡을수록 도감이 차곡차곡 채워져요.'
+      tip:'티켓 1장으로 5마리까지! 5마리를 다 낚으면 티켓 1장으로 한 세트 더 놀 수 있어요.'
     },
     pet: {
       tagline:'먹이도 주고 쓰다듬으며 공룡을 키워요!',
@@ -5516,11 +5587,11 @@
       tip:'티켓 1장으로 5번 넉넉히 돌보기 · 쓰다듬기는 무료예요!'
     },
     cook: {
-      tagline:'재료를 순서대로 넣어 맛있는 요리를 완성!',
-      desc:'아래 순서 그림을 보고 재료를 차례로 팬에 넣어요. 재료가 썰리고 볶이고 보글보글 끓어서, 마지막엔 먹음직스러운 요리가 뚝딱 완성돼요!',
-      steps:[['👀','아래 큰 순서 그림에서 다음에 넣을 재료를 확인해요'],['🥕','재료를 톡 누르면 팬으로 날아가 들어가요'],['🔥','지글지글 · 보글보글 요리되는 모습을 지켜봐요'],['🍔','먹음직스러운 완성 요리를 냠냠! 다른 요리도 도전']],
-      reward:'치즈버거 · 피자 · 아이스크림 · 과일컵 완성 · 순서 기억력 쑥쑥',
-      tip:'티켓 1장으로 한 접시 완성! 난이도에 따라 재료 수가 달라져요.'
+      tagline:'티켓 1장으로 3가지 요리 코스!',
+      desc:'티켓 1장으로 요리 3가지를 차례로 완성하는 코스! 아래 순서 그림을 보고 재료를 차례로 팬에 넣어요. 재료가 썰리고 볶이고 보글보글 끓어서, 마지막엔 먹음직스러운 요리가 뚝딱 완성돼요!',
+      steps:[['👀','아래 큰 순서 그림에서 다음에 넣을 재료를 확인해요'],['🥕','재료를 톡 누르면 팬으로 날아가 들어가요'],['🔥','지글지글 · 보글보글 요리되는 모습을 지켜봐요'],['🍔','먹음직스러운 완성 요리를 냠냠! 3가지 요리를 차례로 완성해요']],
+      reward:'치즈버거 · 피자 · 아이스크림 · 과일컵 완성 · 3가지 코스 완료 보너스 경험치',
+      tip:'티켓 1장으로 3가지 요리 코스! 난이도에 따라 재료 수가 달라지고, 코스를 다 끝내면 공룡 경험치 보너스까지!'
     },
     pop: {
       tagline:'방울과 바다친구를 천천히 톡톡!',
@@ -5541,9 +5612,9 @@
   function gameRoomChips(id){
     const lvName = { easy:'쉬움', normal:'보통', hard:'도전' }[gameLevel(id)];
     const lv = '<span class="reward-chip">🎚️ 난이도: ' + TIER_INFO[tier].name + ' · ' + lvName + '</span>';
-    if (id === 'fishing') return ['<span class="reward-chip">🎟️ 티켓 1장 · 한 판</span>', lv, '<span class="reward-chip">🐟 도감 50종</span>'];
+    if (id === 'fishing') return ['<span class="reward-chip">🎟️ 티켓 1장 · 5마리 낚기</span>', lv, '<span class="reward-chip">🐟 도감 50종</span>'];
     if (id === 'pet') return ['<span class="reward-chip">🎟️ 티켓 1장 · 먹이 5번 돌보기</span>', '<span class="reward-chip">🤚 쓰다듬기 무료</span>'];
-    if (id === 'cook') return ['<span class="reward-chip">🎟️ 티켓 1장 · 한 접시</span>', lv, '<span class="reward-chip">🍽️ 요리 4종</span>'];
+    if (id === 'cook') return ['<span class="reward-chip">🎟️ 티켓 1장 · 3가지 요리 코스</span>', lv, '<span class="reward-chip">🍽️ 요리 4종</span>'];
     if (id === 'pop') return ['<span class="reward-chip">🎟️ 티켓 1장 · 한 판</span>', lv, '<span class="reward-chip">⏱️ ' + (gameLevel('pop') === 'easy' ? 30 : (gameLevel('pop') === 'hard' ? 42 : 38)) + '초</span>'];
     return ['<span class="reward-chip">🎟️ 티켓 1장 · 한 판</span>', lv, '<span class="reward-chip">⏱️ ' + (gameLevel('racing') === 'easy' ? 24 : (gameLevel('racing') === 'hard' ? 38 : 30)) + '초</span>'];
   }
@@ -5638,8 +5709,8 @@
           <img class="locked-img" src="assets/img/treasure.webp" alt="">
           <div class="locked-text">
             <h2>${icon} ${title}는 보상 게임이에요!</h2>
-            <p>${desc}<br>오늘의 공부(한글·영어·숫자·두뇌퍼즐)를 하나 끝내면 <b>보상 티켓</b>을 받아요. 티켓 1장으로 게임 한 판을 신나게 즐겨요!</p>
-            <div class="reward-chips"><span class="reward-chip">📚 공부 완료 → 🎟️ ${getReward() >= 99 ? '무제한' : getReward() + '장'}</span><span class="reward-chip">🦕 밥주기는 먹이 한 번에 티켓 1장!</span></div>
+            <p>${desc}<br>오늘의 공부(한글·영어·숫자·두뇌퍼즐)를 하나 끝내면 <b>보상 티켓</b>을 받아요. 티켓 1장으로 낚시 5마리 · 요리 3가지 · 밥주기 5번을 신나게 즐겨요!</p>
+            <div class="reward-chips"><span class="reward-chip">📚 공부 완료 → 🎟️ ${getReward() >= 99 ? '무제한' : getReward() + '장'}</span><span class="reward-chip">🎟️ 티켓 1장 = 게임 한 세트</span></div>
             <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem"><button class="go-btn" id="lockedGo">📚 공부하러 가기!</button><button class="btn" id="lockedGames">🎮 게임방</button></div>
           </div>
         </div>
@@ -5799,9 +5870,12 @@
     { name:'과일컵', emoji:'🍨', ing:[['컵','🥣'],['바나나','🍌'],['딸기','🍓'],['포도','🍇'],['요거트','🥛'],['벌꿀','🍯']] }
   ];
   let lastCookIdx = -1;
-  function renderCookGame(){
-    if (!fishUnlocked()) { renderGameLocked('🍳', '뚝딱 요리 만들기', '재료를 쌓아 맛있는 요리를 완성해요!'); return; }
-    spendTicket();
+  function renderCookGame(cont){
+    if (cont !== true) {
+      if (!fishUnlocked()) { renderGameLocked('🍳', '뚝딱 요리 만들기', '재료를 쌓아 맛있는 요리를 완성해요!'); return; }
+      spendTicket();                                // v3.2.1: 입장 시 티켓 1장만! 이번 코스 동안 요리 3가지 무료
+      cookSetLeft = COOK_SET_SIZE;
+    }
     let ri = rand(COOK_RECIPES.length); if (COOK_RECIPES.length > 1 && ri === lastCookIdx) ri = (ri + 1) % COOK_RECIPES.length; lastCookIdx = ri;
     const recipe = COOK_RECIPES[ri];
     const lvl = gameLevel('cook');
@@ -5833,6 +5907,10 @@
             <div class="cook-order" id="cookOrder" aria-label="요리 순서">${steps.map((s, i) => `<span class="cook-step-chip ${i === 0 ? 'next' : ''}" data-ci="${i}"><span class="cs-n">${i + 1}</span><span class="cook-ing-icon">${s[1]}</span></span>`).join('')}</div>
           </section>
           <section class="panel side-panel">
+            <div class="pet-session cook-session" id="cookSessionBox">
+              <div class="ps-top"><span id="cookSessionLabel">${cookSetLeft > 0 ? '🍳 이번 코스 남은 요리' : '🎉 코스 완료!'}</span><b id="cookSessionText">${cookSetLeft} / ${COOK_SET_SIZE}</b></div>
+              <div class="pet-session-bar"><i id="cookSessionFill" style="width:${Math.round(cookSetLeft / COOK_SET_SIZE * 100)}%"></i></div>
+            </div>
             <div class="fish-tip-box"><img src="assets/img/mascot_whale.webp" alt=""><div class="fish-tip" id="cookTip">${strict ? '아래 큰 순서 그림대로 재료를 톡톡 눌러 팬에 넣어 보세요!' : '재료를 마음대로 눌러도 멋지게 요리돼요!'}</div></div>
             <div class="ing-grid" id="ingGrid">
               ${ingList.map(([em, nm]) => `<button class="ing-btn" data-em="${em}" data-nm="${nm}"><span class="ii">${em}</span><span>${nm}</span></button>`).join('')}
@@ -5855,15 +5933,28 @@
     function completeDish(){
       if (stopped || done) return;
       done = true;
+      cookSetLeft = Math.max(0, cookSetLeft - 1);   // v3.2.1: 이번 코스 남은 요리 차감 (티켓 추가 차감 없음)
+      updateCookSessionDom();
       $('#cookRecipeName').textContent = '🎉 완성! ' + recipe.emoji + ' ' + recipe.name + ' 🎉';
-      tip.textContent = '와! 맛있는 ' + recipe.name + ' 완성! 정말 잘했어요! 냠냠 냠냠!';
       pan.classList.add('finished', 'cooking'); pan.classList.remove('sizzle');
       dish.classList.add('show');
       for (let i = 0; i < 8; i++) setTimeout(() => spawnSpark(pick(['✨','⭐','💛','✨']), (Math.random() * 80 - 40), -30 - Math.random() * 40), i * 70);
       playSfx('fanfare'); playSeq([pick(['audio/c_cheer1.mp3','audio/c_cheer2.mp3','audio/c_cheer3.mp3'])]);
-      fxBurst(SW * .5, SH * .35, 80, { power: 1.4 }); cheerPop('요리 완성! ' + recipe.emoji);
+      fxBurst(SW * .5, SH * .35, 80, { power: 1.4 });
       $$('.ing-btn', main).forEach(b => { b.disabled = true; b.style.opacity = '.55'; });
-      const again = $('#cookAgainBtn'); again.style.display = ''; again.textContent = (unlimited() || state.tickets > 0) ? '🍳 다른 요리 만들기' : '🎮 게임방으로';
+      const again = $('#cookAgainBtn'); again.style.display = '';
+      const canAgain = unlimited() || state.tickets > 0;
+      if (cookSetLeft > 0) {
+        tip.textContent = '와! 맛있는 ' + recipe.name + ' 완성! 정말 잘했어요! 이번 코스 남은 요리 ' + cookSetLeft + '가지도 만들어 볼까요?';
+        cheerPop('요리 완성! ' + recipe.emoji);
+        again.textContent = '🍳 다른 요리 만들기';
+      } else {
+        const bonus = 15;
+        const px = grantPetXp(bonus);
+        tip.textContent = '🎉 요리 코스 완료! ' + COOK_SET_SIZE + '가지 요리를 모두 만들었어요! 보너스로 공룡 경험치 +' + bonus + (px.leveled ? ' · 레벨 업! 🦕 Lv.' + px.level : '') + (canAgain ? ' · 티켓 1장으로 새 코스를 시작해요!' : ' · 티켓이 없어요. 오늘의 공부를 하나 끝내면 티켓을 받을 수 있어요!');
+        cheerPop('코스 완료! 🎉');
+        again.textContent = canAgain ? '🎟️ 새 코스 시작 (티켓 1장)' : '📚 공부하러 가기';
+      }
       updateOrder();
     }
     function flyToPan(fromEl, emoji, onArrive){
@@ -5916,7 +6007,12 @@
     $('#cookBackBtn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
     $('#cookBack2Btn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
     $('#cookStudyBtn').addEventListener('click', () => { playSfx('click'); go('study'); });
-    $('#cookAgainBtn').addEventListener('click', () => { playSfx('click'); if (unlimited() || state.tickets > 0) { stopGames(); renderCookGame(); } else { currentGame = null; go('games'); } });
+    $('#cookAgainBtn').addEventListener('click', () => {
+      playSfx('click');
+      if (cookSetLeft > 0) { stopGames(); renderCookGame(true); return; }
+      if (unlimited() || state.tickets > 0) { stopGames(); renderCookGame(false); return; }
+      currentGame = null; go('study');
+    });
   }
 
   /* ───────────── 🫧 pop ───────────── */
@@ -6769,7 +6865,7 @@
           <div class="parent-card">
             <h3>🧩 과목별 학습 난이도</h3>
             <div class="subj-lvl-grid">
-              ${SUBJECTS.map(sb => `<label>${sb.icon} ${sb.name}<select class="mini-select" data-slvl="${sb.key}">${['auto','easy','normal','hard'].map(v => `<option value="${v}" ${lsGet('k1_cfg_lvl_' + sb.key, 'auto') === v ? 'selected' : ''}>${SUBJ_LVL_INFO[v]}</option>`).join('')}</select></label>`).join('')}
+              ${SUBJECTS.map(sb => `<label><span class="sl-name">${sb.icon} ${sb.name}</span><select class="mini-select" data-slvl="${sb.key}">${['auto','easy','normal','hard'].map(v => `<option value="${v}" ${lsGet('k1_cfg_lvl_' + sb.key, 'auto') === v ? 'selected' : ''}>${SUBJ_LVL_INFO[v]}</option>`).join('')}</select></label>`).join('')}
             </div>
             <p style="margin:0;font-size:.6rem;color:var(--muted);line-height:1.25">과목마다 따로 정해요(이 프로필에만 저장). 입문=그림·쉬운 낱말, 기초=기본, 응용=따라쓰기·4지선다·큰 수와 규칙. 자동은 <b>${TIER_INFO[tier].name}</b> 단계 기준.</p>
           </div>
