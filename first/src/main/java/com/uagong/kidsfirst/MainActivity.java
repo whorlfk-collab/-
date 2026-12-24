@@ -54,6 +54,8 @@ public class MainActivity extends Activity {
         settings.setAllowFileAccess(true);
         settings.setSupportZoom(false);
         settings.setBuiltInZoomControls(false);
+        // 기기 글자 크기 설정과 무관하게 디자인된 화면 비율을 유지 (v3.1.0)
+        settings.setTextZoom(100);
 
         // 웹의 화면 방향 버튼(🔄 자동/가로/세로) → 실제 Activity 방향 제어 브리지
         webView.addJavascriptInterface(new OrientationBridge(), "AndroidApp");
