@@ -1368,6 +1368,198 @@
   .pet-candy:active{ transform:translateY(2px); box-shadow:none; }
   .pet-candy small{ font-size:.72em; background:#22C55E; color:#fff; border-radius:999px; padding:0 .4rem; }
   .pet-candy span:last-child{ font-size:.8em; color:var(--muted); }
+
+  /* ══════════════ v3.5.0: 조작형 문제 · 단계별 오답 유도 · 계단식 커리큘럼 · 마스코트 리액션 ══════════════ */
+  /* ① 계단식 커리큘럼 배지 */
+  .cur-badge{
+    display:inline-flex; align-items:center; gap:.22rem; height: clamp(26px, 4.6cqh, 34px); padding: 0 clamp(6px, .7cqw, 11px);
+    border-radius:999px; border:2.5px solid #FDBA74; background: linear-gradient(180deg,#FFF7ED,#FFEDD5); color:#9A3412;
+    font-family:'Jua',sans-serif; font-size: clamp(.7rem, 1.95cqh, .92rem); white-space:nowrap; box-shadow: 0 .18rem 0 rgba(154,52,18,.14);
+  }
+  @media (prefers-color-scheme: dark){ .cur-badge{ background:#3B2A17; border-color:#9A5B1E; color:#FDBA74; } }
+  .map-cur{ position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:.25rem; margin-bottom:.25rem; }
+  .map-cur .cur-chip{
+    display:inline-flex; align-items:center; gap:.2rem; padding:.08rem .5rem; border-radius:999px;
+    background: rgba(255,255,255,.92); color:#0B4A6F; font-family:'Jua',sans-serif; font-size: clamp(.62rem, 1.7cqh, .8rem); white-space:nowrap;
+    border:2px solid rgba(255,255,255,.9);
+  }
+  .map-cur .cur-chip b{ font-weight:400; color:#C2410C; }
+  .mission-stage{ display:block; font-family:'Jua',sans-serif; font-size:.68rem; line-height:1.18; white-space:normal; word-break:keep-all; }
+
+  /* ② 오답 단계별 유도 */
+  .opt-btn.wrong-off, .compare-card.wrong-off{
+    opacity:.26; filter: grayscale(1); pointer-events:none; box-shadow:none; transition: opacity .25s, filter .25s;
+  }
+  .hint-bubble.strong{ border-color:#F59E0B; background:#FEF3C7; box-shadow: 0 0 0 .28rem rgba(245,158,11,.22); animation: hintStrong 1.1s infinite; }
+  @media (prefers-color-scheme: dark){ .hint-bubble.strong{ background:#4A3410; } }
+  @keyframes hintStrong{ 0%,100%{ box-shadow:0 0 0 .2rem rgba(245,158,11,.2);} 50%{ box-shadow:0 0 0 .5rem rgba(245,158,11,.05);} }
+
+  /* ③ 마스코트 캐릭터 리액션 */
+  .answer-panel{ position:relative; }
+  .study-mascot{ position:absolute; right:6px; top:-2px; z-index:6; display:flex; align-items:flex-start; pointer-events:none; }
+  .study-mascot img{ height: clamp(34px, 8.6cqh, 58px); width:auto; filter: drop-shadow(0 2px 2px rgba(0,0,0,.16)); transform-origin:50% 100%; }
+  .study-mascot .sm-say{
+    display:none; position:absolute; right: calc(100% - 4px); top:2px; max-width: 46cqw; background:#fff; border:2.5px solid #FBBF24; border-radius:1rem;
+    padding:.12rem .5rem; font-family:'Jua',sans-serif; font-size: clamp(.68rem, 1.9cqh, .9rem); color:#92400E; white-space:nowrap;
+    box-shadow:0 .2rem 0 rgba(180,83,9,.16);
+  }
+  @media (prefers-color-scheme: dark){ .study-mascot .sm-say{ background:#3A2E12; color:#FDE68A; } }
+  .study-mascot .sm-say.show{ display:block; animation: popin .25s; }
+  .study-mascot .sm-fx{ position:absolute; right:0; top:-6px; font-size: clamp(1rem, 2.8cqh, 1.4rem); opacity:0; }
+  .study-mascot.react-correct img{ animation: smJump .7s cubic-bezier(.2,1.6,.4,1) 2; }
+  .study-mascot.react-correct .sm-heart{ animation: smFloat 1.1s ease-out 2; }
+  @keyframes smJump{ 0%{ transform: translateY(0) scale(1) rotate(0);} 40%{ transform: translateY(-18%) scale(1.12) rotate(-6deg);} 100%{ transform: translateY(0) scale(1) rotate(0);} }
+  @keyframes smFloat{ 0%{ opacity:0; transform: translate(0,0) scale(.6);} 30%{ opacity:1; transform: translate(-6px,-10px) scale(1.1);} 100%{ opacity:0; transform: translate(-14px,-26px) scale(1);} }
+  .study-mascot.react-wrong img{ animation: smEncourage .8s ease 2; }
+  .study-mascot.react-wrong .sm-cheer{ animation: smFloat 1.1s ease-out 1; }
+  @keyframes smEncourage{ 0%,100%{ transform: rotate(0) scale(1);} 25%{ transform: rotate(-8deg) scale(1.04);} 75%{ transform: rotate(8deg) scale(1.04);} }
+  .study-mascot.react-hint img{ animation: smTwinkle .6s ease-in-out 3 alternate; }
+  .study-mascot.react-hint .sm-spark{ animation: smFloat 1s ease-out 1; }
+  @keyframes smTwinkle{ from{ filter: drop-shadow(0 0 0 rgba(251,191,36,0)) brightness(1);} to{ filter: drop-shadow(0 0 6px rgba(251,191,36,.95)) brightness(1.18);} }
+  html.orient-portrait .study-mascot img{ height:40px; }
+  html.orient-portrait .study-mascot .sm-say{ max-width: 62cqw; font-size:.78rem; }
+  html.orient-short .study-mascot img{ height:30px; }
+  html.orient-short .study-mascot .sm-say{ font-size:.64rem; padding:.02rem .4rem; }
+
+  /* ④ 한글 자모 합치기 */
+  .jamo-board{ display:flex; flex-direction:column; align-items:center; gap: clamp(5px, 1.2cqh, 12px); width:100%; min-height:0; }
+  .jamo-combine{ display:flex; align-items:center; justify-content:center; gap: clamp(4px, 1cqw, 12px); flex-wrap:nowrap; }
+  .jamo-slot{ position:relative; width: clamp(56px, 15cqh, 108px); height: clamp(56px, 15cqh, 108px); border-radius:1.1rem; border:3.5px dashed #7DD3FC; background: var(--soft);
+    display:flex; align-items:center; justify-content:center; font-family:'Jua',sans-serif; font-size: clamp(2rem, 8cqh, 4rem); color:#0369A1; transition: transform .12s, background .2s, border-color .2s; }
+  .jamo-slot.jung{ border-color:#F9A8D4; color:#BE185D; }
+  .jamo-slot .js-label{ position:absolute; top:-9px; left:50%; transform:translateX(-50%); background:#fff; border-radius:999px; padding:0 .4rem; font-size: clamp(.52rem, 1.5cqh, .7rem); color:var(--muted); white-space:nowrap; border:1.5px solid var(--line); }
+  .jamo-slot .js-val{ font-size: clamp(2rem, 8cqh, 4rem); line-height:1; }
+  .jamo-slot.over{ transform: scale(1.08); background:#E0F2FE; border-style:solid; }
+  .jamo-slot.filled{ border-style:solid; border-color:#0EA5E9; background:#E0F2FE; color:#075985; animation: pop .3s; }
+  .jamo-slot.jung.filled{ border-color:#EC4899; background:#FCE7F3; color:#9D174D; }
+  .jamo-slot.shake{ animation: wob .4s; border-color:#FBBF24; }
+  .jamo-op{ font-family:'Jua',sans-serif; font-size: clamp(1.2rem, 4.2cqh, 2.2rem); color:var(--blueD); }
+  .jamo-result{ width: clamp(64px, 17cqh, 122px); height: clamp(64px, 17cqh, 122px); border-radius:1.3rem; background: linear-gradient(180deg,#FFFBEB,#FDE68A); border:4px solid #F59E0B;
+    display:flex; align-items:center; justify-content:center; font-family:'Jua',sans-serif; font-size: clamp(2.4rem, 10cqh, 5rem); color:#B45309; box-shadow:0 .3rem 0 rgba(180,83,9,.2); }
+  .jamo-result.done{ color:#fff; background: linear-gradient(180deg,#34D399,#10B981); border-color:#059669; animation: clackPop .55s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes clackPop{ 0%{ transform: scale(.72) rotate(-8deg);} 55%{ transform: scale(1.22) rotate(5deg);} 100%{ transform: scale(1) rotate(0);} }
+  .jamo-tray{ display:flex; flex-wrap:wrap; justify-content:center; gap: clamp(5px, 1.2cqw, 14px); width:100%; }
+  .jamo-block{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; width: clamp(54px, 14cqh, 100px); height: clamp(54px, 14cqh, 100px); border-radius:1.05rem;
+    border:3px solid #7DD3FC; background: linear-gradient(180deg,#FFFFFF,#E0F2FE); color:#075985; font-family:'Jua',sans-serif; cursor:grab; touch-action:none;
+    box-shadow:0 .25rem 0 rgba(14,116,144,.18); user-select:none; -webkit-user-select:none; }
+  .jamo-block.jung{ border-color:#F9A8D4; background: linear-gradient(180deg,#FFFFFF,#FCE7F3); color:#9D174D; }
+  .jamo-block span{ font-size: clamp(1.8rem, 6.6cqh, 3.4rem); line-height:1; pointer-events:none; }
+  .jamo-block small{ font-size: clamp(.5rem, 1.4cqh, .66rem); opacity:.75; pointer-events:none; }
+  .jamo-block:active{ transform: translateY(2px); }
+  .jamo-block.in-slot{ opacity:.22; pointer-events:none; filter: grayscale(.8); }
+  .jamo-block.wrong-off{ opacity:.24; filter: grayscale(1); pointer-events:none; box-shadow:none; }
+  .jamo-block.hint-glow{ animation: hintGlow 1s infinite; }
+  .jamo-target{ display:flex; align-items:center; justify-content:center; gap: clamp(6px, 1.4cqw, 16px); }
+  .jamo-target .jt-photo{ width: calc(clamp(56px, 17cqh, 128px) * var(--qk,1)); height: calc(clamp(56px, 17cqh, 128px) * var(--qk,1)); border-radius:1rem; }
+  .jamo-target .jt-card{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .jamo-target .jt-label{ font-family:'Jua',sans-serif; font-size: clamp(.66rem, 1.9cqh, .88rem); color:var(--muted); }
+  .jamo-target .jt-syl{ font-family:'Jua',sans-serif; font-size: calc(clamp(2.2rem, 9cqh, 4.6rem) * var(--qk,1)); color:#B45309; line-height:1; background:#FFFBEB; border:4px solid #FCD34D; border-radius:1.1rem; padding: 0 .4rem; }
+
+  /* ⑤ 숫자 바구니 담기 */
+  .basket-board{ display:flex; flex-direction:column; align-items:center; gap: clamp(4px, 1cqh, 10px); width:100%; min-height:0; }
+  .basket-pile{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap: clamp(3px, .8cqw, 8px); width:100%; }
+  .basket-item{ position:relative; display:flex; align-items:center; justify-content:center; width: clamp(40px, 10.5cqh, 74px); height: clamp(40px, 10.5cqh, 74px); padding:2px; border-radius: .95rem; border:2.5px solid #BAE6FD; background:#fff;
+    cursor:grab; touch-action:none; box-shadow:0 .18rem 0 rgba(14,116,144,.14); user-select:none; -webkit-user-select:none; transition: transform .12s, opacity .2s; }
+  .basket-item .bi-photo{ width:100%; height:100%; border-radius:.7rem; pointer-events:none; }
+  .basket-item:active{ transform: scale(.94); }
+  .basket-item.in-basket{ opacity:.16; pointer-events:none; transform: scale(.86); filter: grayscale(.6); }
+  .basket-item.over{ transform: scale(1.12); border-color:#F59E0B; }
+  .basket-drop{ display:flex; align-items:center; justify-content:center; gap: clamp(6px, 1.4cqw, 16px); width:100%; border-radius:1.2rem; border:3px dashed #FDBA74; background:#FFF7ED; padding: clamp(3px, .8cqh, 8px) clamp(6px, 1.2cqw, 12px); transition: background .15s, border-color .15s, transform .12s; }
+  @media (prefers-color-scheme: dark){ .basket-drop{ background:#33240F; border-color:#9A5B1E; } }
+  .basket-drop.over{ background:#FFEDD5; border-style:solid; border-color:#F59E0B; transform: scale(1.02); }
+  .basket-drop.correct{ background:#DCFCE7; border-style:solid; border-color:#22C55E; }
+  .basket-drop.soft-no{ animation: wob .4s; }
+  .basket-box{ position:relative; display:flex; align-items:flex-end; justify-content:center; width: clamp(96px, 22cqh, 168px); height: clamp(62px, 15cqh, 114px); border-radius: 0 0 1.4rem 1.4rem; background: linear-gradient(180deg,#FDE68A,#F59E0B); border:4px solid #B45309; box-shadow:0 .28rem 0 rgba(120,53,15,.25); flex:0 0 auto; }
+  .basket-box .basket-ico{ position:absolute; top:-24%; left:50%; transform:translateX(-50%); font-size: clamp(1.2rem, 4cqh, 2rem); line-height:1; pointer-events:none; }
+  .basket-box .basket-count{ position:absolute; top:14%; left:50%; transform:translateX(-50%); display:flex; align-items:baseline; gap:1px; font-family:'Jua',sans-serif; color:#7C2D12; font-size: clamp(.9rem, 3cqh, 1.5rem); line-height:1; pointer-events:none; }
+  .basket-box .basket-count .bc-num{ display:inline-block; min-width:1.1em; text-align:center; font-size:1.35em; }
+  .basket-box .basket-count.pop .bc-num{ animation: countPop .3s; }
+  @keyframes countPop{ 0%{ transform: scale(1);} 50%{ transform: scale(1.5); color:#DC2626;} 100%{ transform: scale(1);} }
+  .basket-box .basket-contents{ display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-end; gap:1px; width:94%; max-height:56%; overflow:hidden; padding-bottom: 2px; }
+  .basket-chip{ position:relative; z-index:2; display:inline-flex; align-items:center; justify-content:center; width: clamp(16px, 3.9cqh, 26px); height: clamp(16px, 3.9cqh, 26px); padding:0; border:none; border-radius:.45rem; background:#fff; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.2); }
+  .basket-chip .chip-photo{ width:100%; height:100%; border-radius:.4rem; pointer-events:none; }
+  .basket-side{ display:flex; flex-direction:column; align-items:center; gap: clamp(3px, .8cqh, 8px); }
+  .basket-target{ font-family:'Jua',sans-serif; font-size: clamp(.9rem, 2.6cqh, 1.25rem); color:#9A3412; background:#fff; border:2.5px solid #FDBA74; border-radius:999px; padding: .06rem .55rem; white-space:nowrap; }
+  .basket-target.hint-glow{ animation: hintGlow 1s infinite; }
+  .basket-confirm{ border:none; border-radius:1rem; min-height: clamp(38px, 8.4cqh, 52px); padding: .1rem clamp(12px, 1.6cqw, 22px); cursor:pointer; font-family:'Jua',sans-serif; font-size: clamp(.92rem, 2.6cqh, 1.2rem); color:#fff; background: linear-gradient(180deg,#34D399,#10B981); box-shadow:0 .28rem 0 #059669; white-space:nowrap; }
+  .basket-confirm:active{ transform: translateY(3px); box-shadow:0 .08rem 0 #059669; }
+
+  /* ⑥ 짝짓기 연결 */
+  .match-board{ position:relative; display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(18px, 5cqw, 60px); width:100%; min-height:0; padding:2px 0; }
+  .match-lines{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible; }
+  .match-col{ display:flex; flex-direction:column; justify-content:center; gap: clamp(4px, 1cqh, 10px); min-width:0; }
+  .match-card{ position:relative; z-index:2; display:flex; align-items:center; justify-content:center; min-height: clamp(46px, 11cqh, 84px); padding: clamp(2px, .5cqh, 6px); border-radius:1rem; border:3px solid var(--line); background:var(--panel); cursor:pointer; box-shadow: var(--shadow); min-width:0; transition: transform .12s, border-color .15s, background .15s; }
+  .match-card:active{ transform: translateY(2px); }
+  .match-card .mc-photo{ width: clamp(38px, 9.6cqh, 72px); height: clamp(38px, 9.6cqh, 72px); border-radius:.75rem; }
+  .match-card .mc-word{ font-family:'Jua',sans-serif; font-size: clamp(1rem, 3.2cqh, 1.6rem); color:#075985; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; }
+  .match-card.right .mc-word{ padding: 0 .35rem; }
+  .match-card .mc-photo.shadow{ filter: brightness(0) opacity(.72); background-color:transparent; box-shadow:none; }
+  .match-card.sel{ border-color:#F59E0B; background:#FFFBEB; box-shadow: 0 0 0 .28rem rgba(245,158,11,.25); transform: scale(1.03); }
+  .match-card.matched{ border-color: var(--pc,#10B981); background:#ECFDF5; background: color-mix(in srgb, var(--pc,#10B981) 14%, #fff); pointer-events:none; }
+  .match-card.matched::after{ content:'💞'; position:absolute; top:-8px; right:-6px; font-size: clamp(.8rem, 2.2cqh, 1.1rem); }
+  .match-card.wrong{ animation: wob .4s; border-color:#FBBF24; }
+  .match-card.hint-glow{ animation: hintGlow 1s infinite; border-color:#FBBF24; }
+  .match-board.done{ animation: pop .4s; }
+  html.orient-portrait .match-card{ min-height:60px; }
+  html.orient-portrait .match-card .mc-photo{ width:54px; height:54px; }
+  html.orient-portrait .match-card .mc-word{ font-size:1.1rem; }
+  html.orient-short .match-card{ min-height:40px; border-width:2.5px; }
+  html.orient-short .match-card .mc-photo{ width:34px; height:34px; }
+  html.orient-short .match-card .mc-word{ font-size:.9rem; }
+  html.orient-short .match-col{ gap:3px; }
+  /* 조작형 보드 — 390 세로 · 844 가로 크기 보정 */
+  html.orient-portrait .jamo-slot{ width:74px; height:74px; }
+  html.orient-portrait .jamo-result{ width:84px; height:84px; font-size:2.6rem; }
+  html.orient-portrait .jamo-block{ width:66px; height:66px; }
+  html.orient-portrait .basket-item{ width:52px; height:52px; }
+  html.orient-short .jamo-slot{ width:56px; height:56px; }
+  html.orient-short .jamo-result{ width:62px; height:62px; font-size:2.2rem; }
+  html.orient-short .jamo-block{ width:52px; height:52px; }
+  html.orient-short .basket-item{ width:40px; height:40px; }
+  html.orient-short .basket-box{ width:98px; height:56px; }
+  html.orient-short .jamo-board, html.orient-short .basket-board{ gap:3px; }
+  html.orient-short .basket-drop{ padding:2px 8px; }
+  .drag-ghost{ position:fixed; z-index:995; pointer-events:none; transform: translate(-50%,-50%) scale(1.08); opacity:.92; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25)); }
+  .sub-taken{ opacity:.28 !important; filter: grayscale(.9); }
+  /* 조작형 문제 전용 비율 — 위 문제 영역을 줄이고 아래 조작 보드를 넓게 */
+  .study-grid.is-manip > .q-panel{ flex: .84 1 0; }
+  .study-grid.is-manip > .answer-panel{ flex: 1.42 1 0; }
+  .study-grid.is-manip .jamo-target .jt-photo{ width: calc(clamp(40px, 11cqh, 92px) * var(--qk,1)); height: calc(clamp(40px, 11cqh, 92px) * var(--qk,1)); }
+  .study-grid.is-manip .jamo-target .jt-syl{ font-size: calc(clamp(1.6rem, 6.2cqh, 3.2rem) * var(--qk,1)); }
+  .study-grid.is-manip .q-emoji{ font-size: calc(clamp(1.8rem, 8cqh, 4.4rem) * var(--qk,1)); }
+  .study-grid.is-manip .jamo-slot{ width: clamp(46px, 12.4cqh, 92px); height: clamp(46px, 12.4cqh, 92px); }
+  .study-grid.is-manip .jamo-result{ width: clamp(52px, 14cqh, 100px); height: clamp(52px, 14cqh, 100px); }
+  .study-grid.is-manip .jamo-block{ width: clamp(44px, 11.4cqh, 84px); height: clamp(44px, 11.4cqh, 84px); }
+  .study-grid.is-manip .basket-item{ width: clamp(36px, 9.2cqh, 62px); height: clamp(36px, 9.2cqh, 62px); }
+  .study-grid.is-manip .basket-box{ width: clamp(110px, 25cqh, 180px); height: clamp(64px, 15.6cqh, 112px); }
+  .study-grid.is-manip .basket-confirm{ min-height: clamp(34px, 7.6cqh, 48px); }
+  .study-grid.is-manip .basket-target{ font-size: clamp(.82rem, 2.3cqh, 1.1rem); }
+  .study-grid.is-manip .match-card{ min-height: clamp(40px, 9.4cqh, 68px); }
+  .study-grid.is-manip .match-card .mc-photo{ width: clamp(30px, 7.6cqh, 56px); height: clamp(30px, 7.6cqh, 56px); }
+  .study-grid.is-manip .match-card .mc-word{ font-size: clamp(.92rem, 2.8cqh, 1.4rem); }
+  html.orient-portrait .study-grid.is-manip > .q-panel, html.orient-portrait .study-grid.is-manip > .answer-panel{ flex: 0 0 auto; }
+  html.orient-portrait .jamo-slot{ width:64px; height:64px; }
+  html.orient-portrait .jamo-result{ width:74px; height:74px; font-size:2.4rem; }
+  html.orient-portrait .jamo-block{ width:58px; height:58px; }
+  html.orient-portrait .basket-item{ width:46px; height:46px; }
+  html.orient-portrait .match-card{ min-height:54px; }
+  html.orient-short .study-grid.is-manip > .q-panel{ flex: .86 1 0; }
+  html.orient-short .study-grid.is-manip > .answer-panel{ flex: 1.34 1 0; }
+  html.orient-short .study-grid.is-manip .jamo-target .jt-photo{ width:32px; height:32px; }
+  html.orient-short .study-grid.is-manip .jamo-target .jt-syl{ font-size:1.2rem; border-width:3px; }
+  html.orient-short .study-grid.is-manip .q-prompt{ font-size:.72rem; }
+  html.orient-short .hint-bubble .hb-text{ font-size:.66rem; }
+  html.orient-portrait .study-grid.is-manip .jamo-target .jt-photo{ width:62px; height:62px; }
+  html.orient-portrait .study-grid.is-manip .jamo-target .jt-syl{ font-size:1.9rem; }
+  html.orient-portrait .study-mascot .sm-say{ right:-2px; top:calc(100% - 2px); width:max-content; max-width:58cqw; white-space:normal; text-align:center; font-size:.7rem; }
+  html.orient-short .jamo-slot{ width:50px; height:50px; }
+  html.orient-short .jamo-result{ width:56px; height:56px; font-size:2rem; }
+  html.orient-short .jamo-block{ width:46px; height:46px; }
+  html.orient-short .basket-item{ width:36px; height:36px; }
+  html.orient-short .basket-box{ height:68px; width:118px; }
+  html.orient-short .basket-chip{ width:18px; height:18px; }
+  html.orient-short .match-card{ min-height:38px; }
+  html.orient-short .match-card .mc-photo{ width:30px; height:30px; }
 </style>
 </head>
 <body>
@@ -1500,6 +1692,72 @@
   function rand(n){ return Math.floor(Math.random() * n); }
   function pick(arr){ return arr[rand(arr.length)]; }
   function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  /* ══════════════ v3.5.0: 호명 · 계단식 커리큘럼 · Web Audio 효과음 ══════════════ */
+  function kidName(){ return (currentProfile && currentProfile.name) ? currentProfile.name : '친구'; }
+  function vocative(name){
+    const nm = String(name || '친구').trim() || '친구';
+    const last = nm.charCodeAt(nm.length - 1);
+    if (last >= 0xAC00 && last <= 0xD7A3) return nm + (((last - 0xAC00) % 28) > 0 ? '아' : '야');
+    return nm + '야';
+  }
+  const CUR_STEPS = {
+    hangul: [{ n:1, name:'기초 낱말' }, { n:2, name:'자모 합치기' }, { n:3, name:'두 글자 낱말' }, { n:4, name:'낱말 확장' }],
+    english: [{ n:1, name:'알파벳 기초' }, { n:2, name:'그림과 낱말' }, { n:3, name:'첫소리 듣기' }, { n:4, name:'낱말 짝짓기' }],
+    number: [{ n:1, name:'1~5 수 세기' }, { n:2, name:'6~10 수와 비교' }, { n:3, name:'쉬운 덧셈' }, { n:4, name:'덧셈과 뺄셈' }],
+    puzzle: [{ n:1, name:'같은 그림 찾기' }, { n:2, name:'그림자와 규칙' }, { n:3, name:'다른 것 찾기' }, { n:4, name:'짝짓기 대장' }]
+  };
+  function curStageNum(subj, day, lv){
+    lv = lv || subjectLevel(subj);
+    const base = Math.min(4, Math.ceil(Math.max(1, day || 1) / 7.5));
+    const st = base + (lv === 'hard' ? 1 : (lv === 'easy' ? -1 : 0));
+    return Math.max(1, Math.min(4, st));
+  }
+  function curStageInfo(subj, day, lv){
+    const n = curStageNum(subj, day, lv);
+    const arr = CUR_STEPS[subj] || CUR_STEPS.hangul;
+    const info = arr[n - 1];
+    return { n, name: info.name, label: n + '단계 · ' + info.name };
+  }
+  function curBadgeHtml(subj, day, lv, idAttr){
+    const ci = curStageInfo(subj, day, lv);
+    return '<span class="cur-badge"' + (idAttr ? ' id="' + idAttr + '"' : '') + ' data-cur="' + subj + '">🪜 ' + esc(ci.label) + '</span>';
+  }
+  /* v3.5.0: Web Audio 합성 효과음 (블록 합체 찰칵 · 바구니 쏙 · 짝짓기 딩동 · 부드러운 띠용 · 정답 팡파레) */
+  let _waCtx = null;
+  function waCtxGet(){
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!_waCtx) _waCtx = new AC();
+      if (_waCtx.state === 'suspended') { const p = _waCtx.resume(); if (p && p.catch) p.catch(() => {}); }
+      return _waCtx;
+    } catch(e){ return null; }
+  }
+  function waSfx(kind){
+    const ctx = waCtxGet(); if (!ctx) return;
+    try {
+      const now = ctx.currentTime + 0.01;
+      const note = (f, t, d, type, v, f2) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type || 'sine'; o.frequency.setValueAtTime(f, now + t);
+        if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + t + d);
+        g.gain.setValueAtTime(0.0001, now + t);
+        g.gain.exponentialRampToValueAtTime(v || 0.16, now + t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + t + d);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + t); o.stop(now + t + d + 0.03);
+      };
+      if (kind === 'clack') { note(1250, 0, .06, 'square', .12, 700); note(420, .07, .12, 'triangle', .18, 240); note(1900, .09, .07, 'sine', .09); }
+      else if (kind === 'scoop') { note(520, 0, .09, 'sine', .15, 900); note(980, .06, .07, 'triangle', .08); }
+      else if (kind === 'dingdong') { note(1318.5, 0, .22, 'sine', .16); note(1046.5, .16, .3, 'sine', .16); }
+      else if (kind === 'softwrong') { note(392, 0, .16, 'sine', .1, 330); note(311, .14, .22, 'sine', .09, 262); }
+      else if (kind === 'fanfare') { [[523.25,0],[659.25,.1],[783.99,.2],[1046.5,.3]].forEach(([f,t]) => note(f, t, .22, 'triangle', .12)); note(1568, .42, .35, 'sine', .09); }
+      else if (kind === 'hint') { note(1046.5, 0, .14, 'sine', .11); note(1568, .1, .2, 'sine', .09); }
+      else if (kind === 'tick') { note(880, 0, .05, 'triangle', .07); }
+    } catch(e){}
+  }
+
 
   /* ══════════════ v3.3.0: 실물 사진 스프라이트(4×4 시트 4장) · 오늘의 테마 ══════════════ */
   function sprHtml(id, cls, extraStyle){
@@ -4045,25 +4303,100 @@
   function otherLetters(except, rnd, n){ return shuffle(D.ENG.map(l => l.letter).filter(x => x !== except), rnd).slice(0, n); }
   function numChoices(n, rnd, want){ const size = want || 3; const set = new Set([n]); for (const c of [n - 1, n + 1, n + 2, n - 2, n + 3, n - 3]) { if (c >= 1 && c <= 20 && set.size < size) set.add(c); } let k = 1; while (set.size < size) { if (k <= 20) set.add(k); k++; } return shuffle(Array.from(set), rnd).map(String); }
 
+  /* ══════════════ v3.5.0: 조작형 문제 만들기 — 자모 합치기 · 바구니 담기 · 짝짓기 연결 ══════════════ */
+  const JAMO_CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  const JAMO_JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+  const SIMPLE_CHO = ['ㄱ','ㄴ','ㄷ','ㄹ','ㅁ','ㅂ','ㅅ','ㅇ','ㅈ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  const SIMPLE_JUNG = ['ㅏ','ㅓ','ㅗ','ㅜ','ㅡ','ㅣ','ㅑ','ㅕ','ㅛ','ㅠ','ㅐ'];
+  function decomposeSyllable(ch){
+    const c = String(ch).charCodeAt(0) - 0xAC00;
+    if (!(c >= 0 && c <= 11171)) return null;
+    return { cho: JAMO_CHO[Math.floor(c / 588)], jung: JAMO_JUNG[Math.floor((c % 588) / 28)], jong: c % 28 };
+  }
+  function simpleSyllable(ch){ const d = decomposeSyllable(ch); return (d && d.jong === 0) ? d : null; }
+  function combineWordFrom(words, rnd, used){
+    const pool = (words || []).filter(Boolean);
+    for (const w of pool) { const y = w.word && w.word[0]; if (simpleSyllable(y) && !used.has(y)) return w; }
+    for (const w of shuffle(D.HAN, rnd)) { const y = w.word && w.word[0]; if (simpleSyllable(y) && !used.has(y)) return w; }
+    for (const w of D.HAN) { if (simpleSyllable(w.word && w.word[0])) return w; }
+    return null;
+  }
+  function makeJamoCombineQ(w, rnd){
+    const syl = w.word[0], d = simpleSyllable(syl); if (!d) return null;
+    const wCho = shuffle(SIMPLE_CHO.filter(x => x !== d.cho), rnd)[0];
+    const wJung = shuffle(SIMPLE_JUNG.filter(x => x !== d.jung), rnd)[0];
+    const blocks = shuffle([
+      { kind:'cho', ch:d.cho, ok:true }, { kind:'cho', ch:wCho, ok:false },
+      { kind:'jung', ch:d.jung, ok:true }, { kind:'jung', ch:wJung, ok:false }
+    ], rnd);
+    const listen = [
+      { label:'🇰🇷 한글', reveal:'🇰🇷 ' + w.word, src:'audio/ko_w_' + w.id + '.mp3' },
+      { label:'🇺🇸 영어', reveal:'🇺🇸 ' + w.en, src:'audio/en_w_' + w.id + '.mp3' }
+    ];
+    const repeat = { signal:'따라 말해 볼까?', big: syl + '! ' + w.word, small:w.en, audio:['audio/p_repeat_cue.mp3', { src:'audio/ko_syl_' + syl + '.mp3', gap:200 }] };
+    return { subj:'hangul', type:'jamoCombine', id:w.id, word:w.word, img:w.id, emoji:w.emoji, en:w.en, syllable:syl, cho:d.cho, jung:d.jung, blocks,
+      answer:syl, choiceKind:'jamo',
+      prompt:'자음과 모음을 합쳐 ‘' + syl + '’를 만들어 보세요.', promptAudio:'audio/p_jamo_combine.mp3',
+      autoSeq:['audio/p_jamo_combine.mp3', { src:'audio/ko_syl_' + syl + '.mp3', gap:260 }], listen,
+      hintText:'‘' + syl + '’는 ' + d.cho + ' + ' + d.jung + ' 로 만들어요!', hintAudio:['audio/h_jamo_combine.mp3', { src:'audio/ko_syl_' + syl + '.mp3', gap:180 }],
+      whyText:'자음 ' + d.cho + '과 모음 ' + d.jung + '을 합치면 ‘' + syl + '’가 돼요!', whyAudio:[],
+      repeat: null, correctAudio:[{ src:'audio/ko_syl_' + syl + '.mp3', gap:200 }, { src:'audio/ko_w_' + w.id + '.mp3', gap:150 }, 'audio/block_combine.mp3', 'audio/c_cheer1.mp3'] };
+  }
+  function makeBasketQ(w, n, pileSize, rnd){
+    const listen = [
+      { label:'🇰🇷 한글', reveal:'🇰🇷 ' + D.NUM_KO[n], src:'audio/ko_num_' + n + '.mp3' },
+      { label:'🇺🇸 영어', reveal:'🇺🇸 ' + D.NUM_EN[n], src:'audio/en_num_' + n + '.mp3' }
+    ];
+    return { subj:'number', type:'basketCount', target:n, pileSize, img:w.id, emoji:w.emoji, label:w.word,
+      prompt:w.word + ' ' + n + '개를 바구니에 넣어 보세요!', promptAudio:'audio/p_basket.mp3',
+      autoSeq:['audio/p_basket.mp3', { src:'audio/ko_num_' + n + '.mp3', gap:240 }], listen,
+      answer:String(n), choiceKind:'basket',
+      hintText:'바구니에 ' + n + '개만 담으면 돼요! 하나, 둘, 셋… 세어 보자!', hintAudio:['audio/h_basket.mp3', { src:'audio/ko_num_' + n + '.mp3', gap:160 }],
+      whyText:w.word + ' ' + n + '개를 바구니에 담아야 해요! ' + D.NUM_KO[n] + '개예요.', whyAudio:[],
+      correctAudio:[{ src:'audio/ko_num_' + n + '.mp3', gap:130 }, { src:'audio/en_num_' + n + '.mp3', gap:130 }, 'audio/basket_ok.mp3', 'audio/c_cheer2.mp3'] };
+  }
+  function makeMatchQ(subj, pairs, rnd, opts){
+    opts = opts || {};
+    const leftKeys = shuffle(pairs.map(p => p.key), rnd);
+    const rightKeys = shuffle(pairs.map(p => p.key), rnd);
+    if (rightKeys.join('|') === leftKeys.join('|')) rightKeys.push(rightKeys.shift());
+    const base = {
+      subj, type:'matchLink', pairs, leftKeys, rightKeys, choiceKind:'match', answer:pairs.map(p => p.key).join(','),
+      prompt:opts.prompt || '그림과 알맞은 짝을 차례로 눌러 이어 보세요.', promptAudio:opts.promptAudio || 'audio/p_match_pair.mp3',
+      autoSeq:[opts.promptAudio || 'audio/p_match_pair.mp3'], listen:[],
+      hintText:opts.hintText || '그림을 잘 보고, 짝이 맞는 친구를 차례로 눌러 이어 보세요!', hintAudio:[opts.hintAudio || 'audio/h_match.mp3'],
+      whyText:opts.whyText || '짝을 모두 바르게 이었어요!', whyAudio:[], repeat:null,
+      correctAudio:opts.correctAudio || ['audio/c_cheer2.mp3']
+    };
+    return Object.assign(base, opts.extra || {});
+  }
+
   function buildHangul(day, count){
     const lv = subjectLevel('hangul');
+    const stage = curStageNum('hangul', day, lv);
     const th = themeOfDay(day), cyc = dayCycle(day);
-    const words = objWords(day);
+    let words = objWords(day);
+    if (stage >= 3) words = words.slice().sort((a, b) => b.word.length - a.word.length);
     const rnd = mulberry32(day * 31 + 5);
-    const patterns = [
-      ['first','listen','trace','last','relate','pic'],
-      ['pic','first','last','trace','listen','relate'],
-      ['listen','first','pic','relate','trace','last'],
-      ['first','last','pic','trace','relate','listen']
-    ];
-    const pat = lv === 'easy' ? ['pic','listen','pic','trace']
-      : (lv === 'hard' ? ['trace','last','first','relate','trace','listen','first','last'] : patterns[(day + cyc) % patterns.length]);
+    const stagePats = {
+      1: ['pic','combine','listen','first','trace','pic'],
+      2: ['combine','pic','combine','first','trace','listen'],
+      3: ['last','combine','pic','first','relate','trace'],
+      4: ['relate','last','combine','first','trace','listen']
+    };
+    const pat = stagePats[stage];
     const start = (cyc * 3 + (day % 3)) % words.length;
     const seq = words.slice(start).concat(words.slice(0, start));
     const nmcq = lv === 'hard' ? 3 : 2;
+    const usedSyl = new Set();
     return Array.from({ length: count }).map((_, i) => {
       const w = seq[i % seq.length];
       let kind = pat[i % pat.length];
+      if (kind === 'combine') {
+        const cw = combineWordFrom(seq.slice(i % seq.length).concat(seq), rnd, usedSyl);
+        if (cw) { usedSyl.add(cw.word[0]); const jq = makeJamoCombineQ(cw, rnd); if (jq) return jq; }
+        kind = 'pic';
+      }
       if (kind === 'last' && w.word.length < 2) kind = 'first';
       const listen = [{ label:'🇰🇷 한글', reveal:'🇰🇷 ' + w.word, src:'audio/ko_w_'+w.id+'.mp3' }, { label:'🇺🇸 영어', reveal:'🇺🇸 ' + w.en, src:'audio/en_w_'+w.id+'.mp3' }];
       const repeat = { signal:'따라 말해 볼까?', big:w.word + '!', small:w.en, audio:['audio/p_repeat_cue.mp3', { src:'audio/ko_w_'+w.id+'.mp3', gap:150 }] };
@@ -4133,21 +4466,38 @@
 
   function buildEnglish(day, count){
     const lv = subjectLevel('english');
+    const stage = curStageNum('english', day, lv);
     const cyc = dayCycle(day);
     const pool = lv === 'easy' ? ENG_POOL.filter(x => ['a','b','c','d','e','f','g','h'].includes(x.l.id)) : ENG_POOL;
     const items = pickDayPool(pool, day, count);
     const rnd = mulberry32(day * 53 + 11);
-    const pats = [
-      ['letter','pic','trace','sound','letter','pic'],
-      ['sound','letter','pic','trace','letter','sound'],
-      ['pic','letter','sound','trace','pic','letter'],
-      ['letter','sound','pic','trace','letter','pic']
-    ];
-    const pattern = lv === 'easy' ? ['pic','pic','pic','pic'] : (lv === 'hard' ? ['trace','letter','sound','pic','letter','trace','letter','pic'] : pats[(day + cyc) % pats.length]);
+    const stagePats = {
+      1: ['letter','match','pic','sound','match','trace'],
+      2: ['match','pic','letter','sound','match','trace'],
+      3: ['sound','match','letter','pic','sound','trace'],
+      4: ['match','sound','match','letter','trace','pic']
+    };
+    const pattern = stagePats[stage];
     const imgPool = D.ENG.filter(x => x.img);
     return items.map((it, i) => {
       const l = it.l; let kind = pattern[i % pattern.length];
-      if ((kind === 'sound' || kind === 'pic') && !l.img) kind = 'letter';
+      if ((kind === 'sound' || kind === 'pic' || kind === 'match') && !l.img) kind = 'letter';
+      if (kind === 'match') {
+        let uniq = items.map(x => x.l).filter(x => x.img).filter((x, idx, arr) => arr.findIndex(y => y.id === x.id) === idx);
+        if (uniq.length < 3) uniq = imgPool.slice().filter((x, idx, arr) => arr.findIndex(y => y.id === x.id) === idx);
+        if (uniq.length >= 3) {
+          const rot = (i + cyc) % uniq.length;
+          const chosen = uniq.slice(rot).concat(uniq.slice(0, rot)).slice(0, 3);
+          const pairs = chosen.map(x => ({ key:x.id, img:x.img, word:x.word, ko:x.ko, letter:x.letter, audio:'audio/en_word_' + x.id + '.mp3' }));
+          return makeMatchQ('english', pairs, rnd, {
+            prompt:'그림과 알맞은 영어 낱말을 이어 보세요.', promptAudio:'audio/p_match_word.mp3',
+            hintText:'사진을 잘 보고, 영어 이름과 똑같은 낱말을 찾아 이어 보세요!',
+            whyText:'그림과 영어 낱말을 모두 바르게 이었어요!',
+            extra:{ id:l.id, letter:l.letter, word:l.word, ko:l.ko, emoji:l.emoji, img:l.img }
+          });
+        }
+        kind = 'pic';
+      }
       const listen = [{ label:'🇺🇸 영어', reveal:'🇺🇸 ' + l.word, src:'audio/en_word_'+l.id+'.mp3' }, { label:'🇰🇷 한글', reveal:'🇰🇷 ' + l.letter + ', ' + l.ko, src:'audio/ko_abc_'+l.id+'.mp3' }];
       const repeat = { signal:'좋아! 따라 해 볼까?', big:'“' + l.word + '!”', small:'🇰🇷 ' + l.ko, audio:['audio/p_repeat_cue.mp3', { src:'audio/en_word_'+l.id+'.mp3', gap:150 }] };
       if (kind === 'trace') {
@@ -4191,22 +4541,29 @@
 
   function buildNumber(day, count){
     const lv = subjectLevel('number');
+    const stage = curStageNum('number', day, lv);
     const cyc = dayCycle(day);
     const words = objWords(day);
     const rnd = mulberry32(day * 71 + 3);
     const nChoicesN = lv === 'hard' ? 4 : 3;
-    const pats = [
-      ['count','compare','count','add','trace','count'],
-      ['add','count','compare','trace','count','add'],
-      ['compare','count','add','count','trace','compare'],
-      ['count','add','trace','compare','count','add']
-    ];
-    const pat = lv === 'easy' ? ['count','count','compare','count'] : (lv === 'hard' ? ['add','count','compare','trace','add','count','trace','compare'] : pats[(day + cyc) % pats.length]);
+    const stagePats = {
+      1: ['basket','count','basket','compare','trace','count'],
+      2: ['basket','count','compare','basket','count','trace'],
+      3: ['add','basket','count','add','compare','trace'],
+      4: ['sub','add','basket','sub','count','compare']
+    };
+    const pat = stagePats[stage];
     return Array.from({ length: count }).map((_, i) => {
       const kind = pat[i % pat.length];
       const item = words[i % words.length];
+      if (kind === 'basket') {
+        const maxN = lv === 'easy' ? 4 : (stage <= 1 ? 5 : (stage === 2 ? 9 : 6));
+        const n = 1 + ((day * 2 + i * 3 + cyc) % maxN);
+        const pileSize = Math.min(12, n + (n <= 5 ? 3 : 2));
+        return makeBasketQ(item, n, pileSize, rnd);
+      }
       if (kind === 'count') {
-        const maxN = lv === 'easy' ? 5 : (lv === 'hard' ? 15 : 10);
+        const maxN = lv === 'easy' ? 5 : (stage >= 2 ? (lv === 'hard' ? 15 : 10) : 5);
         const n = 1 + ((day + i * 3 + cyc) % maxN);
         return { subj:'number', type:'count', n, img:item.id, emoji:item.emoji, label:item.word,
           prompt:'모두 몇 개인지 세어 보세요.', promptAudio:'audio/p_count.mp3', autoSeq:['audio/p_count.mp3'],
@@ -4232,13 +4589,26 @@
         if (a + b > maxSum) b = Math.max(1, maxSum - a);
         const sum = a + b;
         const it = words[(i + 1) % words.length];
-        return { subj:'number', type:'add', e:it.id, a, b,
+        return { subj:'number', type:'add', e:it.id, a, b, op:'+',
           prompt:'그림을 보고 더해 보세요. 모두 몇 개일까요?', promptAudio:'audio/p_add.mp3', autoSeq:['audio/p_add.mp3'],
           listen:[{ label:'🇰🇷 한글', reveal:'🇰🇷 ' + D.NUM_KO[sum], src:'audio/ko_num_'+sum+'.mp3' }, { label:'🇺🇸 영어', reveal:'🇺🇸 ' + D.NUM_EN[sum], src:'audio/en_num_'+sum+'.mp3' }],
           answer:String(sum), choices:numChoices(sum, rnd, nChoicesN),
           hintText:'앞에 있는 것과 뒤에 있는 것을 모두 세어 보자!', hintAudio:['audio/h_add.mp3'],
           whyText:'앞에 ' + a + '개, 뒤에 ' + b + '개예요. 모두 세어 보면 ' + sum + '개랍니다!', whyAudio:[],
           correctAudio:[{ src:'audio/ko_num_'+sum+'.mp3', gap:130 }, { src:'audio/en_num_'+sum+'.mp3', gap:130 }, 'audio/c_cheer2.mp3'] };
+      }
+      if (kind === 'sub') {
+        const a = 3 + ((day + i) % (lv === 'hard' ? 6 : 5));
+        const b = 1 + ((day * 2 + i * 3) % (a - 1));
+        const rem = a - b;
+        const it = words[(i + 1) % words.length];
+        return { subj:'number', type:'sub', e:it.id, a, b, op:'-',
+          prompt:'그림을 보고 빼 보세요. 남은 것은 몇 개일까요?', promptAudio:'audio/p_sub.mp3', autoSeq:['audio/p_sub.mp3'],
+          listen:[{ label:'🇰🇷 한글', reveal:'🇰🇷 ' + D.NUM_KO[rem], src:'audio/ko_num_'+rem+'.mp3' }, { label:'🇺🇸 영어', reveal:'🇺🇸 ' + D.NUM_EN[rem], src:'audio/en_num_'+rem+'.mp3' }],
+          answer:String(rem), choices:numChoices(rem, rnd, nChoicesN),
+          hintText:'처음 ' + a + '개에서 ' + b + '개를 빼면 몇 개가 남을까요?', hintAudio:['audio/h_sub.mp3'],
+          whyText:a + '개에서 ' + b + '개를 빼면 ' + rem + '개가 남아요!', whyAudio:[],
+          correctAudio:[{ src:'audio/ko_num_'+rem+'.mp3', gap:130 }, { src:'audio/en_num_'+rem+'.mp3', gap:130 }, 'audio/c_cheer2.mp3'] };
       }
       const n = 1 + ((day * 2 + i + cyc) % (lv === 'hard' ? 10 : (lv === 'easy' ? 5 : 9)));
       return { subj:'number', type:'numTrace', n, guide:String(n),
@@ -4253,23 +4623,39 @@
 
   function buildPuzzle(day, count){
     const lv = subjectLevel('puzzle');
+    const stage = curStageNum('puzzle', day, lv);
     const cyc = dayCycle(day);
     const th = themeOfDay(day);
     const words = objWords(day).map(w => w.id);
     const rnd = mulberry32(day * 97 + 13);
-    const pats = [
-      ['shadow','pattern','odd','pair','relate','shadow'],
-      ['pair','shadow','relate','pattern','odd','pair'],
-      ['pattern','odd','shadow','relate','pair','pattern'],
-      ['odd','relate','pair','shadow','pattern','odd']
-    ];
-    const pat = lv === 'easy' ? ['pair','shadow','pair','relate'] : (lv === 'hard' ? ['pattern','odd','shadow','relate','pattern','pair','odd','shadow'] : pats[(day + cyc) % pats.length]);
+    const stagePats = {
+      1: ['match','pair','shadow','pair','relate','match'],
+      2: ['match','shadow','pattern','pair','match','odd'],
+      3: ['pattern','odd','match','shadow','relate','pair'],
+      4: ['match','pattern','odd','relate','shadow','match']
+    };
+    const pat = stagePats[stage];
     const nmcq = lv === 'hard' ? 3 : 2;
     return Array.from({ length: count }).map((_, i) => {
-      const kind = pat[i % pat.length];
+      let kind = pat[i % pat.length];
       const a = words[i % words.length], b = words[(i + 1) % words.length], c = words[(i + 2) % words.length];
       const others = otherThemeObjIds(th.id, a, rnd, Math.max(2, nmcq));
       const other1 = others[0], other2 = others[1] || others[0];
+      if (kind === 'match') {
+        const three = [a, b, words[(i + 2) % words.length]].filter((x, idx, arr) => x && arr.indexOf(x) === idx);
+        if (three.length >= 3) {
+          const useShadow = stage >= 2 || lv === 'hard';
+          const pairs = three.slice(0, 3).map(id => ({ key:id, id:id, ko:hanOf(id).word, en:hanOf(id).en }));
+          return makeMatchQ('puzzle', pairs, rnd, {
+            prompt: useShadow ? '그림과 그림자가 같은 친구를 차례로 눌러 이어 보세요.' : '그림과 똑같은 짝을 차례로 눌러 이어 보세요.',
+            promptAudio:'audio/p_match_pair.mp3',
+            hintText: useShadow ? '그림의 모양을 잘 살펴보고, 그림자가 같은 친구를 이어 보세요!' : '그림과 똑같은 친구를 찾아 차례로 눌러 이어 보세요!',
+            whyText: useShadow ? '그림자와 똑같은 친구들을 모두 이었어요!' : '똑같은 그림 친구들을 모두 이었어요!',
+            extra:{ matchMode: useShadow ? 'shadow' : 'same', target: a }
+          });
+        }
+        kind = 'pair';
+      }
       if (kind === 'shadow') {
         if (b === a) return null;
         return { subj:'puzzle', type:'shadow', answer:a, choices:shuffle([a, other1, other2].slice(0, 1 + nmcq), rnd), choiceKind:'photo',
@@ -4349,7 +4735,7 @@
       if (key === 'study') b.classList.toggle('active', tab === 'study');
     });
     const thNow = themeOfDay(state.day);
-    $('#brandSub').textContent = tier === 'baby' ? ('🍼 ' + currentProfile.name + '의 놀이 시간 · ' + thNow.icon + ' ' + thNow.name) : ('Day ' + state.day + ' · ' + thNow.icon + ' ' + thNow.name);
+    $('#brandSub').textContent = tier === 'baby' ? ('🍼 ' + currentProfile.name + '의 놀이 시간 · ' + thNow.icon + ' ' + thNow.name) : ('Day ' + state.day + ' · ' + thNow.icon + ' ' + thNow.name + ' · 🪜 ' + curStageInfo(activeSubj || 'hangul', state.day).label);
     $('#profileBtn').textContent = (currentProfile.avatar || '🦕') + ' ' + currentProfile.name + ' · ' + TIER_INFO[tier].name;
     $('#starBadge').textContent = state.stars;
     $('#ticketBadge').textContent = unlimited() ? '∞' : state.tickets;
@@ -4491,14 +4877,16 @@
       return `<button class="day-node ${isDone ? 'done' : ''} ${isCur ? 'current' : ''} ${locked ? 'locked' : ''}" data-day="${d}"><span class="n">${d}</span><span class="mk">${mk}</span></button>`;
     }).join('');
 
+    const curChips = enabledList.map(s => { const ci = curStageInfo(s.key, state.day); return `<span class="cur-chip" data-cur="${s.key}">${s.icon} <b>${ci.n}단계</b> · ${esc(ci.name)}</span>`; }).join('');
     const missions = enabledList.map(s => {
       const p = subjectProgress(s.key);
       const pct = p.total ? Math.round((p.step / p.total) * 100) : 0;
-      return `<button class="mission-card ${p.done ? 'done' : ''}" data-subj="${s.key}" style="border-color:${p.done ? 'var(--green)' : s.color}55;">
+      const ci = curStageInfo(s.key, state.day);
+      return `<button class="mission-card ${p.done ? 'done' : ''}" data-subj="${s.key}" style="border-color:${p.done ? 'var(--green)' : s.color}55;" title="${esc(s.desc)}">
         <span class="mission-ico" style="background:${s.color}22;color:${s.colorD}">${s.icon}</span>
         <span class="mission-info">
           <span class="mission-name">${s.name} ${p.done ? '<span class="mission-check">완료 ★</span>' : ''}</span>
-          <span style="display:block;font-size:.68rem;color:var(--muted)">${s.desc}</span>
+          <span class="mission-stage" style="color:${s.colorD}">🪜 ${ci.n}단계 · ${esc(ci.name)}</span>
           <span class="bar"><i style="width:${p.done ? 100 : pct}%;background:${p.done ? 'var(--green)' : s.color}"></i></span>
         </span>
         <span style="font-family:'Jua',sans-serif;color:${p.done ? 'var(--greenD)' : s.colorD};font-size:.85rem;white-space:nowrap">${p.done ? '✓' : p.step + '/' + p.total}</span>
@@ -4516,6 +4904,7 @@
             <div class="map-title">🗺️ 모험 지도 <span style="font-size:.72em;opacity:.92">Day 1~30</span></div>
             <div class="map-chip">⭐ 별 <b>${state.stars}</b>개</div>
           </div>
+          <div class="map-cur" id="mapCur">${curChips}</div>
           <div class="map-stage">
             <svg class="map-path" id="mapPath" preserveAspectRatio="none"></svg>
             <div class="map-grid" id="mapGrid">${nodesHtml}</div>
@@ -4527,7 +4916,7 @@
               <img class="mascot talk" src="assets/img/mascot_dino.webp" alt="" />
               <div class="speech">
                 <div class="day-tag" id="dayThemeTag">Day ${state.day} · ${themeOfDay(state.day).icon} ${esc(themeOfDay(state.day).name)}</div>
-                <div class="say">${esc(themeOfDay(state.day).say)}</div>
+                <div class="say">${esc(vocative(kidName()) + ', ' + themeOfDay(state.day).say)}</div>
               </div>
             </div>
             <div class="mission-grid">${missions}</div>
@@ -4650,11 +5039,12 @@
           <div class="preview-toprow">
             ${subjectPillsHtml()}
             <span class="theme-chip" id="themeChip">${th.icon} Day ${state.day} · ${esc(th.name)}</span>
+            ${curBadgeHtml(activeSubj, state.day, null, 'previewCurBadge')}
             <span class="spacer"></span>
             <span class="counter">${total}문제</span>
           </div>
           <div class="preview-title">👀 오늘의 낱말 미리보기</div>
-          <div class="preview-sub">그림을 톡 눌러 소리를 들어 보세요! ${total}문제를 풀기 전에 오늘의 친구들을 먼저 만나요.</div>
+          <div class="preview-sub">${esc(vocative(kidName()))}, 그림을 톡 눌러 소리를 들어 보세요! ${total}문제를 풀기 전에 오늘의 친구들을 먼저 만나요.</div>
         </div>
         <div class="preview-cards" id="previewCards">
           ${words.map(w => `<button class="preview-card" type="button" data-pid="${w.id}">
@@ -4708,6 +5098,7 @@
     const isTrace = (q.type === 'hangulTrace' || q.type === 'engTrace' || q.type === 'numTrace');
     const photo = (id, cls) => sprHtml(id, cls || 'q-photo');
     const isPhotoChoice = q.choiceKind === 'photo';
+    const manipHead = q.type === 'jamoCombine' ? '블록을 합쳐 보세요' : (q.type === 'basketCount' ? '바구니에 담아 보세요' : (q.type === 'matchLink' ? '차례로 눌러 이어 보세요' : ''));
 
     // ── 위쪽 문제 영역
     let visual = '', prompt = q.prompt, repeatHtml = '', listenHtml = '';
@@ -4745,6 +5136,9 @@
       const ga = Array.from({ length: q.a }).map(() => sprHtml(q.e, 'spr-item')).join('');
       const gb = Array.from({ length: q.b }).map(() => sprHtml(q.e, 'spr-item')).join('');
       visual = `<div class="add-row"><div class="add-group">${ga}</div><span class="add-sign">+</span><div class="add-group">${gb}</div><span class="add-sign">=</span><span class="add-sign">?</span></div>`;
+    } else if (q.type === 'sub') {
+      const ga = Array.from({ length: q.a }).map((_, i) => sprHtml(q.e, 'spr-item' + (i >= q.a - q.b ? ' sub-taken' : ''))).join('');
+      visual = `<div class="add-row"><div class="add-group">${ga}</div><span class="add-sign">−</span><span class="add-sign">?</span></div>`;
     } else if (q.type === 'numTrace') {
       visual = `<div class="q-word">${q.n}</div>`;
     } else if (q.type === 'shadow') {
@@ -4757,6 +5151,12 @@
       visual = photo(q.target);
     } else if (q.type === 'relate') {
       visual = photo(q.target) + `<div class="relate-word">‘${esc(q.relTarget)}’와 같은 종류</div>`;
+    } else if (q.type === 'jamoCombine') {
+      visual = `<div class="jamo-target">${sprHtml(q.img, 'jt-photo')}<div class="jt-card"><span class="jt-label">만들 글자</span><span class="jt-syl">${esc(q.syllable)}</span></div></div>`;
+    } else if (q.type === 'basketCount') {
+      visual = `<div class="jamo-target">${sprHtml(q.img, 'jt-photo')}<div class="jt-card"><span class="jt-label">바구니에 담을 개수</span><span class="jt-syl">${q.target}개</span></div></div>`;
+    } else if (q.type === 'matchLink') {
+      visual = `<div class="q-emoji">🔗</div>`;
     }
 
     if (q.repeat && !isTrace) {
@@ -4775,11 +5175,12 @@
     const hintBtn = `<button class="btn hint-btn" id="hintBtn" type="button">💡 힌트</button>`;
 
     main.innerHTML = `
-      <div class="view study-grid ${isTrace ? 'is-trace' : ''}">
+      <div class="view study-grid ${isTrace ? 'is-trace' : ''} ${(q.type === 'jamoCombine' || q.type === 'basketCount' || q.type === 'matchLink') ? 'is-manip' : ''}">
         <section class="panel q-panel">
           <div class="study-top">
             ${subjectPillsHtml()}
             ${!isTrace ? `<span class="theme-chip" id="themeChip">${th.icon} Day ${state.day} · ${esc(th.name)}</span>` : ''}
+            ${curBadgeHtml(st.subj, state.day, null, 'curBadge')}
             <span class="spacer"></span>
             <span class="dots">${dots}</span>
             <span class="counter">${st.idx + 1}/${st.total}</span>
@@ -4799,7 +5200,12 @@
           ${repeatHtml}
         </section>
         <section class="panel answer-panel">
-          <div class="answer-head" id="answerHead">✏️ ${isTrace ? '직접 써 보세요' : '답을 골라 보세요'}</div>
+          <div class="study-mascot" id="studyMascot" aria-live="polite">
+            <div class="sm-say" id="smSay"></div>
+            <img src="assets/img/mascot_dino.webp" alt="" />
+            <span class="sm-fx sm-heart">💖</span><span class="sm-fx sm-spark">✨</span><span class="sm-fx sm-cheer">💪</span>
+          </div>
+          <div class="answer-head" id="answerHead">✏️ ${isTrace ? '직접 써 보세요' : (manipHead || '답을 골라 보세요')}</div>
           <div class="answer-zone" id="answerZone"></div>
           <div class="feedback" id="feedback"></div>
           <div class="explain-zone" id="explainZone"></div>
@@ -4819,7 +5225,7 @@
       } else {
         zone.innerHTML = `<div class="${gridCls(q.choices.length)}">${q.choices.map(c => photoBtn(c)).join('')}</div>`;
       }
-    } else if (q.type === 'count' || q.type === 'add') {
+    } else if (q.type === 'count' || q.type === 'add' || q.type === 'sub') {
       zone.innerHTML = `<div class="opt-grid" style="max-width:min(100%,30rem)">${q.choices.map(c => optBtn(c, c, 'num-opt')).join('')}</div>`;
     } else if (q.type === 'compare') {
       const left = q.flip ? q.small : q.big, right = q.flip ? q.big : q.small;
@@ -4833,6 +5239,12 @@
       zone.innerHTML = `<div class="canvas-wrap"><canvas class="guide-pad" id="guidePad"></canvas><canvas class="draw-pad" id="tracePad"></canvas></div>
         <div class="trace-hint" id="traceHint">점선과 번호 순서대로 손가락으로 따라 써 보세요 ✏️</div>
         <div class="btn-row" style="display:flex;gap:.4rem;justify-content:center"><button class="btn" id="clearPadBtn" type="button">🧹 지우기</button><button class="btn green" id="donePadBtn" type="button">다 썼어요! →</button></div>`;
+    } else if (q.type === 'jamoCombine') {
+      zone.innerHTML = jamoBoardHtml(q);
+    } else if (q.type === 'basketCount') {
+      zone.innerHTML = basketBoardHtml(q);
+    } else if (q.type === 'matchLink') {
+      zone.innerHTML = matchBoardHtml(q);
     }
 
     // subject pills
@@ -4859,6 +5271,9 @@
 
     bindAnswerInteractions();
     if (isTrace) bindTrace();
+    if (q.type === 'jamoCombine') bindJamo();
+    else if (q.type === 'basketCount') bindBasket();
+    else if (q.type === 'matchLink') bindMatch();
 
     const token = ++studyToken;
     clearPromptTimer(); clearAdvanceTimer();
@@ -4938,8 +5353,15 @@
     if (q.type === 'hangulFirst' || q.type === 'engLetter' || q.type === 'hangulLast') { const btn = $$('.opt-btn', zone).find(b => b.dataset.val === q.answer); if (btn) btn.classList.add('hint-glow'); }
     if (q.type === 'count') { $$('.count-item', main).forEach((el, i) => { el.style.animationDelay = (i * 0.12) + 's'; el.classList.add('hint-count'); }); }
     if (q.type === 'compare') { const btn = $$('.compare-card', zone).find(b => b.dataset.val === 'big'); if (btn) btn.classList.add('hint-glow'); }
-    if (q.type === 'add') { $$('.add-group', main).forEach(g => g.style.borderColor = 'var(--amber)'); }
+    if (q.type === 'add' || q.type === 'sub') { $$('.add-group', main).forEach(g => g.style.borderColor = 'var(--amber)'); }
+    if (q.type === 'jamoCombine') { $$('.jamo-block', zone).filter(b => b.dataset.ok === '1').forEach(b => b.classList.add('hint-glow')); }
+    if (q.type === 'basketCount') { const bt = $('#basketTarget'); if (bt) bt.classList.add('hint-glow'); }
+    if (q.type === 'matchLink') { const fl = $('.match-card.left:not(.matched)', zone); if (fl) { fl.classList.add('hint-glow'); const pr = $('.match-card.right:not(.matched)[data-key="' + fl.dataset.key + '"]', zone); if (pr) pr.classList.add('hint-glow'); } }
     if (q.type === 'hangulTrace' || q.type === 'engTrace' || q.type === 'numTrace') { const gh = window.__kwTraceHint; if (gh) gh(); }
+    waSfx('hint');
+    const hv = vocative(kidName());
+    mascotReact('hint', pick([hv + ', 반짝! 여기를 봐!', hv + ', 힌트를 찾았어! 반짝반짝!', hv + ', 함께 살펴보자!']));
+    const hbTxt = $('#hintText'); if (hbTxt) hbTxt.textContent = hv + ', ' + (q.hintText || '천천히 다시 살펴보세요!');
     revealVeil();
     requestAnimationFrame(fitQuestionArea);
     setTimeout(fitQuestionArea, 40);
@@ -4957,22 +5379,458 @@
     const rs = $('#repeatSmall'); if (rs && rs.dataset.reveal) rs.textContent = rs.dataset.reveal;
   }
 
+  function mascotReact(kind, text){
+    const m = $('#studyMascot'); if (!m) return;
+    m.classList.remove('react-correct', 'react-wrong', 'react-hint');
+    void m.offsetWidth;
+    m.classList.add('react-' + kind);
+    const say = $('#smSay');
+    if (say && text) {
+      say.textContent = text; say.classList.add('show');
+      clearTimeout(mascotSayTimer);
+      mascotSayTimer = setTimeout(() => say.classList.remove('show'), 2600);
+    }
+  }
+  let mascotSayTimer = null;
+
+  /* v3.5.0: 정답 처리 공통 흐름 — 아이 이름 호명 · Web Audio 팡파레 · 마스코트 점프 */
+  function correctFlow(el){
+    const st = currentStudy; if (!st || st.correctShown) return;
+    st.correctShown = true; st.answered = true;
+    const q = st.q; const zone = $('#answerZone');
+    skillBump((q.subj || 'quiz') + '_ok');
+    if (q.type === 'hangulListen' || q.type === 'engSound' || q.type === 'hangulRelate' || q.type === 'relate' || q.type === 'matchLink') skillBump('listen_ok');
+    if (el && el.classList) el.classList.add('correct');
+    if (zone) $$('.opt-btn, .compare-card', zone).forEach(b => { if (b !== el) b.style.opacity = '.55'; });
+    const blank = $('#veil .blank') || $('.q-word .blank');
+    if (blank) { blank.textContent = q.answer; blank.style.color = 'var(--greenD)'; blank.style.borderColor = 'var(--green)'; }
+    revealVeil();
+    revealStudyAnswer();
+    const fb = $('#feedback'); if (fb) fb.classList.remove('warn');
+    const hbEl = $('#hintBubble'); if (hbEl) hbEl.classList.remove('show', 'strong');
+    const v = vocative(kidName());
+    const praises = [v + ', 정답이에요! ★', v + ', 대단해! ★', '우와, ' + v + ' 정확해요! ★', '멋지다, ' + v + '! ★'];
+    if (fb) fb.textContent = pick(praises) + answerWordsFor(q);
+    playSfx('correct');
+    waSfx('fanfare');
+    let bx = SW * .5, by = SH * .42;
+    if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); if (r.width) { bx = r.left + r.width / 2; by = r.top + r.height / 2; } }
+    fxBurst(bx, by, 46);
+    cheerPop(pick(['대단해!', '정답!', '멋져!', v + ' 최고!']));
+    mascotReact('correct', pick([v + ', 정말 잘했어!', v + ', 최고야!', v + ', 완벽해!', v + ', 똑똑하구나!']));
+    state.solvedTotal += 1; bumpStat('solved');
+    playSeq(biSeq((q.correctAudio || ['audio/c_cheer2.mp3']).concat(explainAudioFor(q))));
+    showExplain(q);
+  }
+
+  /* v3.5.0: 조작형 문제(바구니·짝짓기)의 친절한 유도 메시지 */
+  function wrongManipulate(msg, el, opts){
+    opts = opts || {};
+    const st = currentStudy; if (!st || st.answered) return;
+    st.wrongCount = (st.wrongCount || 0) + 1;
+    skillBump((st.q.subj || 'quiz') + '_wrong');
+    playSfx('wrong', .55); waSfx('softwrong');
+    const fb = $('#feedback'); if (fb) { fb.classList.add('warn'); fb.textContent = '💛 ' + msg; }
+    if (el && el.classList && !el.classList.contains('basket-drop')) { el.classList.add('soft-no'); setTimeout(() => el.classList.remove('soft-no'), 450); }
+    const hb = $('#hintBubble'), ht = $('#hintText');
+    if (hb && ht) { hb.classList.add('show'); hb.classList.toggle('strong', st.wrongCount >= 2); ht.textContent = '💡 ' + msg; }
+    const lead = opts.audio || (st.wrongCount === 1 ? 'audio/c_noproblem1.mp3' : 'audio/try_again_hint.mp3');
+    playSeq([{ src: lead, gap: 150 }]);
+    const v = vocative(kidName());
+    mascotReact('wrong', pick([v + ', 괜찮아! 한 번 더 해보자!', v + ', 힘내! 같이 해 보자!', v + ', 거의 다 왔어!']));
+  }
+
+  /* v3.5.0: 오답 시 단계별 유도 — 1차 오답 보기 흐리게 비활성화 + 힌트 말풍선, 2차 이상 2지선다로 좁히고 핵심 힌트 강조 */
   function wrongGentle(btn){
     const st = currentStudy; if (!st) return;
     const q = st.q || {};
     st.wrongCount = (st.wrongCount || 0) + 1;
     skillBump((q.subj || 'quiz') + '_wrong');
-    playSfx('wrong', 0.6);
-    if (btn) { btn.classList.add('soft-no'); setTimeout(() => btn.classList.remove('soft-no'), 450); }
-    const fb = $('#feedback'); fb.classList.add('warn');
-    // v3.3.0: 점수 차감 없이, 왜 다른지 짧고 다정한 힌트를 보여 주고 음성으로도 안내한다
-    fb.textContent = '💛 ' + (q.whyText || '괜찮아! 다시 한번 해 볼까? 힌트를 들어 봐도 좋아!');
-    const fbR = fb.getBoundingClientRect(); if (fbR.height) fxBurst(fbR.left + fbR.width / 2, fbR.top + fbR.height / 2, 12, { power: .6 });
+    playSfx('wrong', 0.6); waSfx('softwrong');
+    const v = vocative(kidName());
+    const zone = $('#answerZone');
+    const isChoice = btn && btn.classList && (btn.classList.contains('opt-btn') || btn.classList.contains('compare-card'));
+    if (isChoice) {
+      btn.classList.add('soft-no'); setTimeout(() => btn.classList.remove('soft-no'), 450);
+      btn.classList.add('wrong-off'); btn.setAttribute('aria-disabled', 'true');
+      // 2차 이상 오답: 남은 오답 보기를 하나만 남기고 더 비활성화해 2지선다 수준으로 좁힌다
+      if (st.wrongCount >= 2 && zone) {
+        const left = $$('.opt-btn, .compare-card', zone).filter(b => !b.classList.contains('wrong-off'));
+        const wrongLeft = left.filter(b => b.dataset.val !== String(q.answer));
+        if (wrongLeft.length > 1) wrongLeft.slice(1).forEach(b => { b.classList.add('wrong-off'); b.setAttribute('aria-disabled', 'true'); });
+      }
+    }
+    const fb = $('#feedback');
+    const hintText = q.hintText || '천천히 다시 살펴보세요!';
+    let msg, bubble;
+    if (st.wrongCount === 1) {
+      msg = '💛 ' + v + ', 괜찮아! ' + (q.whyText || '한 번 더 생각해 보자!');
+      bubble = '💡 ' + v + ', ' + hintText + ' 다시 골라볼까요?';
+    } else {
+      msg = '💛 ' + v + ', 거의 다 왔어! ' + hintText;
+      bubble = '💡 ' + v + ', ' + hintText + ' 이제 답이 보여!';
+    }
+    if (fb) {
+      fb.classList.add('warn'); fb.textContent = msg;
+      const fbR = fb.getBoundingClientRect(); if (fbR.height) fxBurst(fbR.left + fbR.width / 2, fbR.top + fbR.height / 2, 12, { power: .6 });
+    }
     const hb = $('#hintBtn'); if (hb) hb.classList.add('glow');
+    const hbc = $('#hintBubble'), ht = $('#hintText');
+    if (hbc && ht) { hbc.classList.add('show'); hbc.classList.toggle('strong', st.wrongCount >= 2); ht.textContent = bubble; }
     const whyAudio = Array.isArray(q.whyAudio) ? q.whyAudio.slice() : [];
-    const lead = (st.wrongCount === 1) ? 'audio/c_noproblem1.mp3' : (st.wrongCount === 2 ? 'audio/c_noproblem2.mp3' : 'audio/w_try.mp3');
+    const lead = (st.wrongCount === 1) ? 'audio/c_noproblem1.mp3' : (st.wrongCount === 2 ? 'audio/try_again_hint.mp3' : 'audio/w_try.mp3');
     playSeq(biSeq([{ src: lead, gap: 150 }].concat(whyAudio)));
-    if (st.wrongCount === 1) { const hbc = $('#hintBubble'), ht = $('#hintText'); if (hbc && !hbc.classList.contains('show')) { hbc.classList.add('show'); ht.textContent = '힌트: ' + (q.hintText || '천천히 다시 살펴보세요!'); } }
+    mascotReact('wrong', pick([v + ', 괜찮아! 한 번 더 해보자!', v + ', 힘내! 같이 해 보자!', v + ', 거의 다 왔어!']));
+  }
+
+  /* ══════════════ v3.5.0: 조작형 보드 — 자모 합치기 ══════════════ */
+  function jamoBoardHtml(q){
+    return `<div class="jamo-board" id="jamoBoard">
+      <div class="jamo-combine" id="jamoCombine">
+        <div class="jamo-slot cho" data-slot="cho" id="slotCho"><span class="js-label">자음</span><span class="js-val">?</span></div>
+        <span class="jamo-op">+</span>
+        <div class="jamo-slot jung" data-slot="jung" id="slotJung"><span class="js-label">모음</span><span class="js-val">?</span></div>
+        <span class="jamo-op">=</span>
+        <div class="jamo-result" id="jamoResult">?</div>
+      </div>
+      <div class="jamo-tray" id="jamoTray">
+        ${q.blocks.map((b, i) => `<button class="jamo-block ${b.kind}" type="button" data-bji="${i}" data-kind="${b.kind}" data-ok="${b.ok ? '1' : '0'}"><span>${esc(b.ch)}</span><small>${b.kind === 'cho' ? '자음' : '모음'}</small></button>`).join('')}
+      </div>
+    </div>`;
+  }
+  function bindJamo(){
+    const st = currentStudy; const q = st.q;
+    const board = $('#jamoBoard'), tray = $('#jamoTray'), combine = $('#jamoCombine'), result = $('#jamoResult');
+    if (!board) return;
+    const slotOf = (kind) => kind === 'cho' ? $('#slotCho') : $('#slotJung');
+    const blocked = {};
+    function blockEl(i){ return tray.querySelector('.jamo-block[data-bji="' + i + '"]'); }
+    function returnSlot(kind){
+      const old = blocked[kind]; if (old === undefined) return;
+      const oel = blockEl(old); if (oel) oel.classList.remove('in-slot');
+      delete blocked[kind];
+      const sl = slotOf(kind); sl.classList.remove('filled'); sl.querySelector('.js-val').textContent = '?';
+    }
+    function complete(){
+      st.jamoDone = true;
+      combine.classList.add('done');
+      const v = vocative(kidName());
+      playSfx('star', .9); waSfx('clack');
+      const r = result.getBoundingClientRect(); if (r.width) fxBurst(r.left + r.width / 2, r.top + r.height / 2, 50);
+      cheerPop(pick([q.syllable + ' 완성!', '딸깍! ' + q.syllable + '!', v + ' 짝짝짝!']));
+      const fb = $('#feedback'); if (fb) { fb.classList.remove('warn'); fb.textContent = '🎉 ' + v + ', ' + q.syllable + ' 글자를 만들었어요! ★'; }
+      mascotReact('correct', v + ', 정말 잘했어!');
+      setTimeout(() => { if (currentStudy === st) correctFlow(result); }, 640);
+    }
+    function tryPlace(i, viaDrop){
+      if (st.answered || st.jamoDone) return;
+      const b = q.blocks[i]; if (!b) return;
+      const el = blockEl(i); if (!el || el.classList.contains('wrong-off') || el.classList.contains('in-slot')) return;
+      const slot = slotOf(b.kind);
+      if (!b.ok) {
+        el.classList.add('soft-no'); setTimeout(() => el.classList.remove('soft-no'), 450);
+        slot.classList.add('shake'); setTimeout(() => slot.classList.remove('shake'), 450);
+        st.wrongCount = (st.wrongCount || 0) + 1;
+        skillBump('hangul_wrong');
+        playSfx('wrong', .55); waSfx('softwrong');
+        const v = vocative(kidName());
+        const msg = '‘' + q.syllable + '’는 ' + q.cho + ' + ' + q.jung + ' 이에요. ' + (b.kind === 'cho' ? '자음' : '모음') + '을 다시 골라볼까요?';
+        const fb = $('#feedback'); if (fb) { fb.classList.add('warn'); fb.textContent = '💛 ' + v + ', ' + msg; }
+        const hb = $('#hintBubble'), ht = $('#hintText');
+        if (hb && ht) { hb.classList.add('show'); hb.classList.toggle('strong', st.wrongCount >= 2); ht.textContent = '💡 ' + v + ', ' + msg; }
+        playSeq([{ src: st.wrongCount === 1 ? 'audio/c_noproblem1.mp3' : 'audio/try_again_hint.mp3', gap: 140 }, { src: 'audio/ko_syl_' + q.syllable + '.mp3', gap: 160 }]);
+        mascotReact('wrong', v + ', 괜찮아! 다시 골라 보자!');
+        el.classList.add('wrong-off'); el.setAttribute('aria-disabled', 'true');
+        if (st.wrongCount >= 2) {
+          const left = $$('.jamo-block', tray).filter(x => !x.classList.contains('wrong-off') && !x.classList.contains('in-slot') && x.dataset.kind === b.kind);
+          const wrongLeft = left.filter(x => x.dataset.ok !== '1');
+          if (wrongLeft.length > 1) wrongLeft.slice(1).forEach(x => x.classList.add('wrong-off'));
+          const okEl = $$('.jamo-block', tray).find(x => x.dataset.ok === '1' && x.dataset.kind === b.kind);
+          if (okEl) okEl.classList.add('hint-glow');
+        }
+        return;
+      }
+      if (slot.classList.contains('filled')) returnSlot(b.kind);
+      slot.classList.add('filled'); slot.querySelector('.js-val').textContent = b.ch;
+      el.classList.add('in-slot'); blocked[b.kind] = i;
+      playSfx('pop', .7); waSfx('tick');
+      if (viaDrop) { const sr = slot.getBoundingClientRect(); if (sr.width) fxBurst(sr.left + sr.width / 2, sr.top + sr.height / 2, 14, { power: .5 }); }
+      if (blocked.cho !== undefined && blocked.jung !== undefined) {
+        result.textContent = q.syllable;
+        result.classList.add('done');
+        complete();
+      }
+    }
+    let drag = null;
+    tray.addEventListener('pointerdown', (e) => {
+      const el = e.target.closest('.jamo-block'); if (!el || st.answered || st.jamoDone) return;
+      if (el.classList.contains('wrong-off') || el.classList.contains('in-slot')) return;
+      try { el.setPointerCapture(e.pointerId); } catch(_){}
+      tray._lastPtr = performance.now();
+      drag = { i: Number(el.dataset.bji), el, sx: e.clientX, sy: e.clientY, moved: false, ghost: null };
+    });
+    tray.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (!drag.moved && Math.hypot(dx, dy) < 8) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        const g = drag.el.cloneNode(true); g.classList.add('drag-ghost'); g.classList.remove('in-slot', 'wrong-off');
+        document.body.appendChild(g); drag.ghost = g; drag.el.style.opacity = '.35';
+      }
+      drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      const slot = under && under.closest ? under.closest('.jamo-slot') : null;
+      $$('.jamo-slot', board).forEach(s => s.classList.toggle('over', s === slot));
+    });
+    const endDrag = (e) => {
+      if (!drag) return;
+      const d = drag; drag = null;
+      if (d.ghost) d.ghost.remove();
+      d.el.style.opacity = '';
+      $$('.jamo-slot', board).forEach(s => s.classList.remove('over'));
+      if (!d.moved) { tryPlace(d.i, false); return; }
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      const slot = under && under.closest ? under.closest('.jamo-slot') : null;
+      const b = q.blocks[d.i];
+      if (slot && slot.dataset.slot === b.kind) tryPlace(d.i, true);
+      else if (slot) {
+        const v = vocative(kidName());
+        const fb = $('#feedback'); if (fb) { fb.classList.remove('warn'); fb.textContent = '💛 ' + v + ', ' + (b.kind === 'cho' ? '자음은 자음 칸에' : '모음은 모음 칸에') + ' 넣어 볼까요?'; }
+        slot.classList.add('shake'); setTimeout(() => slot.classList.remove('shake'), 450);
+      }
+    };
+    tray.addEventListener('pointerup', endDrag);
+    tray.addEventListener('pointercancel', () => { if (drag) { if (drag.ghost) drag.ghost.remove(); drag.el.style.opacity = ''; drag = null; $$('.jamo-slot', board).forEach(s => s.classList.remove('over')); } });
+    tray.addEventListener('click', (e) => {
+      const el = e.target.closest('.jamo-block'); if (!el) return;
+      if (tray._lastPtr && performance.now() - tray._lastPtr < 700) return;
+      tryPlace(Number(el.dataset.bji), false);
+    });
+  }
+
+  /* ══════════════ v3.5.0: 조작형 보드 — 바구니 담기 ══════════════ */
+  function basketBoardHtml(q){
+    const items = Array.from({ length: q.pileSize }).map((_, i) => `<button class="basket-item" type="button" data-bi="${i}">${sprHtml(q.img, 'bi-photo')}</button>`).join('');
+    return `<div class="basket-board" id="basketBoard">
+      <div class="basket-pile" id="basketPile">${items}</div>
+      <div class="basket-drop" id="basketDrop">
+        <div class="basket-box">
+          <span class="basket-ico">🧺</span>
+          <div class="basket-count" id="basketCount"><span class="bc-num" id="basketNum">0</span><span class="bc-unit">개</span></div>
+          <div class="basket-contents" id="basketContents"></div>
+        </div>
+        <div class="basket-side">
+          <div class="basket-target" id="basketTarget">🎯 ${q.target}개</div>
+          <button class="basket-confirm" id="basketConfirm" type="button">확인 ✔</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  function bindBasket(){
+    const st = currentStudy; const q = st.q;
+    const board = $('#basketBoard'), pile = $('#basketPile'), drop = $('#basketDrop'), contents = $('#basketContents');
+    if (!board) return;
+    const placed = []; st.basketPlaced = placed;
+    const numEl = $('#basketNum'), countWrap = $('#basketCount');
+    function refresh(pop){
+      numEl.textContent = String(placed.length);
+      if (pop) { countWrap.classList.remove('pop'); void countWrap.offsetWidth; countWrap.classList.add('pop'); }
+      $$('.basket-item', pile).forEach(it => { const i = Number(it.dataset.bi); it.classList.toggle('in-basket', placed.includes(i)); });
+      contents.innerHTML = placed.map(i => `<button class="basket-chip" type="button" data-bi="${i}" title="빼기">${sprHtml(q.img, 'chip-photo')}</button>`).join('');
+      $$('.basket-chip', contents).forEach(ch => ch.addEventListener('click', (e) => { e.stopPropagation(); removeItem(Number(ch.dataset.bi)); }));
+    }
+    function addItem(i){
+      if (st.answered || placed.includes(i)) return;
+      placed.push(i); refresh(true);
+      playSfx('pop', .65); waSfx('scoop');
+      if (placed.length >= 1) {
+        const sr = drop.getBoundingClientRect();
+        if (sr.width) fxBurst(sr.left + sr.width / 2, sr.top + sr.height * .35, 6, { power: .45, colors: ['#FBBF24', '#F97316', '#34D399'] });
+      }
+    }
+    function removeItem(i){
+      if (st.answered) return;
+      const k = placed.indexOf(i); if (k < 0) return;
+      placed.splice(k, 1); refresh(false); playSfx('click', .45);
+    }
+    pile.addEventListener('click', (e) => {
+      const it = e.target.closest('.basket-item'); if (!it) return;
+      if (pile._lastPtr && performance.now() - pile._lastPtr < 700) return;
+      addItem(Number(it.dataset.bi));
+    });
+    let drag = null;
+    pile.addEventListener('pointerdown', (e) => {
+      const it = e.target.closest('.basket-item'); if (!it || it.classList.contains('in-basket') || st.answered) return;
+      try { it.setPointerCapture(e.pointerId); } catch(_){}
+      pile._lastPtr = performance.now();
+      drag = { i: Number(it.dataset.bi), el: it, sx: e.clientX, sy: e.clientY, moved: false, ghost: null };
+    });
+    pile.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (!drag.moved && Math.hypot(dx, dy) < 8) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        const g = document.createElement('div'); g.className = 'drag-ghost basket-item';
+        g.style.width = drag.el.offsetWidth + 'px'; g.style.height = drag.el.offsetHeight + 'px';
+        g.innerHTML = sprHtml(q.img, 'bi-photo'); document.body.appendChild(g); drag.ghost = g; drag.el.style.opacity = '.35';
+      }
+      drag.ghost.style.left = e.clientX + 'px'; drag.ghost.style.top = e.clientY + 'px';
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      const overDrop = !!(under && under.closest && under.closest('#basketDrop'));
+      drop.classList.toggle('over', overDrop);
+    });
+    const endDrag = (e) => {
+      if (!drag) return; const d = drag; drag = null;
+      if (d.ghost) d.ghost.remove(); d.el.style.opacity = ''; drop.classList.remove('over');
+      if (!d.moved) { addItem(d.i); return; }
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      if (under && under.closest && under.closest('#basketDrop')) addItem(d.i);
+    };
+    pile.addEventListener('pointerup', endDrag);
+    pile.addEventListener('pointercancel', () => { if (drag) { if (drag.ghost) drag.ghost.remove(); drag.el.style.opacity = ''; drag = null; drop.classList.remove('over'); } });
+    const confirmBtn = $('#basketConfirm');
+    confirmBtn.addEventListener('click', () => {
+      if (st.answered) return;
+      playSfx('click', .6);
+      const v = vocative(kidName());
+      const fb = $('#feedback');
+      const hb = $('#hintBubble'), ht = $('#hintText');
+      if (!placed.length) {
+        if (fb) { fb.classList.remove('warn'); fb.textContent = '💛 ' + v + ', 바구니가 비었어요. ' + q.label + '을 담아 볼까요?'; }
+        if (hb && ht) { hb.classList.add('show'); hb.classList.remove('strong'); ht.textContent = '💡 ' + v + ', 바구니에 ' + q.target + '개를 담아 보자!'; }
+        playSeq(['audio/p_basket.mp3']);
+        return;
+      }
+      if (placed.length === q.target) {
+        drop.classList.remove('soft-no'); drop.classList.add('correct');
+        waSfx('fanfare'); playSfx('star', .8);
+        correctFlow(drop);
+      } else {
+        const more = placed.length < q.target;
+        const msg = v + ', ' + (more ? '조금 더 담아볼까요?' : '조금 덜 담아볼까요?') + ' 바구니에 ' + q.target + '개가 되어야 해요!';
+        drop.classList.add('soft-no'); setTimeout(() => drop.classList.remove('soft-no'), 450);
+        wrongManipulate(msg, drop, { audio: more ? 'audio/w_basket_more.mp3' : 'audio/w_basket_less.mp3' });
+        if ((st.wrongCount || 0) >= 2) { const bt = $('#basketTarget'); if (bt) bt.classList.add('hint-glow'); }
+      }
+    });
+    refresh(false);
+    window.__kwBasketDebug = { placed: () => placed.slice(), target: q.target, add: addItem, remove: removeItem };
+  }
+
+  /* ══════════════ v3.5.0: 조작형 보드 — 짝짓기 연결 ══════════════ */
+  function matchBoardHtml(q){
+    const pairOf = (k) => q.pairs.find(p => p.key === k) || {};
+    const sideHtml = (keys, side) => keys.map((k, idx) => {
+      const p = pairOf(k);
+      let inner = '';
+      if (side === 'left') inner = sprHtml(p.img || p.id || p.key, 'mc-photo');
+      else if (q.subj === 'english') inner = `<span class="mc-word">${esc(p.word || '')}</span>`;
+      else inner = sprHtml(p.id || p.key, 'mc-photo' + ((q.matchMode === 'shadow') ? ' shadow' : ''));
+      return `<button class="match-card ${side}" type="button" data-side="${side}" data-key="${esc(k)}" data-mi="${idx}">${inner}</button>`;
+    }).join('');
+    return `<div class="match-board" id="matchBoard">
+      <svg class="match-lines" id="matchLines"></svg>
+      <div class="match-col left" id="matchLeft">${sideHtml(q.leftKeys, 'left')}</div>
+      <div class="match-col right" id="matchRight">${sideHtml(q.rightKeys, 'right')}</div>
+    </div>`;
+  }
+  function bindMatch(){
+    const st = currentStudy; const q = st.q;
+    const board = $('#matchBoard'); if (!board) return;
+    const svg = $('#matchLines');
+    const PALETTE = ['#0EA5E9', '#F97316', '#8B5CF6'];
+    const matched = [];
+    const pairIndex = (k) => q.pairs.findIndex(p => p.key === k);
+    let sel = null;
+    let dragFrom = null;
+    function clearSel(){ if (sel) sel.el.classList.remove('sel'); sel = null; }
+    function cardOf(side, key){ return board.querySelector('.match-card.' + side + '[data-key="' + key + '"]'); }
+    function drawLines(){
+      const br = board.getBoundingClientRect(); if (!br.width) return;
+      svg.setAttribute('viewBox', '0 0 ' + br.width + ' ' + br.height);
+      svg.innerHTML = matched.map(k => {
+        const l = cardOf('left', k), r = cardOf('right', k); if (!l || !r) return '';
+        const lr = l.getBoundingClientRect(), rr = r.getBoundingClientRect();
+        const x1 = lr.right - br.left, y1 = lr.top + lr.height / 2 - br.top;
+        const x2 = rr.left - br.left, y2 = rr.top + rr.height / 2 - br.top;
+        const col = PALETTE[pairIndex(k) % PALETTE.length];
+        const mx = (x1 + x2) / 2;
+        return '<path d="M' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' C' + mx.toFixed(1) + ' ' + y1.toFixed(1) + ' ' + mx.toFixed(1) + ' ' + y2.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1) + '" fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round" opacity=".9"/>';
+      }).join('');
+    }
+    const ro = makeRO(() => { if (!board.isConnected) { ro.disconnect(); return; } drawLines(); });
+    ro.observe(board);
+    function selectLeft(el){
+      if (st.answered || el.classList.contains('matched')) return;
+      if (sel && sel.el === el) { clearSel(); return; }
+      clearSel();
+      sel = { key: el.dataset.key, el }; el.classList.add('sel');
+      playSfx('click', .5); waSfx('tick');
+    }
+    function tryLink(rightEl){
+      if (st.answered || !rightEl || rightEl.classList.contains('matched')) return;
+      const v = vocative(kidName());
+      if (!sel) {
+        const fb = $('#feedback'); if (fb) { fb.classList.remove('warn'); fb.textContent = '💛 ' + v + ', 왼쪽 그림을 먼저 눌러 볼까요?'; }
+        return;
+      }
+      const lEl = sel.el, lk = sel.key, rk = rightEl.dataset.key;
+      if (lk === rk) {
+        const pi = pairIndex(lk); const col = PALETTE[pi % PALETTE.length];
+        matched.push(lk); st.matchDone = matched.length;
+        [lEl, rightEl].forEach(el => { el.classList.remove('sel', 'hint-glow'); el.classList.add('matched'); el.style.setProperty('--pc', col); });
+        clearSel();
+        waSfx('dingdong'); playSfx('pop', .75);
+        const pr = rightEl.getBoundingClientRect(); if (pr.width) fxBurst(pr.left + pr.width / 2, pr.top + pr.height / 2, 18, { power: .7, colors: [col, '#FBBF24', '#34D399'] });
+        const pr2 = q.pairs[pi] || {};
+        const fb = $('#feedback'); if (fb) { fb.classList.remove('warn'); fb.textContent = '💛 ' + v + ', 딩동! 짝이 맞았어요! (' + matched.length + '/' + q.pairs.length + ')'; }
+        mascotReact('correct', v + ', 딩동! 잘 이었어!');
+        drawLines();
+        if (pr2.audio) playSeq([{ src: pr2.audio, gap: 120 }, { src: 'audio/match_ding.mp3' }]);
+        else playSeq(['audio/match_ding.mp3']);
+        if (matched.length >= q.pairs.length) {
+          board.classList.add('done');
+          setTimeout(() => { if (currentStudy === st) correctFlow(board); }, 560);
+        }
+      } else {
+        [lEl, rightEl].forEach(el => { el.classList.add('wrong'); setTimeout(() => el.classList.remove('wrong'), 450); });
+        wrongManipulate(v + ', 어라, 짝이 아닌 것 같아! 다시 이어 볼까요?', null, { audio: 'audio/w_match_try.mp3' });
+        if ((st.wrongCount || 0) >= 2) {
+          const partner = cardOf('right', lk);
+          if (partner && !partner.classList.contains('matched')) {
+            partner.classList.add('hint-glow'); lEl.classList.add('hint-glow');
+            setTimeout(() => { partner.classList.remove('hint-glow'); lEl.classList.remove('hint-glow'); }, 2400);
+          }
+        }
+      }
+    }
+    board.addEventListener('click', (e) => {
+      const card = e.target.closest('.match-card'); if (!card) return;
+      if (card.dataset.side === 'left') {
+        if (board._lastPtr && performance.now() - board._lastPtr < 700) return;
+        selectLeft(card);
+      } else tryLink(card);
+    });
+    board.addEventListener('pointerdown', (e) => {
+      const card = e.target.closest('.match-card.left'); if (!card || card.classList.contains('matched') || st.answered) return;
+      board._lastPtr = performance.now();
+      const wasSel = !!(sel && sel.el === card);
+      dragFrom = { card, wasSel, sx: e.clientX, sy: e.clientY, moved: false };
+      if (!wasSel) selectLeft(card);
+    });
+    board.addEventListener('pointermove', (e) => {
+      if (dragFrom && !dragFrom.moved && Math.hypot(e.clientX - dragFrom.sx, e.clientY - dragFrom.sy) > 8) dragFrom.moved = true;
+    });
+    board.addEventListener('pointerup', (e) => {
+      if (!dragFrom) return;
+      const d = dragFrom; dragFrom = null;
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      const rc = under && under.closest ? under.closest('.match-card.right') : null;
+      if (rc) { tryLink(rc); return; }
+      if (!d.moved && d.wasSel) clearSel();
+    });
   }
 
   function answerWordsFor(q){
@@ -4983,6 +5841,13 @@
     if (q.type === 'engLetter' || q.type === 'engPic' || q.type === 'engTrace' || q.type === 'engSound') return ' ' + (q.letter ? q.letter + ' · ' : '') + (q.word || '') + (q.ko ? ' · ' + q.ko : '');
     if (q.type === 'count' && q.n) return ' ' + D.NUM_KO[q.n] + ' · ' + D.NUM_EN[q.n];
     if (q.type === 'add' && q.a && q.b) { const s = q.a + q.b; return ' ' + D.NUM_KO[s] + ' · ' + D.NUM_EN[s]; }
+    if (q.type === 'sub' && q.a && q.b) { const r = q.a - q.b; return ' ' + D.NUM_KO[r] + ' · ' + D.NUM_EN[r]; }
+    if (q.type === 'jamoCombine') return ' ' + q.syllable + ' (' + q.word + (q.en ? ' · ' + q.en : '') + ')';
+    if (q.type === 'basketCount') return ' ' + q.label + ' ' + q.target + '개 · ' + D.NUM_EN[q.target];
+    if (q.type === 'matchLink') {
+      if (q.subj === 'english') return ' ' + q.pairs.map(p => p.word).join(', ');
+      return ' ' + q.pairs.map(p => (p.ko || objOf(p.key).ko)).join(', ');
+    }
     if (q.type === 'shadow' || q.type === 'pair' || q.type === 'pattern' || q.type === 'odd' || q.type === 'relate') { const o = objOf(q.answer); return o.ko ? ' ' + o.ko + ' · ' + o.en : ''; }
     return '';
   }
@@ -4990,30 +5855,12 @@
   function bindAnswerInteractions(){
     const st = currentStudy; const q = st.q; const zone = $('#answerZone');
     const onTap = (btn) => {
-      if (st.answered) return;
+      if (st.answered || btn.classList.contains('wrong-off')) return;
       playSfx('click', 0.5);
       const val = btn.dataset.val;
       const isCorrect = (val === String(q.answer));
       if (isCorrect) {
-        st.answered = true;
-        skillBump((q.subj || 'quiz') + '_ok');
-        if (q.type === 'hangulListen' || q.type === 'engSound' || q.type === 'hangulRelate' || q.type === 'relate') skillBump('listen_ok');
-        btn.classList.add('correct');
-        $$('.opt-btn, .compare-card', zone).forEach(b => { if (b !== btn) b.style.opacity = '.55'; });
-        const blank = $('#veil .blank') || $('.q-word .blank');
-        if (blank) { blank.textContent = q.answer; blank.style.color = 'var(--greenD)'; blank.style.borderColor = 'var(--green)'; }
-        revealVeil();
-        revealStudyAnswer();
-        const fb = $('#feedback'); fb.classList.remove('warn');
-        const praises = ['정답이에요! ★', '대단해! ★', '우와, 정확해요! ★', '멋지다! ★'];
-        fb.textContent = praises[rand(praises.length)] + answerWordsFor(q);
-        playSfx('correct');
-        const r = btn.getBoundingClientRect();
-        fxBurst(r.left + r.width / 2, r.top + r.height / 2, 46);
-        cheerPop(pick(['대단해!', '정답!', '멋져!', '최고!']));
-        state.solvedTotal += 1; bumpStat('solved');
-        playSeq(biSeq((q.correctAudio || ['audio/c_cheer2.mp3']).concat(explainAudioFor(q))));
-        showExplain(q);
+        correctFlow(btn);
       } else {
         wrongGentle(btn);
       }
@@ -5032,7 +5879,7 @@
     playSeq([{ src: 'audio/' + p.s + '.mp3', gap: 120 }, { src: 'audio/c_repeat_done.mp3' }]);
     const rb = $('#repeatBox'); if (rb) { const r = rb.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 2, 26); }
     cheerPop(p.t);
-    $('#feedback').classList.remove('warn'); $('#feedback').textContent = p.t + ' 정말 잘했어요! ★';
+    $('#feedback').classList.remove('warn'); $('#feedback').textContent = vocative(kidName()) + ', ' + p.t + ' 정말 잘했어요! ★';
     bumpStat('spoke'); skillBump('spoke'); state.solvedTotal = state.solvedTotal; saveState();
   }
 
@@ -5200,7 +6047,8 @@
       const cov = traceCoverage();
       if (typeof window.__kwLastCoverage === 'object') window.__kwLastCoverage = cov;
       if (cov < 0.32) {
-        if (fb) { fb.classList.add('warn'); fb.textContent = '조금만 더 글자를 따라 써 볼까요? 점선 위를 천천히 그려 보세요!'; }
+        if (fb) { fb.classList.add('warn'); fb.textContent = vocative(kidName()) + ', 조금만 더 글자를 따라 써 볼까요? 점선 위를 천천히 그려 보세요!'; }
+        mascotReact('wrong', vocative(kidName()) + ', 거의 다 왔어! 한 번 더!');
         playSeq(['audio/p_trace_more.mp3']); skillBump('traceFail');
         if (gctx) { drawTraceGuide(glyphs, gctx, cw, ch, { pulse: true }); setTimeout(() => { if (gctx && !st.answered) drawTraceGuide(glyphs, gctx, cw, ch, {}); }, 1800); }
         const r = canvas.getBoundingClientRect(); fxBurst(r.left + r.width * .5, r.top + r.height * .5, 10, { power: .5 });
@@ -5212,7 +6060,8 @@
       const r = canvas.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 2, 44);
       cheerPop(pick(['대단해!', '잘 썼어!', '최고!']));
       revealStudyAnswer();
-      if (fb) { fb.classList.remove('warn'); fb.textContent = '정말 잘 썼어요! ★' + answerWordsFor(q); }
+      if (fb) { fb.classList.remove('warn'); fb.textContent = vocative(kidName()) + ', 정말 잘 썼어요! ★' + answerWordsFor(q); }
+      mascotReact('correct', vocative(kidName()) + ', 정말 잘 썼어!');
       state.solvedTotal += 1; bumpStat('solved'); skillBump((q.subj || 'hangul') + '_ok');
       playSeq(biSeq((q.correctAudio || ['audio/c_cheer2.mp3']).concat(explainAudioFor(q))));
       showExplain(q);
@@ -5232,6 +6081,15 @@
       info.photo = q.img; info.ko = D.NUM_KO[q.n] + ' (' + q.n + '개)'; info.en = D.NUM_EN[q.n];
     } else if (q.type === 'compare') {
       info.emoji = '👀'; info.ko = '더 큰 그림'; info.en = 'bigger';
+    } else if (q.type === 'jamoCombine') {
+      info.photo = q.img; info.ko = q.syllable + ' · ' + q.word; info.en = q.en;
+    } else if (q.type === 'basketCount') {
+      info.photo = q.img; info.ko = q.label + ' ' + q.target + '개 (' + D.NUM_KO[q.target] + ')'; info.en = D.NUM_EN[q.target];
+    } else if (q.type === 'matchLink') {
+      if (q.subj === 'english') { const p = q.pairs[0] || {}; info.photo = p.img; info.ko = q.pairs.map(x => x.word + (x.ko ? ' (' + x.ko + ')' : '')).join(', '); info.en = 'matching'; }
+      else { const p = q.pairs[0] || {}; info.photo = p.id || p.key; info.ko = q.pairs.map(x => x.ko || objOf(x.key).ko).join(', '); info.en = 'matching'; }
+    } else if (q.type === 'sub') {
+      const r = q.a - q.b; info.photo = q.e; info.ko = q.a + ' - ' + q.b + ' = ' + r + ' (' + D.NUM_KO[r] + ')'; info.en = D.NUM_EN[r];
     } else if (q.type === 'add') {
       const s = q.a + q.b; info.photo = q.e; info.ko = q.a + ' + ' + q.b + ' = ' + s + ' (' + D.NUM_KO[s] + ')'; info.en = D.NUM_EN[s];
     } else if (q.type === 'numTrace') {
@@ -5301,7 +6159,7 @@
         <div class="panel" style="max-width:min(92cqw,720px); width:100%; align-items:center; text-align:center; gap:clamp(4px,1cqh,10px); padding-block: clamp(10px,2.4cqh,24px)">
           <img src="assets/img/mascot_dino.webp" style="height:clamp(80px,24cqh,180px);width:auto" alt="">
           <h2 class="disp" style="margin:0;font-size:clamp(1.4rem,4.6cqh,2.3rem)">${s.icon} ${s.name} 챕터 완료! 🎉</h2>
-          <p style="margin:0;color:var(--muted);font-size:clamp(.85rem,2.4cqh,1.1rem)">${total}문제를 모두 풀었어요! 별을 받았어요 ⭐</p>
+          <p style="margin:0;color:var(--muted);font-size:clamp(.85rem,2.4cqh,1.1rem)">${esc(vocative(kidName()))}, ${total}문제를 모두 풀었어요! 정말 대단해요 ⭐</p>
           <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.4rem">
             ${next ? `<button class="go-btn" id="nextSubjBtn">${next.icon} 다음은 ${next.name} ▶</button>` : ''}
             <button class="btn blue" id="toFishBtn">🎣 보상 낚시터</button>
@@ -5366,7 +6224,7 @@
           <h2>${firstTime ? '🎉 축하해요!' : '👏 다시 완주!'}</h2>
           <img class="overlay-mascot" src="assets/img/mascot_dino.webp" alt="">
           <div class="reward-chips">${chips.map(c => `<span class="reward-chip">${c}</span>`).join('')}</div>
-          <p>${firstTime && hasNext ? 'Day ' + state.day + ' 섬이 열렸어요! 낚시 보상도 즐겨 봐요 🍬' : (firstTime ? 'Day 30까지 모두 완주했어요! 대단해요!' : '오늘의 모험을 이어서 해 봐요!')}</p>
+          <p>${esc(vocative(kidName())) + ', '}${firstTime && hasNext ? 'Day ' + state.day + ' 섬이 열렸어요! 낚시 보상도 즐겨 봐요 🍬' : (firstTime ? 'Day 30까지 모두 완주했어요! 대단해요!' : '오늘의 모험을 이어서 해 봐요!')}</p>
           <div class="review-box" id="reviewBox">
             <div class="review-title">📚 오늘 배운 것 다시 보기 <small>눌러서 소리를 들어 보세요</small></div>
             <div class="review-grid">
@@ -8091,7 +8949,10 @@
   document.addEventListener('pointerdown', unlock, { once: true });
 
   preloadSprites();
-  try { window.__kwDebug = { drawSeaCreature, drawFishThumb, FISH: D.FISH, openFishModal, fillCatchCard, rollCatch, getDayQuestions, subjectLevel, gameLevel, subjectLevelLabel: (k) => SUBJ_LVL_INFO[subjectLevel(k)], themeOfDay, themeWords, growthDiagnosis, skill, objOf, traceGlyphs, pickRandomGameId, gameRoomMode, petStageFor, petSpeciesOf, PET_SPECIES, PET_STAGES, explainInfo }; } catch(e){}
+  try { window.__kwDebug = { drawSeaCreature, drawFishThumb, FISH: D.FISH, openFishModal, fillCatchCard, rollCatch, getDayQuestions, subjectLevel, gameLevel, subjectLevelLabel: (k) => SUBJ_LVL_INFO[subjectLevel(k)], themeOfDay, themeWords, growthDiagnosis, skill, objOf, traceGlyphs, pickRandomGameId, gameRoomMode, petStageFor, petSpeciesOf, PET_SPECIES, PET_STAGES, explainInfo,
+    curStageNum, curStageInfo, vocative, kidName,
+    studyState: () => currentStudy ? { idx: currentStudy.idx, total: currentStudy.total, subj: currentStudy.subj, type: currentStudy.q && currentStudy.q.type, wrongCount: currentStudy.wrongCount || 0, answered: !!currentStudy.answered, hintShown: !!currentStudy.hintShown } : null,
+    study: () => currentStudy }; } catch(e){}
   try { window.__kwGameRoomDebug = { pickRandomGameId, gameRoomMode }; } catch(e){}
   initOrientation();
   render();
