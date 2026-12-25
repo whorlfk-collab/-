@@ -192,10 +192,20 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
+        // v3.5.1: 시스템 뒤로가기 → 앱 내 JS 이력 스택(handleAppBack)을 먼저 사용
+        if (webView != null) {
+            webView.evaluateJavascript(
+                "(function(){ try { return (typeof window.handleAppBack === 'function' && window.handleAppBack()) ? '1' : '0'; } catch(e){ return '0'; } })()",
+                value -> {
+                    boolean handled = "1".equals(value) || "\"1\"".equals(value);
+                    if (!handled) confirmExit();
+                });
             return;
         }
+        confirmExit();
+    }
+
+    private void confirmExit() {
         long now = System.currentTimeMillis();
         if (now - lastBackTime < 2000) {
             super.onBackPressed();
