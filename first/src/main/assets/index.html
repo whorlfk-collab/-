@@ -1184,6 +1184,190 @@
   html.orient-compact .study-grid.is-trace .q-area, html.orient-short .study-grid.is-trace .q-area{ display:none; }
   html.orient-compact .study-grid.is-trace .canvas-wrap, html.orient-short .study-grid.is-trace .canvas-wrap{ flex:1 1 auto; }
 
+  /* ══════════════ v3.4.0: 미리보기 · 해설/다음 문제 · 오늘 배운 것 · 랜덤 게임방 · 무료 공룡 · 요리 3단계 · 레이싱 ══════════════ */
+  /* ① 오늘의 낱말 미리보기 */
+  .preview-view{ display:flex; flex-direction:column; gap:clamp(6px,1.4cqh,14px); height:100%; min-height:0; }
+  .preview-head{ flex:0 0 auto; display:flex; flex-direction:column; gap:clamp(2px,.6cqh,6px); }
+  .preview-toprow{ display:flex; align-items:center; gap:.34rem; flex-wrap:wrap; }
+  .preview-title{ font-family:'Jua',sans-serif; font-size:clamp(1.1rem,3.6cqh,1.7rem); color:#0C4A6E; text-align:center; }
+  .preview-sub{ font-family:'Jua',sans-serif; font-size:clamp(.72rem,2cqh,.98rem); color:var(--muted); text-align:center; }
+  .preview-cards{ flex:1 1 auto; min-height:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(6px,1.2cqw,14px); }
+  .preview-card{ position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(2px,.5cqh,6px); border-radius:1.5rem; border:4px solid #BAE6FD; background:linear-gradient(180deg,#FFFFFF,#E0F2FE); box-shadow:0 6px 16px rgba(14,116,144,.12); cursor:pointer; padding:clamp(5px,1.2cqh,12px); min-height:0; min-width:0; overflow:hidden; font-family:'Jua',sans-serif; transition:transform .12s; }
+  .preview-card:active{ transform:scale(.97); }
+  .preview-card.heard{ border-color:#FBBF24; background:linear-gradient(180deg,#FFFBEB,#FEF3C7); }
+  .preview-card .pv-photo{ flex:1 1 auto; min-height:0; width:100%; max-width:100%; aspect-ratio:1/1; max-height:72%; border-radius:1.1rem; background-color:#fff; }
+  .preview-card .pv-ko{ font-size:clamp(1rem,3.2cqh,1.7rem); color:#0C4A6E; line-height:1.05; white-space:nowrap; }
+  .preview-card .pv-en{ font-size:clamp(.7rem,2cqh,1rem); color:#0369A1; line-height:1; }
+  .preview-card .pv-say{ font-size:clamp(.62rem,1.75cqh,.82rem); color:#0369A1; background:#E0F2FE; border:1.5px solid #7DD3FC; border-radius:999px; padding:0 .5rem; }
+  .preview-card.heard .pv-say{ background:#FEF3C7; border-color:#FBBF24; color:#92400E; }
+  .preview-foot{ flex:0 0 auto; display:flex; gap:.5rem; justify-content:center; align-items:center; flex-wrap:wrap; }
+  .preview-foot .go-btn{ min-height:clamp(46px,10cqh,64px); font-size:clamp(1rem,2.9cqh,1.35rem); padding:.2rem 1.4rem; }
+  html.orient-portrait .preview-view{ height:auto; }
+  html.orient-portrait .preview-cards{ flex:0 0 auto; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(150px,auto); }
+  html.orient-portrait .preview-card .pv-photo{ height:clamp(86px,26cqw,150px); flex:0 0 auto; aspect-ratio:auto; }
+  html.orient-short .preview-title{ font-size:.95rem; }
+  html.orient-short .preview-sub{ display:none; }
+  html.orient-short .preview-card .pv-say{ display:none; }
+  html.orient-short .preview-card .pv-ko{ font-size:.9rem; }
+  html.orient-short .preview-foot .go-btn{ min-height:40px; font-size:.9rem; }
+  /* ② 정답 후 해설 카드 · 다음 문제 버튼 */
+  .explain-zone{ flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:2px; }
+  .explain-card{ display:flex; align-items:center; gap:clamp(6px,1.4cqw,14px); width:100%; background:linear-gradient(180deg,#F0FDF4,#DCFCE7); border:3px solid #4ADE80; border-radius:1.2rem; padding:clamp(5px,1.1cqh,12px) clamp(7px,1.2cqw,14px); animation:popin .28s; }
+  @media (prefers-color-scheme: dark){ .explain-card{ background:#12301F; border-color:#22C55E; } }
+  .explain-card .ex-photo-wrap{ flex:0 0 auto; }
+  .explain-card .ex-photo{ width:clamp(52px,14cqh,112px); height:clamp(52px,14cqh,112px); border-radius:1rem; box-shadow:0 3px 8px rgba(14,116,144,.18); }
+  .explain-card .ex-emoji{ flex:0 0 auto; font-size:clamp(2rem,8cqh,3.4rem); line-height:1; }
+  .explain-card .ex-body{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .explain-card .ex-title{ font-family:'Jua',sans-serif; font-size:clamp(.95rem,2.8cqh,1.45rem); color:#14532D; line-height:1.15; }
+  @media (prefers-color-scheme: dark){ .explain-card .ex-title{ color:#BBF7D0; } }
+  .explain-card .ex-title .ex-ok{ display:inline-block; background:#16A34A; color:#fff; border-radius:999px; padding:0 .45rem; font-size:.8em; }
+  .explain-card .ex-title small{ font-size:.66em; color:#0369A1; }
+  .explain-card .ex-why{ font-family:'Jua',sans-serif; font-size:clamp(.74rem,2.1cqh,1.02rem); color:var(--ink); line-height:1.25; word-break:keep-all; }
+  .next-btn{ flex:0 0 auto; min-height:clamp(46px,11cqh,64px); min-width:clamp(110px,22cqw,180px); border:none; border-radius:1.1rem; padding:.2rem .9rem; cursor:pointer; font-family:'Jua',sans-serif; font-size:clamp(.92rem,2.7cqh,1.3rem); color:#fff; background:linear-gradient(180deg,#38BDF8,#0EA5E9); box-shadow:0 .3rem 0 #0369A1; white-space:nowrap; }
+  .next-btn:active{ transform:translateY(3px); box-shadow:0 .1rem 0 #0369A1; }
+  .ex-auto-note{ text-align:center; font-family:'Jua',sans-serif; font-size:.68rem; color:var(--muted); }
+  html.orient-short .explain-card{ padding:3px 8px; gap:8px; }
+  html.orient-short .explain-card .ex-photo{ width:44px; height:44px; }
+  html.orient-short .explain-card .ex-title{ font-size:.86rem; }
+  html.orient-short .explain-card .ex-why{ font-size:.68rem; line-height:1.15; }
+  html.orient-short .next-btn{ min-height:38px; min-width:96px; font-size:.82rem; }
+  html.orient-portrait .explain-card{ flex-wrap:wrap; }
+  html.orient-portrait .explain-card .ex-photo{ width:74px; height:74px; }
+  html.orient-portrait .next-btn{ width:100%; min-height:52px; font-size:1.08rem; }
+  /* ③ 오늘 배운 것 복습 카드 */
+  .review-box{ width:100%; background:#F0F9FF; border:2.5px dashed #7DD3FC; border-radius:1.2rem; padding:clamp(5px,1.1cqh,10px) clamp(6px,1.2cqw,12px); display:flex; flex-direction:column; gap:clamp(4px,.8cqh,8px); }
+  @media (prefers-color-scheme: dark){ .review-box{ background:#10303F; border-color:#2D7EA8; } }
+  .review-title{ font-family:'Jua',sans-serif; font-size:clamp(.8rem,2.2cqh,1.05rem); color:#075985; }
+  @media (prefers-color-scheme: dark){ .review-title{ color:#BAE6FD; } }
+  .review-title small{ font-size:.72em; font-weight:400; color:var(--muted); margin-left:.3rem; }
+  .review-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(4px,.8cqw,8px); }
+  .review-card{ display:flex; flex-direction:column; align-items:center; gap:1px; border:2.5px solid #BAE6FD; background:#fff; border-radius:1rem; padding:3px 2px; cursor:pointer; font-family:'Jua',sans-serif; min-width:0; }
+  .review-card:active{ transform:scale(.96); }
+  .review-card .rv-photo{ width:clamp(38px,9.6cqh,62px); height:clamp(38px,9.6cqh,62px); border-radius:.7rem; }
+  .review-card .rv-ko{ font-size:clamp(.72rem,2cqh,.95rem); color:#0C4A6E; white-space:nowrap; }
+  .review-card .rv-en{ font-size:clamp(.58rem,1.6cqh,.72rem); color:#0369A1; white-space:nowrap; }
+  .review-nums{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(3px,.6cqw,6px); }
+  .review-num{ display:flex; align-items:center; justify-content:center; gap:.2rem; border:2px solid #FDE68A; background:#FFFBEB; border-radius:.8rem; padding:2px 3px; cursor:pointer; font-family:'Jua',sans-serif; min-width:0; }
+  .review-num b{ font-size:clamp(.85rem,2.2cqh,1.05rem); color:#B45309; }
+  .review-num span{ font-size:clamp(.58rem,1.55cqh,.72rem); color:var(--ink); white-space:nowrap; }
+  .review-num small{ display:none; }
+  html.orient-short .review-title small{ display:none; }
+  html.orient-short .review-card .rv-photo{ width:30px; height:30px; }
+  html.orient-short .review-card .rv-en{ display:none; }
+  /* ④ 랜덤 게임방 · 무료 공룡 친구 */
+  .rand-panel{ flex:0 0 auto; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:clamp(6px,1.2cqw,14px); background:linear-gradient(135deg,#FFF7ED,#FEF3C7 60%,#E0F2FE); border:3px solid #FBBF24; border-radius:1.3rem; padding:clamp(6px,1.2cqh,12px) clamp(8px,1.4cqw,16px); box-shadow:0 .3rem 0 rgba(180,83,9,.2); }
+  @media (prefers-color-scheme: dark){ .rand-panel{ background:linear-gradient(135deg,#3A2E12,#2B2410); border-color:#8B6B22; } }
+  .rand-title{ font-family:'Jua',sans-serif; font-size:clamp(1.05rem,3.2cqh,1.55rem); color:#B45309; }
+  .rand-desc{ font-family:'Jua',sans-serif; font-size:clamp(.68rem,1.9cqh,.9rem); color:var(--ink); line-height:1.3; }
+  .rand-desc small{ color:var(--muted); font-size:.88em; }
+  .rand-stage{ display:flex; align-items:center; gap:.5rem; flex-wrap:nowrap; }
+  .rand-reel{ display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:clamp(74px,13cqw,110px); min-height:clamp(52px,12cqh,80px); background:#fff; border:3px solid #FDBA74; border-radius:1.1rem; padding:2px 6px; font-family:'Jua',sans-serif; }
+  .rand-reel .rr-item{ font-size:clamp(1.7rem,6cqh,2.8rem); line-height:1; }
+  .rand-reel .rr-item.win{ animation:rrWin .5s ease 2; }
+  .rand-reel .rr-name{ font-size:clamp(.66rem,1.8cqh,.86rem); color:#9A3412; white-space:nowrap; }
+  @keyframes rrWin{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.25);} }
+  .rand-btn{ border:none; border-radius:1.1rem; min-height:clamp(52px,12cqh,72px); padding:.25rem 1rem; cursor:pointer; font-family:'Jua',sans-serif; font-size:clamp(.95rem,2.8cqh,1.35rem); color:#fff; background:linear-gradient(180deg,#FBBF24,#F59E0B); box-shadow:0 .32rem 0 #B45309; white-space:nowrap; }
+  .rand-btn:active{ transform:translateY(3px); box-shadow:0 .1rem 0 #B45309; }
+  .rand-btn:disabled{ opacity:.6; }
+  .rand-btn small{ font-size:.68em; opacity:.95; }
+  .rand-result{ grid-column:1 / -1; }
+  .rand-win{ display:flex; align-items:center; justify-content:center; gap:.5rem; flex-wrap:wrap; font-family:'Jua',sans-serif; color:#92400E; animation:popin .3s; }
+  .rand-win b{ font-size:clamp(1rem,3cqh,1.4rem); }
+  .rand-win span{ font-size:clamp(.72rem,2cqh,.95rem); color:var(--muted); }
+  .rand-win .rand-start{ min-height:clamp(42px,9cqh,54px); font-size:clamp(.88rem,2.5cqh,1.12rem); }
+  .pet-free-card{ flex:0 0 auto; display:flex; align-items:center; gap:.55rem; width:100%; border:3px solid #86EFAC; background:linear-gradient(180deg,#F0FDF4,#DCFCE7); border-radius:1.2rem; padding:clamp(4px,1cqh,9px) clamp(7px,1.2cqw,14px); cursor:pointer; font-family:'Jua',sans-serif; text-align:left; box-shadow:0 .25rem 0 rgba(22,101,52,.18); }
+  @media (prefers-color-scheme: dark){ .pet-free-card{ background:#14301F; border-color:#2F7A4E; } }
+  .pet-free-card:active{ transform:translateY(2px); box-shadow:none; }
+  .pet-free-card .pf-ico{ font-size:clamp(1.5rem,4.6cqh,2.3rem); line-height:1; }
+  .pet-free-card .pf-text{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; }
+  .pet-free-card .pf-text b{ font-size:clamp(.8rem,2.3cqh,1.05rem); color:#166534; }
+  @media (prefers-color-scheme: dark){ .pet-free-card .pf-text b{ color:#86EFAC; } }
+  .pet-free-card .pf-text small{ font-size:clamp(.62rem,1.75cqh,.82rem); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pet-free-card .pf-go{ flex:0 0 auto; font-size:clamp(.72rem,2cqh,.95rem); background:#22C55E; color:#fff; border-radius:999px; padding:.1rem .55rem; white-space:nowrap; }
+  .game-pick.info-only .game-card{ cursor:pointer; }
+  html.orient-portrait .rand-panel{ grid-template-columns:minmax(0,1fr); }
+  html.orient-portrait .rand-stage{ justify-content:center; }
+  html.orient-short .rand-panel{ padding:4px 10px; }
+  html.orient-short .rand-desc{ font-size:.64rem; }
+  html.orient-short .rand-reel{ min-height:44px; }
+  html.orient-short .rand-btn{ min-height:44px; font-size:.86rem; }
+  html.orient-short .pet-free-card{ min-height:44px; padding:2px 10px; }
+  html.orient-short .pet-free-card .pf-ico{ font-size:1.5rem; }
+  /* ⑤ 무료 공룡 친구 — 종류 선택 · 단계 성장 */
+  .pet-free-wrap .game-topbar h2 small{ vertical-align:middle; }
+  .pet-art{ position:relative; z-index:2; height:clamp(110px,44cqh,300px); display:flex; align-items:flex-end; justify-content:center; transform-origin:50% 100%; transform:scale(var(--petScale,1)); transition:transform .4s; }
+  .pet-art .pet-svg{ height:100%; width:auto; display:block; filter:drop-shadow(0 10px 7px rgba(0,0,0,.16)); transform-origin:50% 90%; }
+  .pet-art.eat .pet-svg{ animation:petEat .7s ease; }
+  .pet-art.dance .pet-svg{ animation:petDance .85s ease 2; }
+  .pet-art.evolve .pet-svg{ animation:evolvePop .9s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes evolvePop{ 0%{ transform:scale(.4) rotate(-12deg); opacity:.2; filter:brightness(2);} 55%{ transform:scale(1.22) rotate(6deg); opacity:1; filter:brightness(1.4);} 100%{ transform:scale(1) rotate(0); filter:brightness(1);} }
+  .pet-svg .pet-sparkles text{ animation:sparkTwinkle 1.4s infinite alternate; }
+  @keyframes sparkTwinkle{ from{ opacity:.35; transform:translateY(0);} to{ opacity:1; transform:translateY(-4px);} }
+  .pet-nameplate{ position:absolute; bottom:8px; left:50%; transform:translateX(-50%); z-index:4; background:rgba(255,255,255,.88); border-radius:999px; padding:.12rem .7rem; font-family:'Jua',sans-serif; font-size:clamp(.74rem,2.1cqh,.98rem); color:#166534; white-space:nowrap; }
+  .pet-species-tag{ position:absolute; top:8%; right:10px; z-index:4; background:rgba(255,255,255,.8); border-radius:999px; padding:.02rem .45rem; font-family:'Jua',sans-serif; font-size:clamp(.6rem,1.7cqh,.8rem); color:#0369A1; }
+  .pl-lbl{ font-family:'Jua',sans-serif; color:var(--muted); font-size:.72rem; }
+  .pet-bar-label{ display:flex; justify-content:space-between; font-family:'Jua',sans-serif; font-size:.75rem; color:var(--muted); }
+  .pet-next-hint{ font-family:'Jua',sans-serif; font-size:clamp(.62rem,1.75cqh,.8rem); color:#0369A1; margin-top:1px; }
+  .pet-intimacy{ display:flex; flex-direction:column; gap:2px; background:#FDF2F8; border:2.5px solid #F9A8D4; border-radius:.95rem; padding:.25rem .5rem; }
+  @media (prefers-color-scheme: dark){ .pet-intimacy{ background:#3A1F2C; border-color:#9D4E6E; } }
+  .aff-bar{ height:8px; border-radius:999px; background:#FCE7F3; border:1.5px solid #F9A8D4; overflow:hidden; }
+  .aff-bar i{ display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#FB7185,#F472B6); transition:width .3s; }
+  .pet-foodstock{ font-family:'Jua',sans-serif; font-size:clamp(.68rem,1.95cqh,.88rem); color:#166534; background:#FEFCE8; border:2px solid #FDE68A; border-radius:.9rem; padding:.2rem .5rem; line-height:1.2; }
+  .pet-foodstock small{ font-size:.86em; color:var(--muted); }
+  .food-btn.empty{ opacity:.55; }
+  html.orient-short .pet-art{ height:clamp(76px,38cqh,150px); }
+  .pet-species-overlay{ z-index:850; }
+  .pet-species-card{ border-color:#86EFAC; max-width:min(94cqw,720px); }
+  .species-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(5px,.9cqw,10px); width:100%; }
+  .species-card{ position:relative; display:flex; flex-direction:column; align-items:center; gap:1px; border:3px solid var(--line); border-radius:1.15rem; background:var(--panel); padding:5px 4px; cursor:pointer; font-family:'Jua',sans-serif; min-width:0; }
+  .species-card.on{ border-color:#22C55E; background:#F0FDF4; box-shadow:0 0 0 3px rgba(34,197,94,.25); }
+  .species-card .sp-art{ width:100%; height:clamp(52px,13cqh,92px); display:flex; align-items:center; justify-content:center; }
+  .species-card .sp-art svg{ height:100%; width:auto; }
+  .species-card b{ font-size:clamp(.8rem,2.3cqh,1.05rem); color:var(--ink); }
+  .species-card small{ font-size:clamp(.56rem,1.6cqh,.72rem); color:var(--muted); white-space:nowrap; }
+  .species-card .sp-trait{ font-size:clamp(.58rem,1.65cqh,.76rem); color:#0369A1; }
+  .species-card .sp-now{ position:absolute; top:-8px; left:50%; transform:translateX(-50%); background:#22C55E; color:#fff; border-radius:999px; padding:0 .45rem; font-size:.6rem; white-space:nowrap; }
+  html.orient-portrait .species-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html.orient-short .species-card .sp-art{ height:44px; }
+  html.orient-short .species-card .sp-trait{ display:none; }
+  /* ⑥ 뚝딱 요리 — 조리 터치 액션 · 서빙 */
+  .cook-action, .cook-serve{ position:absolute; inset:0; z-index:8; display:none; flex-direction:column; align-items:center; justify-content:center; gap:clamp(3px,.8cqh,8px); padding:clamp(5px,1.2cqh,12px); background:rgba(255,247,237,.94); text-align:center; }
+  @media (prefers-color-scheme: dark){ .cook-action, .cook-serve{ background:rgba(42,26,11,.95); } }
+  .cook-action.show, .cook-serve.show{ display:flex; animation:popin .25s; }
+  .cook-action .ca-title{ font-family:'Jua',sans-serif; font-size:clamp(.86rem,2.6cqh,1.2rem); color:#9A3412; }
+  .cook-action .ca-btn{ display:flex; flex-direction:column; align-items:center; justify-content:center; width:clamp(74px,17cqh,124px); height:clamp(74px,17cqh,124px); border-radius:50%; border:5px solid #fff; background:radial-gradient(circle at 36% 30%,#FDE68A,#F59E0B 70%,#B45309); box-shadow:0 .4rem 0 #92400E, 0 6px 14px rgba(0,0,0,.25); cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; color:#7C2D12; }
+  .cook-action .ca-btn:active{ transform:translateY(4px) scale(.97); box-shadow:0 .1rem 0 #92400E; }
+  .cook-action .ca-btn.hit{ animation:caHit .22s; }
+  @keyframes caHit{ 0%{ transform:scale(1);} 50%{ transform:scale(1.12) rotate(-6deg);} 100%{ transform:scale(1);} }
+  .cook-action .ca-ico{ font-size:clamp(1.8rem,6cqh,3rem); line-height:1; }
+  .cook-action .ca-tap{ font-family:'Jua',sans-serif; font-size:clamp(.74rem,2.2cqh,1rem); }
+  .cook-action .ca-bar{ width:min(78%,320px); height:clamp(11px,2.7cqh,18px); border-radius:999px; background:#FED7AA; border:2px solid #FDBA74; overflow:hidden; }
+  .cook-action .ca-bar i{ display:block; height:100%; width:0%; background:linear-gradient(90deg,#FBBF24,#F97316,#EF4444); border-radius:999px; transition:width .12s; }
+  .cook-action .ca-hint{ font-family:'Jua',sans-serif; font-size:clamp(.62rem,1.8cqh,.82rem); color:var(--muted); }
+  .cook-serve .cs-friend{ font-size:clamp(2.6rem,13cqh,5.4rem); line-height:1; }
+  .cook-serve .cs-friend.eating{ animation:friendEat .8s ease 2; }
+  @keyframes friendEat{ 0%,100%{ transform:scale(1) rotate(0);} 30%{ transform:scale(1.16) translateY(6px) rotate(-5deg);} 60%{ transform:scale(.94) rotate(5deg);} }
+  .cook-serve .cs-bubble{ font-family:'Jua',sans-serif; font-size:clamp(.82rem,2.4cqh,1.1rem); color:#9A3412; background:#fff; border:2.5px solid #FDBA74; border-radius:999px; padding:.1rem .7rem; }
+  .cook-serve .cs-bubble.happy{ background:#FFFBEB; border-color:#FBBF24; }
+  .cook-serve .cs-btn{ min-height:clamp(42px,9.4cqh,56px); font-size:clamp(.86rem,2.5cqh,1.15rem); }
+  html.orient-short .cook-action .ca-btn{ width:56px; height:56px; }
+  html.orient-short .cook-action .ca-ico{ font-size:1.5rem; }
+  html.orient-short .cook-serve .cs-friend{ font-size:2.4rem; }
+  /* ⑦ 씽씽 레이싱 큰 조작 버튼 */
+  .race-hint{ white-space:normal; text-align:center; width:max-content; max-width:92%; line-height:1.25; }
+  .race-controls{ gap:.6rem; }
+  .race-ctrl{ min-height:clamp(58px,15cqh,92px); font-family:'Jua',sans-serif; font-size:clamp(1.35rem,4.8cqh,2.1rem); color:#075985; border-color:#7DD3FC; box-shadow:0 .28rem 0 #7DD3FC; }
+  .race-ctrl:active{ transform:translateY(3px); box-shadow:none; background:#D7F0FF; }
+  html.orient-short .race-ctrl{ min-height:48px; font-size:1.15rem; }
+  html.orient-portrait .race-ctrl{ min-height:66px; font-size:1.4rem; }
+  html.orient-short .race-hud .pill{ font-size:.66rem; padding:0 .4rem; }
+  html.orient-portrait .race-hud{ flex-wrap:wrap; justify-content:center; width:94%; }
+  /* 집 화면 내 공룡 친구 버튼 */
+  .pet-candy{ display:flex; align-items:center; justify-content:space-between; gap:.4rem; width:100%; min-height:clamp(40px,8.4cqh,54px); border:3px solid #86EFAC; border-radius:1rem; padding:.15rem .8rem; cursor:pointer; font-family:'Jua',sans-serif; font-size:clamp(.82rem,2.3cqh,1.05rem); color:#166534; background:linear-gradient(180deg,#F0FDF4,#DCFCE7); box-shadow:0 .22rem 0 rgba(22,101,52,.18); }
+  @media (prefers-color-scheme: dark){ .pet-candy{ background:#14301F; color:#86EFAC; border-color:#2F7A4E; } }
+  .pet-candy:active{ transform:translateY(2px); box-shadow:none; }
+  .pet-candy small{ font-size:.72em; background:#22C55E; color:#fff; border-radius:999px; padding:0 .4rem; }
+  .pet-candy span:last-child{ font-size:.8em; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -1445,11 +1629,14 @@
   function getReward(){ return Number(lsGet('k1_cfg_reward', REWARD_DEFAULT)); }
   function getDailyCount(){
     const n = Number(lsGet('k1_cfg_count', DAILY_DEFAULT));
-    const base = (n >= 2 && n <= 8) ? n : DAILY_DEFAULT;
+    const base = (n >= 2 && n <= 10) ? n : DAILY_DEFAULT;
     if (tier === 'baby') return Math.min(3, base);
-    if (tier === 'junior') return Math.min(8, Math.max(6, base + 2));
-    return base;
+    return Math.min(10, base);
   }
+  /* v3.4.0: 정답 해설 뒤 넘기기 방식 — 직접 다음(기본) / 4초 자동 넘김 */
+  function isAutoNext(){ return lsGet('k1_cfg_autonext', '0') === '1'; }
+  /* v3.4.0: 게임방 방식 — 랜덤 뽑기(기본) / 직접 선택 허용 */
+  function gameRoomMode(){ return lsGet('k1_cfg_gameroom', 'random') === 'pick' ? 'pick' : 'random'; }
   function getEnabled(){
     const raw = lsGetJSON('k1_cfg_subjects', null);
     const base = { hangul:true, english:true, number:true, puzzle:true };
@@ -1474,7 +1661,7 @@
     stars: Number(lsGet('k1_stars', 0)) || 0,
     stats: lsGetJSON('k1_stats', {}),
     solvedTotal: Number(lsGet('k1_solved_total', 0)) || 0,
-    pet: lsGetJSON('k1_pet', { level:1, xp:0, stage:0, fed:0, name:'' }),
+    pet: lsGetJSON('k1_pet', { level:1, xp:0, stage:0, fed:0, name:'', food:0, aff:0 }),
     gameBest: lsGetJSON('k1_gamebest', { pop:0, racing:0, cook:0, pet:0 })
   };
   // v1 dex migration (old keys k1_dex_<한글 이름>)
@@ -4257,6 +4444,7 @@
         <div class="baby-foot">
           <button class="btn" id="babyNextBtn" type="button">🔄 다른 친구</button>
           <button class="btn blue" id="babyGamesBtn" type="button">🎮 게임방</button>
+          <button class="btn green" id="babyPetBtn" type="button">🦕 내 공룡 친구 (무료)</button>
           ${allTapped ? '<button class="go-btn" id="babyRewardBtn" type="button">🎁 오늘 놀이 보상</button>' : ''}
         </div>
       </div>`;
@@ -4277,6 +4465,7 @@
     }));
     $('#babyNextBtn').addEventListener('click', () => { playSfx('click'); babyPairIdx = (babyPairIdx + 1) % pairs; renderBabyPlay(); });
     $('#babyGamesBtn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
+    const bpb = $('#babyPetBtn'); if (bpb) bpb.addEventListener('click', () => { playSfx('click'); currentGame = 'pet'; go('games'); });
     const rw = $('#babyRewardBtn'); if (rw) rw.addEventListener('click', () => { playSfx('click'); completeDay(); });
   }
 
@@ -4352,6 +4541,10 @@
               <span>🎣 보상 낚시터</span>
               <span>${unlocked ? (unlimited() ? '무제한 자유 낚시!' : '티켓 ' + state.tickets + '장으로 놀기 🍬') : '🔒 공부하고 티켓을 받아요'}</span>
             </button>
+            <button class="pet-candy" id="petHomeBtn" type="button">
+              <span>🦕 내 공룡 친구 <small>무료</small></span>
+              <span>${petObj().name ? esc(petObj().name) : petSpeciesOf(petObj().species).name} · Lv.${petObj().level} · 먹이 ${Number(petObj().food || 0)}개</span>
+            </button>
           </div>
         </section>
       </div>`;
@@ -4383,6 +4576,7 @@
       go('study', nextSubj.key);
     });
     $('#candyBtn').addEventListener('click', () => { playSfx('click'); go('fishing'); });
+    $('#petHomeBtn').addEventListener('click', () => { playSfx('click'); currentGame = 'pet'; go('games'); });
     // auto prompt greeting voice? subtle: play nothing on home to avoid noise
   }
 
@@ -4438,8 +4632,63 @@
     const total = qs.length;
     let idx = Number(state.step[activeSubj] || 0);
     if (state.cleared[activeSubj] || idx >= total) { renderSubjectDone(activeSubj, total); return; }
+    /* v3.4.0: 챕터를 처음 시작할 때 오늘의 핵심 낱말 미리보기 */
+    if (idx === 0 && !sessionStorage.getItem('k1_pv_' + state.day + '_' + activeSubj)) { renderPreview(qs, total); return; }
     currentStudy = { q: qs[idx], idx, total, qs, subj: activeSubj, revealed: false, hintShown: false, answered: false, wrongCount: 0 };
     renderQuestion();
+  }
+
+  /* ══════════════ v3.4.0: 오늘의 낱말 미리보기 ══════════════ */
+  function renderPreview(qs, total){
+    stopVoice(); clearPromptTimer(); clearAdvanceTimer();
+    const th = themeOfDay(state.day);
+    const words = objWords(state.day).slice(0, 4);
+    const subj = subjByKey(activeSubj);
+    main.innerHTML = `
+      <div class="view preview-view">
+        <div class="preview-head">
+          <div class="preview-toprow">
+            ${subjectPillsHtml()}
+            <span class="theme-chip" id="themeChip">${th.icon} Day ${state.day} · ${esc(th.name)}</span>
+            <span class="spacer"></span>
+            <span class="counter">${total}문제</span>
+          </div>
+          <div class="preview-title">👀 오늘의 낱말 미리보기</div>
+          <div class="preview-sub">그림을 톡 눌러 소리를 들어 보세요! ${total}문제를 풀기 전에 오늘의 친구들을 먼저 만나요.</div>
+        </div>
+        <div class="preview-cards" id="previewCards">
+          ${words.map(w => `<button class="preview-card" type="button" data-pid="${w.id}">
+            ${sprHtml(w.id, 'pv-photo')}
+            <span class="pv-ko">${esc(w.word)}</span>
+            <span class="pv-en">${esc(w.en)}</span>
+            <span class="pv-say">🔊 듣기</span>
+          </button>`).join('')}
+        </div>
+        <div class="preview-foot">
+          <button class="go-btn pv-start" id="previewStartBtn" type="button">${subj.icon} 공부 시작! ▶</button>
+          <button class="btn" id="previewSkipBtn" type="button">건너뛰고 바로 문제 풀기 →</button>
+        </div>
+      </div>`;
+    $$('.subj-pill', main).forEach(b => b.addEventListener('click', () => {
+      playSfx('click'); activeSubj = b.dataset.subj; sessionStorage.setItem('k1_subj', activeSubj); syncHeader(); renderStudy();
+    }));
+    const heard = new Set();
+    $$('.preview-card', main).forEach(card => card.addEventListener('click', () => {
+      const id = card.dataset.pid; const w = hanOf(id);
+      playSfx('pop', .8);
+      heard.add(id); card.classList.add('heard');
+      card.animate([{ transform: 'scale(.95)' }, { transform: 'scale(1.05)' }, { transform: 'scale(1)' }], { duration: 380 });
+      const r = card.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 3, 18, { power: .6 });
+      playSeq(biSeq([{ src: 'audio/ko_w_' + id + '.mp3', gap: 280 }, { src: 'audio/en_w_' + id + '.mp3' }]));
+      cheerPop(w.word);
+    }));
+    const start = () => {
+      playSfx('click'); stopVoice();
+      sessionStorage.setItem('k1_pv_' + state.day + '_' + activeSubj, '1');
+      renderStudy();
+    };
+    $('#previewStartBtn').addEventListener('click', start);
+    $('#previewSkipBtn').addEventListener('click', start);
   }
 
   function subjectPillsHtml(){
@@ -4553,6 +4802,7 @@
           <div class="answer-head" id="answerHead">✏️ ${isTrace ? '직접 써 보세요' : '답을 골라 보세요'}</div>
           <div class="answer-zone" id="answerZone"></div>
           <div class="feedback" id="feedback"></div>
+          <div class="explain-zone" id="explainZone"></div>
         </section>
       </div>`;
 
@@ -4762,11 +5012,8 @@
         fxBurst(r.left + r.width / 2, r.top + r.height / 2, 46);
         cheerPop(pick(['대단해!', '정답!', '멋져!', '최고!']));
         state.solvedTotal += 1; bumpStat('solved');
-        playSeq(biSeq(q.correctAudio || ['audio/c_cheer2.mp3']));
-        const delay = q.type === 'compare' ? 1500 : 1650;
-        const tok = studyToken;
-        clearAdvanceTimer();
-        advanceTimer = setTimeout(() => { advanceTimer = null; if (tok === studyToken) advanceAfterCorrect(); }, delay);
+        playSeq(biSeq((q.correctAudio || ['audio/c_cheer2.mp3']).concat(explainAudioFor(q))));
+        showExplain(q);
       } else {
         wrongGentle(btn);
       }
@@ -4967,11 +5214,62 @@
       revealStudyAnswer();
       if (fb) { fb.classList.remove('warn'); fb.textContent = '정말 잘 썼어요! ★' + answerWordsFor(q); }
       state.solvedTotal += 1; bumpStat('solved'); skillBump((q.subj || 'hangul') + '_ok');
-      playSeq(biSeq(q.correctAudio || ['audio/c_cheer2.mp3']));
-      const tok = studyToken; clearAdvanceTimer(); advanceTimer = setTimeout(() => { advanceTimer = null; if (tok === studyToken) advanceAfterCorrect(); }, 1500);
+      playSeq(biSeq((q.correctAudio || ['audio/c_cheer2.mp3']).concat(explainAudioFor(q))));
+      showExplain(q);
     });
     // 테스트/검증용
     window.__kwTraceDebug = { coverage: traceCoverage, glyphs, size: () => ({ cw, ch, brushW }), layout: () => traceLayout(cw, ch, glyphs), canvasRect: () => { const r = canvas.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; } };
+  }
+
+  /* ══════════════ v3.4.0: 정답 후 해설 화면 · 음성 · 수동 '다음 문제 ▶' ══════════════ */
+  function explainInfo(q){
+    const info = { photo:null, emoji:'💡', ko:'', en:'', why: q.whyText || '' };
+    if (q.type === 'hangulFirst' || q.type === 'hangulPic' || q.type === 'hangulListen' || q.type === 'hangulLast' || q.type === 'hangulTrace' || q.type === 'hangulRelate') {
+      info.photo = q.img; info.ko = q.word; info.en = q.en;
+    } else if (q.type === 'engLetter' || q.type === 'engPic' || q.type === 'engSound' || q.type === 'engTrace') {
+      info.photo = q.img; info.emoji = q.emoji; info.ko = q.letter + ' · ' + q.word; info.en = q.ko;
+    } else if (q.type === 'count') {
+      info.photo = q.img; info.ko = D.NUM_KO[q.n] + ' (' + q.n + '개)'; info.en = D.NUM_EN[q.n];
+    } else if (q.type === 'compare') {
+      info.emoji = '👀'; info.ko = '더 큰 그림'; info.en = 'bigger';
+    } else if (q.type === 'add') {
+      const s = q.a + q.b; info.photo = q.e; info.ko = q.a + ' + ' + q.b + ' = ' + s + ' (' + D.NUM_KO[s] + ')'; info.en = D.NUM_EN[s];
+    } else if (q.type === 'numTrace') {
+      info.emoji = '🔢'; info.ko = q.n + ' · ' + D.NUM_KO[q.n]; info.en = D.NUM_EN[q.n];
+    } else if (q.answer && objOf(q.answer).ko) {
+      const o = objOf(q.answer); info.photo = q.answer; info.ko = o.ko; info.en = o.en;
+    }
+    if (!info.why) info.why = (info.ko ? '정답은 “' + info.ko.split(' · ')[0] + '”이에요!' : '정말 잘 찾았어요!');
+    return info;
+  }
+  function explainAudioFor(q){
+    if (q.subj === 'hangul') return ['audio/e_hangul.mp3'];
+    if (q.subj === 'english') return ['audio/e_english.mp3'];
+    if (q.subj === 'number') return ['audio/e_number.mp3'];
+    return ['audio/e_puzzle.mp3'];
+  }
+  function showExplain(q){
+    const st = currentStudy; if (!st) return;
+    const info = explainInfo(q);
+    const last = (st.idx + 1 >= st.total);
+    const head = $('#answerHead'); if (head) head.textContent = '✅ 정답! 해설을 들어 보세요';
+    const zone = $('#answerZone'); if (zone) zone.style.display = 'none';
+    const ex = $('#explainZone'); if (!ex) return;
+    ex.innerHTML = `<div class="explain-card ${info.photo ? '' : 'no-photo'}" id="explainCard">
+      ${info.photo ? `<div class="ex-photo-wrap">${sprHtml(info.photo, 'ex-photo')}</div>` : `<div class="ex-emoji">${info.emoji}</div>`}
+      <div class="ex-body">
+        <div class="ex-title"><span class="ex-ok">정답!</span> ${esc(info.ko)}${info.en ? ` <small>${esc(info.en)}</small>` : ''}</div>
+        <div class="ex-why">${esc(info.why)}</div>
+      </div>
+      <button class="next-btn" id="nextQBtn" type="button">${last ? '학습 완료! 🎉' : '다음 문제 ▶'}</button>
+    </div>${isAutoNext() ? '<div class="ex-auto-note">4초 뒤 자동으로 다음으로 넘어가요</div>' : ''}`;
+    const nb = $('#nextQBtn'); if (nb) nb.addEventListener('click', () => { playSfx('click'); clearAdvanceTimer(); advanceAfterCorrect(); });
+    requestAnimationFrame(fitQuestionArea);
+    clearAdvanceTimer();
+    if (isAutoNext()) {
+      const tok = studyToken;
+      advanceTimer = setTimeout(() => { advanceTimer = null; if (tok === studyToken) advanceAfterCorrect(); }, 4000);
+    }
   }
 
   function advanceAfterCorrect(){
@@ -4983,6 +5281,7 @@
       state.cleared[st.subj] = true;
       { const sk = dateKey(); const ss = state.stats[sk] || { solved:0, fish:0, spoke:0 }; ss.subject = (ss.subject || 0) + 1; state.stats[sk] = ss; }
       saveState();
+      addPetFood(2, true); toast('🦕 공룡 친구 먹이 +2개!');
       // all enabled cleared?
       const enabled = getEnabled();
       const allDone = SUBJECTS.filter(s => enabled[s.key]).every(s => state.cleared[s.key]);
@@ -5053,6 +5352,8 @@
           if (rewardAmt >= 99) { state.tickets = Math.max(state.tickets, 0); chips.push('🎣 무제한 낚시 열림'); }
           else { state.tickets += rewardAmt; chips.push('🎟️ 낚시 티켓 ' + rewardAmt + '장'); }
           chips.push('🎁 보물상자');
+          chips.push('🦕 공룡 먹이 +3개');
+          addPetFood(3, true);
         } else {
           chips.push('⭐ 완주 기념');
         }
@@ -5066,11 +5367,34 @@
           <img class="overlay-mascot" src="assets/img/mascot_dino.webp" alt="">
           <div class="reward-chips">${chips.map(c => `<span class="reward-chip">${c}</span>`).join('')}</div>
           <p>${firstTime && hasNext ? 'Day ' + state.day + ' 섬이 열렸어요! 낚시 보상도 즐겨 봐요 🍬' : (firstTime ? 'Day 30까지 모두 완주했어요! 대단해요!' : '오늘의 모험을 이어서 해 봐요!')}</p>
+          <div class="review-box" id="reviewBox">
+            <div class="review-title">📚 오늘 배운 것 다시 보기 <small>눌러서 소리를 들어 보세요</small></div>
+            <div class="review-grid">
+              ${objWords(day).slice(0, 4).map(w => `<button class="review-card" type="button" data-rv="${w.id}">${sprHtml(w.id, 'rv-photo')}<span class="rv-ko">${esc(w.word)}</span><span class="rv-en">${esc(w.en)}</span></button>`).join('')}
+            </div>
+            <div class="review-nums">
+              ${[1, 2, 3, 4, 5].map(n => `<button class="review-num" type="button" data-rn="${n}"><b>${n}</b><span>${D.NUM_KO[n]}</span><small>${D.NUM_EN[n]}</small></button>`).join('')}
+            </div>
+          </div>
           <div class="overlay-row">
             <button class="go-btn" id="ovGoHome">🏠 오늘의 모험으로</button>
           </div>
         </div>`;
         playSfx('star'); playSeq(['audio/c_treasure.mp3']);
+        $$('.review-card', overlay).forEach(b => b.addEventListener('click', () => {
+          const id = b.dataset.rv; const o = objOf(id);
+          playSfx('pop', .75);
+          b.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 360 });
+          const r = b.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 3, 16, { power: .6 });
+          playSeq(biSeq([{ src: 'audio/ko_w_' + id + '.mp3', gap: 240 }, { src: 'audio/en_w_' + id + '.mp3' }]));
+          cheerPop(o.ko);
+        }));
+        $$('.review-num', overlay).forEach(b => b.addEventListener('click', () => {
+          const n = Number(b.dataset.rn);
+          playSfx('pop', .75);
+          b.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 360 });
+          playSeq(biSeq([{ src: 'audio/ko_num_' + n + '.mp3', gap: 240 }, { src: 'audio/en_num_' + n + '.mp3' }]));
+        }));
         $('#ovGoHome', overlay).addEventListener('click', () => { playSfx('click'); overlay.remove(); go('home'); });
         syncHeader();
       }, 700);
@@ -5178,12 +5502,21 @@
     if (lbl) lbl.textContent = cookSetLeft > 0 ? '🍳 이번 코스 남은 요리' : '🎉 코스 완료!';
     const pill = $('#cookTicketPill'); if (pill) pill.textContent = '🎟️ ' + (unlimited() ? '무제한' : state.tickets + '장');
   }
+  /* ══════════════ v3.4.0: 공룡 친구는 티켓 없는 무료 공간 — 공부·게임 보상으로 먹이가 쌓인다 ══════════════ */
+  function petObj(){
+    return Object.assign({ level:1, xp:0, stage:0, fed:0, name:'', food:0, aff:0, petDay:'', petsToday:0, snackDay:'', snacksToday:0 }, state.pet || {});
+  }
+  function addPetFood(n, silent){
+    const p = petObj(); p.food = Math.max(0, Number(p.food || 0) + n); state.pet = p; saveState();
+    if (!silent && n > 0) toast('🦕 공룡 친구 먹이 +' + n + '개! (먹이 ' + p.food + '개)');
+    return p.food;
+  }
   function grantPetXp(gain){
-    const pet = Object.assign({ level:1, xp:0, stage:0, fed:0, name:'' }, state.pet || {});
+    const pet = petObj();
     pet.xp += gain; let leveled = false;
     while (pet.xp >= pet.level * 40) { pet.xp -= pet.level * 40; pet.level += 1; leveled = true; }
     state.pet = pet; saveState(); syncHeader();
-    return { leveled, level: pet.level };
+    return { leveled, level: pet.level, xp: pet.xp };
   }
 
   /* ══════════════ FISHING (staged, realistic tempo) ══════════════ */
@@ -5312,6 +5645,7 @@
     const recWeight = !prev.maxWeight || ci.weight > prev.maxWeight;
     const newRecord = recLen || recWeight;
     state.records[f.id] = { maxLen: Math.max(prev.maxLen || 0, ci.len), maxWeight: Math.max(prev.maxWeight || 0, ci.weight) };
+    { const p = petObj(); p.food = Number(p.food || 0) + 1; state.pet = p; }   // v3.4.0: 낚은 물고기 1마리 → 공룡 먹이 1개
     bumpStat('fish'); saveState(); syncHeader();   // v3.2.1: 티켓은 입장 시 1장만 차감(세트 횟수는 fishSetLeft로 관리)
     return { isNew, newRecord, rec: state.records[f.id] };
   }
@@ -5949,11 +6283,22 @@
   /* ══════════════ GAME ROOM + 4 mini games (tier adaptive) ══════════════ */
   const GAME_DEFS = [
     { id:'fishing', ico:'🎣', name:'낚시터', desc:'티켓 1장으로 5마리 낚기', cls:'g-fishing', key:'fishing' },
-    { id:'pet', ico:'🦕', name:'밥주기', desc:'맛있는 먹이를 주고 키워요!', cls:'g-pet', key:'pet' },
-    { id:'cook', ico:'🍳', name:'뚝딱 요리', desc:'티켓 1장으로 3가지 요리 코스', cls:'g-cook', key:'cook' },
-    { id:'pop', ico:'🫧', name:'톡톡 터뜨리기', desc:'방울과 바다친구를 톡톡!', cls:'g-pop', key:'pop' },
-    { id:'racing', ico:'🚗', name:'씽씽 레이싱', desc:'별과 보물을 모아요!', cls:'g-racing', key:'racing' }
+    { id:'cook', ico:'🍳', name:'뚝딱 요리', desc:'티켓 1장으로 3코스 요리', cls:'g-cook', key:'cook' },
+    { id:'racing', ico:'🚗', name:'씽씽 레이싱', desc:'3차선 큰 버튼으로 달려요!', cls:'g-racing', key:'racing' },
+    { id:'pop', ico:'🫧', name:'톡톡 터뜨리기', desc:'방울과 바다친구를 톡톡!', cls:'g-pop', key:'pop' }
   ];
+  /* v3.4.0: 랜덤 게임 뽑기 확률(낚시 가중치 높게) · 바로 전 게임은 제외 */
+  const RANDOM_WEIGHTS = { fishing:45, cook:20, racing:20, pop:15 };
+  function pickRandomGameId(){
+    const ids = GAME_DEFS.map(g => g.id);
+    const last = lsGet('k1_random_last', '');
+    const pool = ids.filter(id => id !== last);
+    const use = pool.length ? pool : ids;
+    let total = 0; use.forEach(id => { total += RANDOM_WEIGHTS[id] || 1; });
+    let r = Math.random() * total;
+    for (const id of use) { r -= (RANDOM_WEIGHTS[id] || 1); if (r <= 0) return id; }
+    return use[use.length - 1];
+  }
   const GAME_DETAILS = {
     fishing: {
       tagline:'티켓 1장으로 5마리까지 낚아요!',
@@ -5970,11 +6315,11 @@
       tip:'티켓 1장으로 5번 넉넉히 돌보기 · 쓰다듬기는 무료예요!'
     },
     cook: {
-      tagline:'티켓 1장으로 3가지 요리 코스!',
-      desc:'티켓 1장으로 요리 3가지를 차례로 완성하는 코스! 아래 순서 그림을 보고 재료를 차례로 팬에 넣어요. 재료가 썰리고 볶이고 보글보글 끓어서, 마지막엔 먹음직스러운 요리가 뚝딱 완성돼요!',
-      steps:[['👀','아래 큰 순서 그림에서 다음에 넣을 재료를 확인해요'],['🥕','재료를 톡 누르면 팬으로 날아가 들어가요'],['🔥','지글지글 · 보글보글 요리되는 모습을 지켜봐요'],['🍔','먹음직스러운 완성 요리를 냠냠! 3가지 요리를 차례로 완성해요']],
-      reward:'치즈버거 · 피자 · 아이스크림 · 과일컵 완성 · 3가지 코스 완료 보너스 경험치',
-      tip:'티켓 1장으로 3가지 요리 코스! 난이도에 따라 재료 수가 달라지고, 코스를 다 끝내면 공룡 경험치 보너스까지!'
+      tagline:'티켓 1장으로 3코스 요리!',
+      desc:'티켓 1장으로 요리 3가지를 차례로 완성하는 코스! ① 순서대로 재료를 담고 → ② 썰기·섞기·굽기 터치 미니액션으로 게이지를 채우고 → ③ 완성된 요리를 동물 친구에게 서빙해 냠냠 먹는 모습까지!',
+      steps:[['👀','아래 큰 순서 그림을 보고 다음에 넣을 재료를 확인해요'],['🥕','재료를 톡 누르면 팬으로 날아가 들어가요'],['👆','썰기·섞기·굽기 버튼을 여러 번 톡톡! 게이지를 채워요'],['🍔','완성된 요리를 동물 친구에게 먹여 주면 냠냠! 3가지 코스를 차례로 완성해요']],
+      reward:'치즈버거 · 피자 · 아이스크림 · 과일컵 완성 · 3코스 완료 보너스 경험치와 공룡 먹이',
+      tip:'티켓 1장으로 3가지 요리 코스! 코스를 다 끝내면 공룡 경험치와 먹이 보너스까지!'
     },
     pop: {
       tagline:'방울과 바다친구를 천천히 톡톡!',
@@ -5984,11 +6329,11 @@
       tip:'아이 눈높이에 맞춰 방울이 천천히 올라오고 터치 영역도 넉넉해요!'
     },
     racing: {
-      tagline:'별과 보물을 모으며 씽씽 달려요!',
-      desc:'지평선 너머로 뻗은 3차선 도로를 달려요. 차를 좌우로 움직여 별⭐과 보물💎을 줍고, 다른 차를 피하면 돼요. 부딪혀도 괜찮아요!',
-      steps:[['👆','화면 왼쪽 / 오른쪽을 톡! 차가 그쪽 차선으로 움직여요'],['⭐','별 +1점 · 💎 보물 +3점'],['🚗','다른 차와 부딪히면 잠깐 멈칫! 다시 달리면 돼요'],['⏱️','시간 안에 점수를 많이 모아 최고 기록에 도전!']],
-      reward:'최고 점수 신기록 · 빠른 판단력 · 가속하는 짜릿한 손맛',
-      tip:'아래 ◀ 왼쪽 / 오른쪽 ▶ 버튼이나 키보드 ← → 로도 움직여요!'
+      tagline:'3차선 길을 좌/우 버튼으로 씽씽!',
+      desc:'지평선 너머로 뻗은 3차선 도로(왼쪽·가운데·오른쪽)를 달려요. 화면 아래 큰 ◀ 왼쪽 / 오른쪽 ▶ 버튼을 누르면 차가 옆 차선으로 뚝딱! 별⭐과 보물💎을 줍고 다른 차를 피해요.',
+      steps:[['◀▶','화면 아래 큰 버튼을 톡톡! 3개 차선으로 뚝딱 이동해요'],['⭐','별 +1점 · 💎 보물 +3점'],['🚗','다른 차와 부딪히면 잠깐 멈칫! 다시 달리면 돼요'],['⏱️','시간 안에 점수를 많이 모아 최고 기록에 도전!']],
+      reward:'최고 점수 신기록 · 빠른 판단력 · 태블릿을 내려놓고 양손으로 톡톡!',
+      tip:'아래 ◀ 왼쪽 / 오른쪽 ▶ 버튼, 키보드 ← →, 좌/우 스와이프로도 움직여요!'
     }
   };
   let gameRoomSel = 'fishing';
@@ -5996,15 +6341,14 @@
     const lvName = { easy:'쉬움', normal:'보통', hard:'도전' }[gameLevel(id)];
     const lv = '<span class="reward-chip">🎚️ 난이도: ' + TIER_INFO[tier].name + ' · ' + lvName + '</span>';
     if (id === 'fishing') return ['<span class="reward-chip">🎟️ 티켓 1장 · 5마리 낚기</span>', lv, '<span class="reward-chip">🐟 도감 50종</span>'];
-    if (id === 'pet') return ['<span class="reward-chip">🎟️ 티켓 1장 · 먹이 5번 돌보기</span>', '<span class="reward-chip">🤚 쓰다듬기 무료</span>'];
-    if (id === 'cook') return ['<span class="reward-chip">🎟️ 티켓 1장 · 3가지 요리 코스</span>', lv, '<span class="reward-chip">🍽️ 요리 4종</span>'];
+    if (id === 'cook') return ['<span class="reward-chip">🎟️ 티켓 1장 · 3코스</span>', lv, '<span class="reward-chip">🥄🍳 3단계 조리</span>'];
     if (id === 'pop') return ['<span class="reward-chip">🎟️ 티켓 1장 · 한 판</span>', lv, '<span class="reward-chip">⏱️ ' + (gameLevel('pop') === 'easy' ? 30 : (gameLevel('pop') === 'hard' ? 42 : 38)) + '초</span>'];
     return ['<span class="reward-chip">🎟️ 티켓 1장 · 한 판</span>', lv, '<span class="reward-chip">⏱️ ' + (gameLevel('racing') === 'easy' ? 24 : (gameLevel('racing') === 'hard' ? 38 : 30)) + '초</span>'];
   }
   function gameDetailHtml(id){
     const g = GAME_DEFS.find(x => x.id === id) || GAME_DEFS[0];
     const d = GAME_DETAILS[g.id] || GAME_DETAILS.fishing;
-    const playLabel = g.id === 'pet' ? '🦕 공룡 돌보기 시작!' : ('▶ ' + g.name + ' 플레이하기');
+    const playLabel = '▶ ' + g.name + ' 플레이하기';
     return `
       <div class="gd-head">
         <div class="gd-ico ${g.cls}">${g.ico}</div>
@@ -6027,11 +6371,64 @@
         </div>
       </div>`;
   }
+  let randomSpinBusy = false;
+  function runRandomSpin(){
+    if (randomSpinBusy) return;
+    const un = fishUnlocked();
+    if (!un) { toast('티켓이 없어요. 공부를 완료해서 받아요!'); return; }
+    const reel = $('#randReel'), btn = $('#randBtn'), res = $('#randResult');
+    if (!reel) return;
+    randomSpinBusy = true; if (btn) btn.disabled = true;
+    const chosen = pickRandomGameId();
+    const g = GAME_DEFS.find(x => x.id === chosen) || GAME_DEFS[0];
+    let n = 0; const totalSteps = 15;
+    const tick = () => {
+      if (!reel.isConnected) { randomSpinBusy = false; return; }
+      if (n < totalSteps) {
+        const item = GAME_DEFS[n % GAME_DEFS.length];
+        reel.innerHTML = `<span class="rr-item">${item.ico}</span><span class="rr-name">${item.name}</span>`;
+        playSfx('click', .3);
+        n++;
+        setTimeout(tick, 55 + Math.pow(n / totalSteps, 3) * 200);
+        return;
+      }
+      reel.innerHTML = `<span class="rr-item win">${g.ico}</span><span class="rr-name win">${g.name}</span>`;
+      if (res) res.innerHTML = `<div class="rand-win"><b>${g.ico} ${g.name}!</b><span>오늘은 이 게임이 뽑혔어요!</span><button class="go-btn rand-start" id="randStartBtn" type="button">▶ ${g.name} 시작하기 (🎟️ 1장)</button></div>`;
+      lsSet('k1_random_last', chosen);
+      playSfx('fanfare'); playSeq([pick(['audio/c_cheer1.mp3', 'audio/c_cheer2.mp3', 'audio/c_cheer3.mp3'])]);
+      fxBurst(SW * .5, SH * .35, 60, { power: 1.1 });
+      randomSpinBusy = false; if (btn) btn.disabled = false;
+      const sb = $('#randStartBtn'); if (sb) sb.addEventListener('click', () => { playSfx('click'); currentGame = chosen; render(); });
+    };
+    tick();
+  }
   function renderGameRoom(){
     stopFishing(); stopGames();
     const unlocked = fishUnlocked();
-    const lvText = { easy:'쉬움 · 터치만 해도 돼요', normal:'보통 · 규칙과 손맛', hard:'도전 · 더 빠르고 풍성해요' };
-    if (!GAME_DEFS.some(g => g.id === gameRoomSel)) gameRoomSel = 'fishing';
+    const mode = gameRoomMode();
+    const pet = petObj();
+    if (!GAME_DEFS.some(g => g.id === gameRoomSel)) gameRoomSel = GAME_DEFS[0].id;
+    const cardsHtml = `<div class="game-pick ${mode === 'random' ? 'info-only' : ''}" id="gamePick" role="tablist" aria-label="게임 선택">
+          ${GAME_DEFS.map(g => `<button class="game-card ${g.cls} ${g.id === gameRoomSel ? 'sel' : ''}" data-game="${g.id}" role="tab" aria-selected="${g.id === gameRoomSel}">
+            <span class="gc-cost">🎟️ 1</span>
+            <span class="gc-sel">선택</span>
+            <span class="gc-ico">${g.ico}</span>
+            <span class="gc-name">${g.name}</span>
+            <span class="gc-desc">${g.desc}</span>
+            ${mode === 'random' ? '' : `<span class="gc-go" data-go="${g.id}" title="바로 시작">▶ 시작</span>`}
+          </button>`).join('')}
+        </div>`;
+    const randHtml = `<section class="rand-panel" id="randPanel">
+          <div class="rand-left">
+            <div class="rand-title">🎲 오늘의 랜덤 게임</div>
+            <div class="rand-desc">티켓 1장으로 게임이 뽑혀요! 🎣 낚시 45% · 🍳 요리 20% · 🚗 레이싱 20% · 🫧 톡톡 15%<br><small>바로 전에 나온 게임은 다시 나오지 않아요.</small></div>
+          </div>
+          <div class="rand-stage">
+            <div class="rand-reel" id="randReel" aria-live="polite"><span class="rr-item">🎲</span><span class="rr-name">랜덤!</span></div>
+            <button class="rand-btn" id="randBtn" type="button">🎲 랜덤 뽑기! <small>🎟️ 1장</small></button>
+          </div>
+          <div class="rand-result" id="randResult"></div>
+        </section>`;
     main.innerHTML = `
       <div class="view game-room">
         <div class="game-room-head">
@@ -6041,20 +6438,17 @@
           </div>
           <div style="display:flex;gap:.35rem;align-items:center;flex-wrap:wrap">
             <span class="pill static">🎟️ ${unlimited() ? '무제한' : state.tickets + '장'}</span>
-            <span class="reward-chip" style="font-size:.76rem;padding:.12rem .55rem">이번 단계: ${TIER_INFO[tier].name} · ${lvText[gameLevel('fishing')].split(' · ')[0]}</span>
+            <span class="reward-chip" style="font-size:.76rem;padding:.12rem .55rem">이번 단계: ${TIER_INFO[tier].name} · ${mode === 'random' ? '🎲 랜덤 뽑기' : '🎯 직접 선택'}</span>
           </div>
         </div>
-        ${unlocked ? '' : `<div class="game-lock-note" style="align-self:flex-start">🎟️ 티켓이 0장이에요! 공부나 놀이를 하나 끝내면 보상 티켓을 받아 게임을 할 수 있어요.</div>`}
-        <div class="game-pick" id="gamePick" role="tablist" aria-label="게임 선택">
-          ${GAME_DEFS.map(g => `<button class="game-card ${g.cls} ${g.id === gameRoomSel ? 'sel' : ''}" data-game="${g.id}" role="tab" aria-selected="${g.id === gameRoomSel}">
-            <span class="gc-cost">🎟️ 1</span>
-            <span class="gc-sel">선택</span>
-            <span class="gc-ico">${g.ico}</span>
-            <span class="gc-name">${g.name}</span>
-            <span class="gc-desc">${g.desc}</span>
-            <span class="gc-go" data-go="${g.id}" title="바로 시작">▶ 시작</span>
-          </button>`).join('')}
-        </div>
+        ${unlocked ? '' : `<div class="game-lock-note" style="align-self:flex-start">🎟️ 티켓이 0장이에요! 공부나 놀이를 하나 끝내면 보상 티켓을 받아 게임을 할 수 있어요. (공룡 친구는 무료!)</div>`}
+        ${mode === 'random' ? randHtml : ''}
+        <button class="pet-free-card" id="petFreeBtn" type="button">
+          <span class="pf-ico">🦕</span>
+          <span class="pf-text"><b>내 공룡 친구 · 무료</b><small>${esc(pet.name || (currentProfile.name + '의 공룡'))} · Lv.${pet.level} · 먹이 ${Number(pet.food || 0)}개 · 티켓 없이 언제든!</small></span>
+          <span class="pf-go">놀러 가기 ▶</span>
+        </button>
+        ${cardsHtml}
         <section class="panel game-detail ${GAME_DEFS.find(g => g.id === gameRoomSel).cls}" id="gameDetail" aria-live="polite">${gameDetailHtml(gameRoomSel)}</section>
       </div>`;
     const paintDetail = () => {
@@ -6062,19 +6456,23 @@
       const g = GAME_DEFS.find(x => x.id === gameRoomSel) || GAME_DEFS[0];
       box.className = 'panel game-detail ' + g.cls;
       box.innerHTML = gameDetailHtml(gameRoomSel);
-      const pb = $('#gdPlayBtn', box);
-      if (pb) pb.addEventListener('click', () => { playSfx('click'); if (!fishUnlocked()) { toast('티켓이 없어요. 공부를 완료해서 받아요!'); } currentGame = gameRoomSel; render(); });
+    };
+    const playSelected = () => {
+      if (mode === 'random') { runRandomSpin(); return; }
+      if (!fishUnlocked()) { toast('티켓이 없어요. 공부를 완료해서 받아요!'); return; }
+      currentGame = gameRoomSel; render();
     };
     $$('.game-card', main).forEach(b => b.addEventListener('click', (e) => {
       playSfx('click');
       const id = b.dataset.game;
-      if (e.target.closest('.gc-go')) { currentGame = id; render(); return; }
+      if (e.target.closest('.gc-go') && mode !== 'random') { if (!fishUnlocked()) { toast('티켓이 없어요. 공부를 완료해서 받아요!'); return; } currentGame = id; render(); return; }
       gameRoomSel = id;
       $$('.game-card', main).forEach(x => { const on = x.dataset.game === id; x.classList.toggle('sel', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
       paintDetail();
     }));
-    const pb = $('#gdPlayBtn', main);
-    if (pb) pb.addEventListener('click', () => { playSfx('click'); currentGame = gameRoomSel; render(); });
+    $('#gameDetail').addEventListener('click', (e) => { if (e.target.closest('#gdPlayBtn')) { playSfx('click'); playSelected(); } });
+    const rb = $('#randBtn'); if (rb) rb.addEventListener('click', () => { playSfx('click'); runRandomSpin(); });
+    $('#petFreeBtn').addEventListener('click', () => { playSfx('click'); currentGame = 'pet'; render(); });
   }
   function renderSelectedGame(g){
     if (g === 'fishing') renderFishing();
@@ -6092,7 +6490,7 @@
           <img class="locked-img" src="assets/img/treasure.webp" alt="">
           <div class="locked-text">
             <h2>${icon} ${title}는 보상 게임이에요!</h2>
-            <p>${desc}<br>오늘의 공부(한글·영어·숫자·두뇌퍼즐)를 하나 끝내면 <b>보상 티켓</b>을 받아요. 티켓 1장으로 낚시 5마리 · 요리 3가지 · 밥주기 5번을 신나게 즐겨요!</p>
+            <p>${desc}<br>오늘의 공부(한글·영어·숫자·두뇌퍼즐)를 하나 끝내면 <b>보상 티켓</b>을 받아요. 티켓 1장으로 낚시 5마리 · 요리 3코스 · 톡톡 · 레이싱을 신나게 즐겨요! (🦕 공룡 친구는 티켓 없이 무료!)</p>
             <div class="reward-chips"><span class="reward-chip">📚 공부 완료 → 🎟️ ${getReward() >= 99 ? '무제한' : getReward() + '장'}</span><span class="reward-chip">🎟️ 티켓 1장 = 게임 한 세트</span></div>
             <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem"><button class="go-btn" id="lockedGo">📚 공부하러 가기!</button><button class="btn" id="lockedGames">🎮 게임방</button></div>
           </div>
@@ -6103,169 +6501,371 @@
     $('#gameBackBtn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
   }
 
-  /* ───────────── 🦕 pet ───────────── */
+  /* ───────────── 🦕 pet (v3.4.0: 무료 공룡 친구 · 종류 선택 · 단계 성장/진화) ───────────── */
+  const PET_SPECIES = [
+    { id:'trex',    name:'티라노',   full:'티라노사우루스',    emoji:'🦖', color:'#22C55E', colorD:'#15803D', belly:'#BBF7D0', accent:'#F97316', trait:'용감한 이빨 대장!' },
+    { id:'brachio', name:'브라키오', full:'브라키오사우루스', emoji:'🦕', color:'#38BDF8', colorD:'#0369A1', belly:'#BAE6FD', accent:'#818CF8', trait:'목이 아주 길어요!' },
+    { id:'tricera', name:'트리케라', full:'트리케라톱스',     emoji:'🦕', color:'#FBBF24', colorD:'#B45309', belly:'#FEF3C7', accent:'#F472B6', trait:'세 개의 뿔이 멋져요!' },
+    { id:'ptera',   name:'프테라',   full:'프테라노돈',       emoji:'🦕', color:'#A78BFA', colorD:'#5B21B6', belly:'#DDD6FE', accent:'#FB7185', trait:'하늘을 날아요!' }
+  ];
   const PET_STAGES = [
-    { min:1, name:'알에서 깬 아기 공룡', emoji:'🦕' },
-    { min:3, name:'씩씩한 꼬마 공룡', emoji:'🦖' },
-    { min:6, name:'날렵한 바다 친구', emoji:'🐳' },
-    { min:10, name:'전설의 수호 공룡', emoji:'🐉' }
+    { min:1, key:'egg',    name:'알',              emoji:'🥚', scale:0.62, desc:'아직 알 속에 있어요! 밥을 주고 쓰다듬어 깨워 주세요.' },
+    { min:2, key:'baby',   name:'아기 공룡',        emoji:'🐣', scale:0.74, desc:'알에서 깨어났어요! 쏙쏙 자라는 중이에요.' },
+    { min:4, key:'child',  name:'꼬마 공룡',        emoji:'🦕', scale:0.88, desc:'씩씩한 꼬마 공룡이 되었어요!' },
+    { min:7, key:'leader', name:'씩씩한 대장 공룡', emoji:'👑', scale:1.0,  desc:'왕관을 쓴 대장 공룡! 최고로 멋져요!' }
   ];
   const PET_FOODS = [ ['사과','apple'], ['생선','fish'], ['치즈','cheese'], ['쿠키','cookie'], ['바나나','banana'], ['아이스크림','icecream'] ];
-  function petStageFor(level){ let s = PET_STAGES[0]; PET_STAGES.forEach(x => { if (level >= x.min) s = x; }); return s; }
-  const PET_SESSION_FEEDS = 5;
+  const PET_FRIENDS = ['🦕', '🐰', '🐻', '🐱', '🦊'];
+  function petSpeciesOf(id){ return PET_SPECIES.find(s => s.id === id) || PET_SPECIES[0]; }
+  function petStageIdxFor(level){ let idx = 0; PET_STAGES.forEach((x, i) => { if (level >= x.min) idx = i; }); return idx; }
+  function petStageFor(level){ return PET_STAGES[petStageIdxFor(level)]; }
+  function petXpNeed(level){ return 30 + level * 10; }   // Lv.1 40 · Lv.2 50 · Lv.3 60 …
+  function petIntimacyLevel(aff){ return Math.min(5, 1 + Math.floor(Math.max(0, Number(aff || 0)) / 12)); }
+  function petNextStageText(level){
+    const idx = petStageIdxFor(level);
+    if (idx >= PET_STAGES.length - 1) return '이미 최고 단계 대장 공룡이에요! 👑';
+    const nx = PET_STAGES[idx + 1];
+    return 'Lv.' + nx.min + '가 되면 ' + nx.emoji + ' ' + nx.name + '으로 진화해요!';
+  }
+  /* v3.4.0: 공룡 종류 × 성장 단계를 그려 주는 SVG (알 → 아기 → 꼬마 → 대장) */
+  function dinoSvg(sp, stageIdx, opts){
+    opts = opts || {};
+    sp = sp || PET_SPECIES[0];
+    const c = sp.color, cd = sp.colorD, bl = sp.belly, ac = sp.accent, uid = opts.uid || ('d' + Math.random().toString(36).slice(2, 7));
+    if (stageIdx <= 0) {
+      return `<svg class="pet-svg pet-egg" viewBox="0 0 220 220" aria-hidden="true">
+        <ellipse cx="110" cy="203" rx="64" ry="11" fill="rgba(0,0,0,.12)"/>
+        <path d="M110 20 C166 20 188 104 188 137 C188 183 152 204 110 204 C68 204 32 183 32 137 C32 104 54 20 110 20Z" fill="#FFFDF5" stroke="${cd}" stroke-width="5"/>
+        <circle cx="76" cy="112" r="13" fill="${c}" opacity=".55"/><circle cx="146" cy="92" r="16" fill="${c}" opacity=".55"/>
+        <circle cx="152" cy="150" r="11" fill="${ac}" opacity=".5"/><circle cx="86" cy="166" r="9" fill="${c}" opacity=".45"/>
+        <circle cx="112" cy="64" r="7" fill="${c}" opacity=".4"/>
+        <path d="M70 124 L90 112 L106 128 L122 112 L140 126 L154 114" fill="none" stroke="${cd}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+        ${opts.badge ? `<text x="168" y="52" font-size="34">💤</text>` : ''}
+      </svg>`;
+    }
+    const isBaby = stageIdx === 1, isChild = stageIdx === 2, isLeader = stageIdx >= 3;
+    const bodyFill = c, stroke = cd;
+    const eyeOpen = isLeader ? 'curved' : 'round';
+    let eyeX = 160, eyeY = isBaby ? 84 : 78;
+    let headNeck = '', wings = '', horns = '', crest = '', spikes = '', crown = '', shell = '', beak = '';
+    if (sp.id === 'brachio') {
+      headNeck = `<path d="M112 112 C116 78 128 44 152 34 C170 26 188 36 190 54 C192 72 176 84 158 82 C148 96 144 112 142 128Z" fill="${bodyFill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="170" cy="50" rx="22" ry="18" fill="${bodyFill}" stroke="${stroke}" stroke-width="4"/>
+        <circle cx="168" cy="46" r="4.5" fill="${stroke}" opacity=".25"/><circle cx="182" cy="46" r="3.6" fill="${stroke}" opacity=".3"/>`;
+      eyeX = 172; eyeY = 44;
+    } else if (sp.id === 'tricera') {
+      headNeck = `<ellipse cx="132" cy="92" rx="40" ry="46" fill="${ac}" opacity=".9" stroke="${stroke}" stroke-width="4"/>
+        <ellipse cx="154" cy="96" rx="34" ry="30" fill="${bodyFill}" stroke="${stroke}" stroke-width="4"/>
+        <path d="M138 64 L146 36 L156 64Z" fill="#FFF7ED" stroke="#A8A29E" stroke-width="3"/>
+        <path d="M170 62 L184 40 L182 70Z" fill="#FFF7ED" stroke="#A8A29E" stroke-width="3"/>
+        <path d="M186 92 L206 86 L188 102Z" fill="#FFF7ED" stroke="#A8A29E" stroke-width="3"/>`;
+      spikes = `<path d="M64 104 L76 86 L88 104Z" fill="${ac}" stroke="${stroke}" stroke-width="2"/>`;
+    } else if (sp.id === 'ptera') {
+      headNeck = `<path d="M126 106 C140 92 148 82 152 70 L176 62 C196 58 204 74 194 88 C186 98 170 96 162 98 C150 108 142 120 136 132Z" fill="${bodyFill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>`;
+      crest = `<path d="M158 62 L128 44 L150 74Z" fill="${ac}" stroke="${stroke}" stroke-width="3"/>`;
+      beak = `<path d="M192 74 L216 80 L192 90Z" fill="#FBBF24" stroke="#B45309" stroke-width="3"/>`;
+      wings = `<path d="M92 118 C58 112 20 74 8 40 C38 44 62 56 80 74 C86 60 100 52 114 64 C122 82 112 108 102 120Z" fill="${ac}" opacity=".88" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>`;
+      eyeX = 178; eyeY = 80;
+    } else { // trex
+      headNeck = `<path d="M118 114 C124 92 136 78 152 72 C176 62 200 76 198 100 C196 118 180 126 162 124 C150 130 142 140 138 150Z" fill="${bodyFill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M164 112 L170 122 L176 112 L182 122 L188 112" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`;
+      spikes = `<path d="M64 108 L76 88 L88 104 L100 86 L112 104 L120 90 L128 108Z" fill="${stroke}" opacity=".8"/>`;
+      eyeX = 168; eyeY = 84;
+    }
+    if (isBaby) {
+      shell = `<path d="M120 74 L130 58 L142 72 L154 56 L166 70 L178 56 L190 72 L198 60 L196 76 C176 66 142 64 120 74Z" fill="#FFFDF5" stroke="${stroke}" stroke-width="3.5" stroke-linejoin="round"/>`;
+    }
+    if (isLeader) {
+      crown = `<path d="M144 40 L150 18 L162 32 L174 12 L186 32 L198 18 L202 44 L166 50Z" fill="#FDE047" stroke="#B45309" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="174" cy="30" r="5" fill="#F43F5E"/><circle cx="154" cy="34" r="3.5" fill="#38BDF8"/><circle cx="193" cy="34" r="3.5" fill="#38BDF8"/>`;
+    }
+    const eye = eyeOpen === 'curved'
+      ? `<path d="M${eyeX-10} ${eyeY} Q${eyeX-4} ${eyeY-9} ${eyeX+2} ${eyeY} Q${eyeX+8} ${eyeY-9} ${eyeX+14} ${eyeY}" fill="none" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>`
+      : `<circle cx="${eyeX}" cy="${eyeY}" r="${isBaby ? 8 : 7}" fill="#fff" stroke="#1F2937" stroke-width="2.5"/><circle cx="${eyeX+2}" cy="${eyeY+1}" r="${isBaby ? 4.4 : 3.8}" fill="#1F2937"/><circle cx="${eyeX+1}" cy="${eyeY-1}" r="1.4" fill="#fff"/>`;
+    const sparkles = isLeader
+      ? `<g class="pet-sparkles"><text x="24" y="40" font-size="26">✨</text><text x="188" y="150" font-size="20">✨</text><text x="34" y="150" font-size="18">⭐</text></g>`
+      : (isChild ? `<g class="pet-sparkles"><text x="22" y="44" font-size="20">✨</text><text x="196" y="142" font-size="16">✨</text></g>` : '');
+    const blush = `<ellipse cx="${eyeX - 14}" cy="${eyeY + 14}" rx="8" ry="5" fill="#FB7185" opacity=".45"/>`;
+    const tail = sp.id === 'ptera'
+      ? `<path d="M74 148 C52 156 34 166 22 184 C44 178 64 172 84 166Z" fill="${bodyFill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>`
+      : (sp.id === 'brachio'
+        ? `<path d="M70 150 C46 156 28 168 14 186 C40 182 62 172 82 164Z" fill="${bodyFill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>`
+        : `<path d="M72 146 C44 148 20 158 6 176 C34 178 62 170 86 162Z" fill="${bodyFill}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/>`);
+    return `<svg class="pet-svg stage-${stageIdx}" viewBox="0 0 220 220" aria-hidden="true">
+      <ellipse cx="110" cy="204" rx="72" ry="12" fill="rgba(0,0,0,.13)"/>
+      ${wings}
+      ${tail}
+      ${spikes}
+      <!-- 다리 -->
+      <rect x="74" y="160" width="22" height="40" rx="10" fill="${bodyFill}" stroke="${stroke}" stroke-width="4"/>
+      <rect x="112" y="164" width="22" height="36" rx="10" fill="${bodyFill}" stroke="${stroke}" stroke-width="4"/>
+      <ellipse cx="84" cy="200" rx="16" ry="7" fill="${stroke}" opacity=".85"/><ellipse cx="124" cy="200" rx="16" ry="7" fill="${stroke}" opacity=".85"/>
+      <!-- 몸통 -->
+      <ellipse cx="102" cy="138" rx="54" ry="46" fill="${bodyFill}" stroke="${stroke}" stroke-width="4"/>
+      <ellipse cx="112" cy="148" rx="32" ry="30" fill="${bl}" opacity=".92"/>
+      ${headNeck}
+      ${horns}${crest}${beak}${shell}${crown}
+      ${eye}${blush}
+      ${sparkles}
+    </svg>`;
+  }
+
   function renderPetGame(){
-    if (!fishUnlocked()) { renderGameLocked('🦕', '밥주기', '맛있는 먹이를 주면 캐릭터가 자라요!'); return; }
-    spendTicket();                                  // v3.2.0: 입장 시 티켓 1장만! 이번 돌보기 동안 먹이는 무료
-    const pet = Object.assign({ level:1, xp:0, stage:0, fed:0, name:'' }, state.pet || {});
-    const st = petStageFor(pet.level), need = pet.level * 40;
-    const petName = pet.name || (currentProfile.name + '의 공룡');
+    stopFishing(); stopGames();
+    const pet = petObj();
+    const sp = petSpeciesOf(pet.species);
+    const stIdx = petStageIdxFor(pet.level), st = PET_STAGES[stIdx];
+    const need = petXpNeed(pet.level);
+    const petName = pet.name || (currentProfile.name + '의 ' + sp.name);
+    const today = dateKey();
+    if (pet.petDay !== today) { pet.petDay = today; pet.petsToday = 0; }
+    if (pet.snackDay !== today) { pet.snackDay = today; pet.snacksToday = 0; }
     const hasFishSnack = (state.fishTotal || 0) > 0 || dexFoundCount() > 0;
-    let sessionFeeds = 0, sessionPets = 0, sessionXp = 0, snackUsed = false, sessionDone = false, busy = false, runningPet = true;
+    const MAX_SNACKS = 2, MAX_PETS_XP = 5;
+    let busy = false, runningPet = true, modalOpen = false;
     main.innerHTML = `
-      <div class="view game-wrap">
+      <div class="view game-wrap pet-free-wrap">
         <div class="game-topbar">
-          <h2>🦕 밥주기 & 키우기</h2>
-          <div style="display:flex;gap:.35rem;align-items:center;flex-wrap:wrap"><span class="pill static" id="petTicketPill">🎟️ ${unlimited() ? '무제한' : state.tickets + '장'}</span><button class="btn" id="petBackBtn">🎮 게임방</button></div>
+          <h2>🦕 내 공룡 친구 <small style="font-size:.66em;color:var(--greenD);font-family:'Jua',sans-serif">무료 · 티켓 필요 없음</small></h2>
+          <div style="display:flex;gap:.35rem;align-items:center;flex-wrap:wrap">
+            <span class="pill static" id="petFoodPill">🍎 먹이 ${Number(pet.food || 0)}개</span>
+            <span class="pill static" id="petHeartPill">💗 친밀도 ${petIntimacyLevel(pet.aff)}</span>
+            <button class="btn" id="petSpeciesBtn">🔁 공룡 바꾸기</button>
+            <button class="btn" id="petBackBtn">🎮 게임방</button>
+          </div>
         </div>
         <div class="pet-grid">
-          <section class="pet-stage" id="petStage">
+          <section class="pet-stage pet-stage-${st.key}" id="petStage">
             <div class="pet-sun"></div>
-            <div class="pet-speech" id="petSpeech">배고파요! 맛있는 거 주세요!</div>
+            <div class="pet-speech" id="petSpeech">오늘도 같이 놀자!</div>
             <div class="pet-food-fly" id="petFoodFly">${sprHtml('apple')}</div>
-            <img class="petImg" id="petImg" src="assets/img/mascot_${pet.level >= 6 ? 'whale' : 'dino'}.webp" alt="우리 펫">
-            <div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:4;background:rgba(255,255,255,.86);border-radius:999px;padding:.12rem .7rem;font-family:'Jua',sans-serif;font-size:clamp(.78rem,2.2cqh,1rem);color:#166534;white-space:nowrap">${st.emoji} ${esc(petName)} · ${st.name}</div>
+            <div class="pet-art" id="petArt" style="--petScale:${st.scale}">${dinoSvg(sp, stIdx, { uid:'main' })}</div>
+            <div class="pet-nameplate" id="petNamePlate">${st.emoji} ${esc(petName)} · ${st.name} Lv.${pet.level}</div>
+            <div class="pet-species-tag" id="petSpeciesTag">${sp.emoji} ${sp.full}</div>
           </section>
           <section class="panel side-panel">
-            <div class="pet-level-card"><div><span style="font-family:'Jua',sans-serif;color:var(--muted);font-size:.72rem">레벨</span><b id="petLevelNum" style="display:block">Lv.${pet.level}</b></div><div style="text-align:right"><span style="font-family:'Jua',sans-serif;color:var(--muted);font-size:.72rem">성장 단계</span><b id="petStageName" style="display:block;font-size:clamp(.85rem,2.4cqh,1.08rem)">${st.name}</b></div></div>
-            <div><div style="display:flex;justify-content:space-between;font-family:'Jua',sans-serif;font-size:.75rem;color:var(--muted)"><span>경험치</span><span id="petXpText">${pet.xp}/${need}</span></div><div class="xp-bar"><i id="petXpFill" style="width:${Math.round(pet.xp / need * 100)}%"></i></div></div>
-            <div class="pet-session">
-              <div class="ps-top"><span>🍽️ 이번 돌보기 <small style="font-weight:400;opacity:.8">(티켓 1장 · 무료 · 지금까지 <b id="petFeedCount">${pet.fed || 0}</b>번)</small></span><span id="petSessionText">0 / ${PET_SESSION_FEEDS}</span></div>
-              <div class="pet-session-bar"><i id="petSessionFill"></i></div>
+            <div class="pet-level-card">
+              <div><span class="pl-lbl">레벨</span><b id="petLevelNum">Lv.${pet.level}</b></div>
+              <div style="text-align:right"><span class="pl-lbl">성장 단계</span><b id="petStageName">${st.emoji} ${st.name}</b></div>
             </div>
+            <div>
+              <div class="pet-bar-label"><span>경험치</span><span id="petXpText">${pet.xp}/${need}</span></div>
+              <div class="xp-bar"><i id="petXpFill" style="width:${Math.round(Math.min(1, pet.xp / need) * 100)}%"></i></div>
+              <div class="pet-next-hint" id="petNextHint">${petNextStageText(pet.level)}</div>
+            </div>
+            <div class="pet-intimacy">
+              <div class="pet-bar-label"><span>💗 친밀도</span><span id="petAffText">${'❤️'.repeat(petIntimacyLevel(pet.aff))}${'🤍'.repeat(5 - petIntimacyLevel(pet.aff))} Lv.${petIntimacyLevel(pet.aff)}</span></div>
+              <div class="aff-bar"><i id="petAffFill" style="width:${Math.round(Math.min(1, (Number(pet.aff || 0) % 12) / 12) * 100)}%"></i></div>
+            </div>
+            <div class="pet-foodstock" id="petFoodStock">🍎 먹이 바구니 <b id="petFoodCount">${Number(pet.food || 0)}</b>개 <small>· 공부·게임·낚시를 끝내면 먹이가 쌓여요</small></div>
             <div class="food-grid" id="foodGrid">
-              ${PET_FOODS.map(([n, e]) => `<button class="food-btn" data-food="${e}" data-fname="${n}"><span class="fi">${sprHtml(e, 'food-photo')}</span><span>${n}</span><span style="font-size:.65rem;color:#15803D">무료 💚</span></button>`).join('')}
+              ${PET_FOODS.map(([n, e]) => `<button class="food-btn" data-food="${e}" data-fname="${n}" type="button"><span class="fi">${sprHtml(e, 'food-photo')}</span><span>${n}</span><span style="font-size:.65rem;color:#15803D">먹이 1개 💚</span></button>`).join('')}
             </div>
             <div class="pet-actions">
               <button class="pet-petbtn" id="petPetBtn" type="button"><span class="fi">🤚</span>쓰다듬기 <small>무료</small></button>
-              <button class="pet-petbtn" id="petSnackBtn" type="button" style="border-color:#7DD3FC;background:#F0F9FF;color:#0369A1"><span class="fi">🐟</span>낚시 간식 <small>${hasFishSnack ? '무료 1회' : '낚시 필요'}</small></button>
+              <button class="pet-petbtn" id="petSnackBtn" type="button" style="border-color:#7DD3FC;background:#F0F9FF;color:#0369A1"><span class="fi">🐟</span>낚시 간식 <small>${hasFishSnack ? '오늘 ' + (MAX_SNACKS - (pet.snacksToday || 0)) + '번 남음' : '낚시 필요'}</small></button>
             </div>
-            <div class="fish-tip-box"><img src="assets/img/mascot_whale.webp" alt=""><div class="fish-tip" id="petTip">먹이를 주면 냠냠! 이번 돌보기 동안 ${PET_SESSION_FEEDS}번까지 무료로 먹일 수 있어요.</div></div>
-            <div class="side-foot"><button class="btn green" id="petAgainBtn" type="button" style="display:none">🎟️ 한 번 더 돌보기</button><button class="btn" id="petGamesBtn">🎮 게임방으로</button><button class="btn" id="petStudyBtn">📚 공부하러 가기</button></div>
+            <div class="fish-tip-box"><img src="assets/img/mascot_dino.webp" alt=""><div class="fish-tip" id="petTip">티켓 없이 언제든 놀러 오세요! 공부를 끝내거나 게임을 하면 먹이가 쌓이고, 밥을 주고 쓰다듬으면 공룡이 쑥쑥 자라요.</div></div>
+            <div class="side-foot"><button class="btn" id="petGamesBtn">🎮 게임방으로</button><button class="btn green" id="petStudyBtn">📚 공부하러 가기</button></div>
           </section>
         </div>
       </div>`;
-    const petImg = $('#petImg'), speech = $('#petSpeech'), fly = $('#petFoodFly'), tip = $('#petTip');
-    function showSpeech(txt, ms){ speech.textContent = txt; speech.classList.add('show'); clearTimeout(speech._tm); speech._tm = setTimeout(() => speech.classList.remove('show'), ms || 1500); }
-    function refreshPetUI(){
-      const lvEl = $('#petLevelNum'); if (!lvEl || !lvEl.isConnected) return;
-      const need2 = pet.level * 40, st2 = petStageFor(pet.level);
-      lvEl.textContent = 'Lv.' + pet.level;
-      $('#petStageName').textContent = st2.name;
-      $('#petXpText').textContent = pet.xp + '/' + need2;
-      $('#petXpFill').style.width = Math.min(100, Math.round(pet.xp / need2 * 100)) + '%';
-      $('#petFeedCount').textContent = pet.fed;
-      const sTxt = $('#petSessionText'); if (sTxt) sTxt.textContent = Math.min(PET_SESSION_FEEDS, sessionFeeds) + ' / ' + PET_SESSION_FEEDS + (sessionDone ? ' 완료!' : '');
-      const sFill = $('#petSessionFill'); if (sFill) sFill.style.width = Math.min(100, Math.round(sessionFeeds / PET_SESSION_FEEDS * 100)) + '%';
-      petImg.src = 'assets/img/mascot_' + (pet.level >= 6 ? 'whale' : 'dino') + '.webp';
-      const pill = $('#petTicketPill'); if (pill) pill.textContent = '🎟️ ' + (unlimited() ? '무제한' : state.tickets + '장');
-      $$('.food-btn', main).forEach(b => { const no = sessionDone || busy; b.disabled = no; b.classList.toggle('locked', no); });
-      const snack = $('#petSnackBtn'); if (snack){ snack.disabled = snackUsed || sessionDone || busy || !hasFishSnack; snack.style.opacity = (snackUsed || sessionDone || busy || !hasFishSnack) ? '.5' : ''; snack.querySelector('small').textContent = !hasFishSnack ? '낚시 필요' : (snackUsed ? '이번엔 줬어요' : '무료 1회'); }
-      const again = $('#petAgainBtn'); if (again){ again.style.display = sessionDone ? '' : 'none'; again.textContent = (unlimited() || state.tickets > 0) ? '🎟️ 한 번 더 돌보기' : '🎮 게임방으로'; }
+    const art = $('#petArt'), speech = $('#petSpeech'), fly = $('#petFoodFly'), tip = $('#petTip');
+    function showSpeech(txt, ms){ speech.textContent = txt; speech.classList.add('show'); clearTimeout(speech._tm); speech._tm = setTimeout(() => speech.classList.remove('show'), ms || 1700); }
+    function savePet(){ state.pet = pet; saveState(); syncHeader(); }
+    function refreshPetUI(lastStageIdx){
+      if (!art || !art.isConnected) return;
+      const p = petObj(); const s2 = petSpeciesOf(p.species); const idx2 = petStageIdxFor(p.level), st2 = PET_STAGES[idx2];
+      const need2 = petXpNeed(p.level);
+      if (lastStageIdx !== undefined && lastStageIdx !== idx2) {
+        art.innerHTML = dinoSvg(s2, idx2, { uid:'main' });
+        art.style.setProperty('--petScale', st2.scale);
+        art.classList.remove('evolve'); void art.offsetWidth; art.classList.add('evolve');
+        $('#petStage').className = 'pet-stage pet-stage-' + st2.key;
+      }
+      $('#petLevelNum').textContent = 'Lv.' + p.level;
+      $('#petStageName').textContent = st2.emoji + ' ' + st2.name;
+      $('#petXpText').textContent = p.xp + '/' + need2;
+      $('#petXpFill').style.width = Math.round(Math.min(1, p.xp / need2) * 100) + '%';
+      $('#petNextHint').textContent = petNextStageText(p.level);
+      const il = petIntimacyLevel(p.aff);
+      $('#petAffText').textContent = '❤️'.repeat(il) + '🤍'.repeat(5 - il) + ' Lv.' + il;
+      $('#petAffFill').style.width = Math.round(Math.min(1, (p.aff % 12) / 12) * 100) + '%';
+      $('#petFoodCount').textContent = p.food || 0;
+      $('#petFoodPill').textContent = '🍎 먹이 ' + (p.food || 0) + '개';
+      $('#petHeartPill').textContent = '💗 친밀도 ' + il;
+      $('#petNamePlate').textContent = st2.emoji + ' ' + (p.name || (currentProfile.name + '의 ' + s2.name)) + ' · ' + st2.name + ' Lv.' + p.level;
+      const snack = $('#petSnackBtn');
+      if (snack) {
+        const left = Math.max(0, MAX_SNACKS - (p.snacksToday || 0));
+        const ok = hasFishSnack && left > 0 && !busy;
+        snack.disabled = !ok; snack.style.opacity = ok ? '' : '.5';
+        snack.querySelector('small').textContent = !hasFishSnack ? '낚시 필요' : (left > 0 ? '오늘 ' + left + '번 남음' : '오늘 다 줬어요');
+      }
+      $$('.food-btn', main).forEach(b => { b.classList.toggle('empty', (p.food || 0) <= 0 || busy); });
+    }
+    function addAff(n){
+      pet.aff = Math.max(0, Number(pet.aff || 0) + n);
+      const before = petIntimacyLevel(pet.aff - n), after = petIntimacyLevel(pet.aff);
+      if (after > before) { showSpeech('💗 친밀도가 올랐어요! 우리 더 친해졌어요!', 2200); cheerPop('친밀도 Lv.' + after + ' 💗'); fxBurst(SW * .5, SH * .4, 30, { power: .9, up: 1 }); }
     }
     function addXp(gain, after){
+      const beforeStage = petStageIdxFor(pet.level);
       pet.xp += gain; let leveled = false;
-      while (pet.xp >= pet.level * 40) { pet.xp -= pet.level * 40; pet.level += 1; leveled = true; }
-      state.pet = pet; saveState(); syncHeader();
+      while (pet.xp >= petXpNeed(pet.level)) { pet.xp -= petXpNeed(pet.level); pet.level += 1; leveled = true; }
+      savePet();
+      const afterStage = petStageIdxFor(pet.level);
       if (!runningPet) return;
-      refreshPetUI();
-      if (leveled) {
-        petImg.classList.remove('eat'); void petImg.offsetWidth; petImg.classList.add('dance');
-        const st2 = petStageFor(pet.level);
-        showSpeech('🎉 레벨 업! Lv.' + pet.level + ' ' + st2.name, 2400);
+      refreshPetUI(beforeStage);
+      if (afterStage > beforeStage) {
+        const st2 = PET_STAGES[afterStage];
+        showSpeech('🎉 진화! ' + st2.emoji + ' ' + st2.name + '이(가) 되었어요!', 3200);
+        tip.textContent = '🎉 축하해요! Lv.' + pet.level + ' ' + st2.emoji + ' ' + st2.name + '으로 진화했어요! ' + st2.desc;
+        art.classList.remove('eat', 'dance'); void art.offsetWidth; art.classList.add('dance');
+        playSfx('fanfare'); playSeq([{ src:'audio/c_star.mp3', gap:180 }, { src:'audio/praise_wonderful.mp3' }]);
+        fxBurst(SW * .5, SH * .4, 90, { power: 1.5 }); cheerPop('진화! ' + st2.name + ' ' + st2.emoji);
+        if (after) after({ leveled: true, evolved: true, level: pet.level });
+      } else if (leveled) {
+        art.classList.remove('eat', 'dance'); void art.offsetWidth; art.classList.add('dance');
+        showSpeech('🎉 레벨 업! Lv.' + pet.level + ' ' + petStageFor(pet.level).name, 2400);
         tip.textContent = '와! 레벨이 올랐어요! 신나게 춤추고 재주를 보여요! 🎉';
         playSfx('fanfare'); playSeq(['audio/praise_awesome.mp3']);
         fxBurst(SW * .5, SH * .4, 66, { power: 1.3 }); cheerPop('레벨 업! Lv.' + pet.level);
-      } else if (after) after();
-    }
-    function finishSessionCheck(){
-      if (sessionFeeds < PET_SESSION_FEEDS || sessionDone) return;
-      sessionDone = true;
-      showSpeech('배부르고 행복해요! 🎉 오늘 돌보기 완료!', 2200);
-      tip.textContent = '🎉 이번 돌보기 완료! 티켓 1장으로 ' + PET_SESSION_FEEDS + '번이나 먹였어요! 한 번 더 돌보려면 티켓 1장이에요.';
-      busy = false; refreshPetUI();
-      addXp(10, () => { cheerPop('돌보기 완료! 💚'); });
+        if (after) after({ leveled: true, evolved: false, level: pet.level });
+      } else if (after) after({ leveled: false, evolved: false, level: pet.level });
     }
     function doFeed(food, fname, viaSnack){
-      if (busy || sessionDone) return;
-      if (!viaSnack && sessionFeeds >= PET_SESSION_FEEDS) return;
-      if (!unlimited() && state.tickets < 0) return;
+      if (busy || modalOpen) return;
+      if (viaSnack) {
+        if (!hasFishSnack) { showSpeech('먼저 낚시터에서 물고기를 잡아 와요! 🎣', 1500); playSfx('nibble', .5); return; }
+        if ((pet.snacksToday || 0) >= MAX_SNACKS) { toast('낚시 간식은 오늘은 다 줬어요! 내일 또 줘요 🐟'); return; }
+      } else if ((pet.food || 0) <= 0) {
+        showSpeech('먹이가 없어요! 공부나 게임을 끝내면 먹이가 생겨요 💛', 2000);
+        tip.textContent = '🍎 먹이 바구니가 비었어요! 공부를 하나 끝내거나 게임을 하면 공룡 먹이가 쌓여요. 쓰다듬기는 언제든 무료예요!';
+        playSfx('nibble', .55);
+        return;
+      }
       busy = true; playSfx('click');
       fly.innerHTML = sprHtml(food); fly.classList.remove('go'); void fly.offsetWidth; fly.classList.add('go');
-      petImg.classList.remove('eat','dance'); void petImg.offsetWidth; petImg.classList.add('eat');
+      art.classList.remove('eat', 'dance'); void art.offsetWidth; art.classList.add('eat');
       playSfx('pop', .8);
-      showSpeech(viaSnack ? ('낚시한 물고기 간식 냠냠! 🐟') : (fname + ' 냠냠! 맛있어!'), 1300);
-      tip.textContent = viaSnack ? '낚시로 잡은 물고기로 만든 간식이에요! 공짜로 한 번 더 냠냠!' : (fname + '을(를) 맛있게 먹고 있어요! (티켓 추가 없음 💚)');
+      showSpeech(viaSnack ? '낚시한 물고기 간식 냠냠! 🐟' : (fname + ' 냠냠! 맛있어!'), 1300);
+      if (viaSnack) { pet.snacksToday = (pet.snacksToday || 0) + 1; }
+      else { pet.food = Math.max(0, (pet.food || 0) - 1); tip.textContent = fname + '을(를) 맛있게 먹고 있어요! 먹이 바구니에 ' + pet.food + '개 남았어요.'; }
       pet.fed = (pet.fed || 0) + 1;
-      if (viaSnack) snackUsed = true; else sessionFeeds += 1;
-      refreshPetUI();
+      savePet(); refreshPetUI();
       setTimeout(() => {
-        const gain = tier === 'baby' ? 20 : (tier === 'junior' ? 12 : 15) + (gameLevel('pet') === 'hard' ? -2 : 0);
-        sessionXp += gain;
+        const gain = tier === 'baby' ? 20 : (tier === 'junior' ? 14 : 16);
         busy = false;
-        addXp(gain, () => {
+        addAff(viaSnack ? 3 : 2);
+        addXp(viaSnack ? gain + 4 : gain, (info) => {
+          if (!runningPet || info.evolved || info.leveled) return;
           const tricks = ['빙글빙글 춤춰요! 💃', '점프 한 번! 🦘', '꼬리 흔들기! 🎵', '하늘 높이 뛰어요! ⭐'];
-          if (Math.random() < .65) setTimeout(() => { if (!runningPet) return; petImg.classList.remove('eat'); void petImg.offsetWidth; petImg.classList.add('dance'); showSpeech(pick(tricks), 1700); playSfx('correct', .75); }, 700);
+          if (Math.random() < .6) setTimeout(() => { if (!runningPet) return; art.classList.remove('eat'); void art.offsetWidth; art.classList.add('dance'); showSpeech(pick(tricks), 1700); playSfx('correct', .75); }, 700);
           else showSpeech('더 먹고 싶어요! 냠냠~', 1300);
         });
         refreshPetUI();
-        finishSessionCheck();
       }, 760);
     }
+    function openSpeciesModal(){
+      if (modalOpen) return;
+      modalOpen = true;
+      const cur = petObj();
+      const ov = document.createElement('div'); ov.className = 'overlay pet-species-overlay'; ov.id = 'petSpeciesModal';
+      ov.innerHTML = `<div class="overlay-card pet-species-card">
+        <h2>🦕 어떤 공룡 친구를 키울까요?</h2>
+        <p>마음에 드는 공룡을 골라요! 언제든 '공룡 바꾸기'로 다시 고를 수 있어요.</p>
+        <div class="species-grid">
+          ${PET_SPECIES.map(s => `<button class="species-card ${s.id === (cur.species || 'trex') ? 'on' : ''}" type="button" data-sp="${s.id}">
+            <span class="sp-art">${dinoSvg(s, 2, { uid:'sp_' + s.id })}</span>
+            <b>${s.emoji} ${s.name}</b>
+            <small>${s.full}</small>
+            <span class="sp-trait">${s.trait}</span>
+            ${s.id === (cur.species || 'trex') ? '<span class="sp-now">지금 친구</span>' : ''}
+          </button>`).join('')}
+        </div>
+        <div class="overlay-row"><button class="btn" id="speciesCloseBtn" type="button">닫기</button></div>
+      </div>`;
+      stage.appendChild(ov);
+      ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+      function close(){ modalOpen = false; try { ov.remove(); } catch(e){} }
+      $('#speciesCloseBtn', ov).addEventListener('click', () => { playSfx('click'); close(); });
+      $$('.species-card', ov).forEach(b => b.addEventListener('click', () => {
+        playSfx('click');
+        const beforeStage = petStageIdxFor(pet.level);
+        pet.species = b.dataset.sp; state.pet = pet; savePet();
+        const s = petSpeciesOf(pet.species);
+        const stNow = PET_STAGES[beforeStage];
+        art.innerHTML = dinoSvg(s, beforeStage, { uid:'main' });
+        art.style.setProperty('--petScale', stNow.scale);
+        $('#petSpeciesTag') && ($('#petSpeciesTag').textContent = s.emoji + ' ' + s.full);
+        refreshPetUI();
+        close();
+        showSpeech('안녕! 나는 ' + s.name + '야! ' + s.emoji, 2400);
+        cheerPop(s.name + ' ' + s.emoji);
+        playSfx('fanfare'); playSeq(['audio/praise_great.mp3']);
+        fxBurst(SW * .5, SH * .4, 44, { power: 1.0 });
+      }));
+    }
     $$('.food-btn', main).forEach(b => b.addEventListener('click', () => doFeed(b.dataset.food, b.dataset.fname, false)));
-    $('#petSnackBtn').addEventListener('click', () => {
-      if (!hasFishSnack) { showSpeech('먼저 낚시터에서 물고기를 잡아 와요! 🎣', 1500); playSfx('nibble', .5); return; }
-      if (snackUsed) { toast('낚시 간식은 돌보기마다 1번이에요!'); return; }
-      doFeed('fish', '물고기 간식', true);
-    });
+    $('#petSnackBtn').addEventListener('click', () => doFeed('fish', '물고기 간식', true));
     $('#petPetBtn').addEventListener('click', () => {
-      if (!runningPet) return;
+      if (!runningPet || modalOpen) return;
       playSfx('pop', .65);
-      petImg.classList.remove('eat','dance'); void petImg.offsetWidth; petImg.classList.add('dance');
-      fxBurst(SW * .5, SH * .44, 16, { power: .7, up: 1 }); cheerPop('💕');
-      if (sessionPets < 3) { sessionPets += 1; showSpeech(pick(['💕 쓰다듬어 줘서 좋아!', '기분 좋아! 💚', '더 안아 줘! 🤗']), 1400); addXp(3, () => { tip.textContent = '쓰다듬기는 무료! 돌보기마다 3번까지 보너스 경험치를 줘요 💕'; }); }
-      else { showSpeech(pick(['💕 쓰다듬어 줘서 좋아!', '기분 좋아! 💚', '더 안아 줘! 🤗']), 1400); }
+      art.classList.remove('eat', 'dance'); void art.offsetWidth; art.classList.add('dance');
+      fxBurst(SW * .5, SH * .44, 18, { power: .75, up: 1 }); cheerPop('💕');
+      addAff(1);
+      if ((pet.petsToday || 0) < MAX_PETS_XP) {
+        pet.petsToday = (pet.petsToday || 0) + 1;
+        showSpeech(pick(['💕 쓰다듬어 줘서 좋아!', '기분 좋아! 💚', '더 안아 줘! 🤗']), 1500);
+        addXp(4 + (pet.level >= 4 ? 2 : 0), () => { tip.textContent = '쓰다듬기는 무료! 오늘 ' + (MAX_PETS_XP - pet.petsToday) + '번 더 보너스 경험치를 받을 수 있어요 💕'; });
+      } else {
+        showSpeech(pick(['💕 쓰다듬어 줘서 좋아!', '기분 좋아! 💚', '더 안아 줘! 🤗']), 1500);
+        tip.textContent = '쓰다듬어서 친밀도가 올라요! 오늘 보너스 경험치는 다 받았어요 💕';
+      }
+      savePet(); refreshPetUI();
     });
-    $('#petAgainBtn').addEventListener('click', () => { playSfx('click'); if (unlimited() || state.tickets > 0) { stopGames(); renderPetGame(); } else { currentGame = null; go('games'); } });
-    const cleanup = () => { runningPet = false; };
-    gameCleanup = cleanup;
+    $('#petSpeciesBtn').addEventListener('click', () => { playSfx('click'); openSpeciesModal(); });
     $('#petBackBtn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
     $('#petGamesBtn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
     $('#petStudyBtn').addEventListener('click', () => { playSfx('click'); go('study'); });
+    gameCleanup = () => { runningPet = false; };
     refreshPetUI();
-    showSpeech('배고파요! 맛있는 거 주세요!', 1800);
+    const first = !pet.fed;
+    showSpeech(first ? '안녕! 나는 ' + sp.name + '야. 배고파요!' : '또 만나서 반가워! 🦕', 2000);
+    window.__kwPetDebug = { species: () => petObj().species || '', stage: () => PET_STAGES[petStageIdxFor(petObj().level)].key, level: () => petObj().level, food: () => petObj().food || 0, aff: () => petObj().aff || 0, openSpecies: openSpeciesModal };
   }
 
-  /* ───────────── 🍳 cooking ───────────── */
+  /* ───────────── 🍳 cooking (v3.4.0: 재료 담기 → 썰기·섞기·굽기 터치 액션 → 친구에게 서빙) ───────────── */
   /* v3.3.0: 요리 재료·완성 요리도 실물 사진 스프라이트(D.OBJ id)로 */
   const COOK_RECIPES = [
-    { name:'치즈버거', dish:'burger', ing:[['빵','bread'],['고기','meat'],['치즈','cheese'],['상추','lettuce'],['토마토','tomato'],['빵','bread']] },
-    { name:'피자', dish:'pizza', ing:[['도우','dough'],['토마토','tomato'],['치즈','cheese'],['버섯','mushroom'],['토마토','tomato'],['치즈','cheese']] },
-    { name:'아이스크림', dish:'icecream', ing:[['콘','cone'],['초코','chocolate'],['딸기','strawberry'],['쿠키','cookie'],['딸기','strawberry'],['우유','milk']] },
-    { name:'과일컵', dish:'fruitcup', ing:[['컵','cup'],['바나나','banana'],['딸기','strawberry'],['포도','grape'],['요거트','yogurt'],['사과','apple']] }
+    { name:'치즈버거', dish:'burger',   ing:[['빵','bread'],['고기','meat'],['치즈','cheese'],['상추','lettuce'],['토마토','tomato'],['빵','bread']], act:['🔪','재료를 톡톡 썰어요!','chop'] },
+    { name:'피자',     dish:'pizza',    ing:[['도우','dough'],['토마토','tomato'],['치즈','cheese'],['버섯','mushroom'],['토마토','tomato'],['치즈','cheese']], act:['🔥','오븐에 넣고 톡톡 구워요!','bake'] },
+    { name:'아이스크림', dish:'icecream', ing:[['콘','cone'],['초코','chocolate'],['딸기','strawberry'],['쿠키','cookie'],['딸기','strawberry'],['우유','milk']], act:['🥄','시원하게 휘휘 섞어요!','mix'] },
+    { name:'과일컵',   dish:'fruitcup', ing:[['컵','cup'],['바나나','banana'],['딸기','strawberry'],['포도','grape'],['요거트','yogurt'],['사과','apple']], act:['🥄','과일을 톡톡 섞어요!','mix'] }
   ];
   let lastCookIdx = -1;
+  let cookUsedInCourse = [];
   function renderCookGame(cont){
     if (cont !== true) {
-      if (!fishUnlocked()) { renderGameLocked('🍳', '뚝딱 요리 만들기', '재료를 쌓아 맛있는 요리를 완성해요!'); return; }
-      spendTicket();                                // v3.2.1: 입장 시 티켓 1장만! 이번 코스 동안 요리 3가지 무료
+      if (!fishUnlocked()) { renderGameLocked('🍳', '뚝딱 요리 만들기', '재료를 담고 썰고 구워 맛있는 요리를 완성해요!'); return; }
+      spendTicket();
       cookSetLeft = COOK_SET_SIZE;
+      cookUsedInCourse = [];
     }
-    let ri = rand(COOK_RECIPES.length); if (COOK_RECIPES.length > 1 && ri === lastCookIdx) ri = (ri + 1) % COOK_RECIPES.length; lastCookIdx = ri;
+    let ri = -1;
+    const pool = COOK_RECIPES.map((_, i) => i).filter(i => i !== lastCookIdx && !cookUsedInCourse.includes(i));
+    const pool2 = pool.length ? pool : COOK_RECIPES.map((_, i) => i).filter(i => !cookUsedInCourse.includes(i));
+    ri = pick(pool2.length ? pool2 : COOK_RECIPES.map((_, i) => i));
+    lastCookIdx = ri; cookUsedInCourse.push(ri);
     const recipe = COOK_RECIPES[ri];
     const lvl = gameLevel('cook');
     const steps = recipe.ing.slice(0, lvl === 'hard' ? 6 : (lvl === 'normal' ? 5 : 3));
     const strict = lvl !== 'easy';
-    let step = 0, done = false, stopped = false;
+    const tapsNeed = lvl === 'easy' ? 4 : (lvl === 'hard' ? 7 : 5);
+    const friend = pick(PET_FRIENDS);
+    const friendName = { '🦕':'공룡 친구', '🐰':'토끼', '🐻':'곰', '🐱':'고양이', '🦊':'여우' }[friend] || '동물 친구';
+    let step = 0, done = false, stopped = false, phase = 'ing', gauge = 0, serving = false;
     const allIngredients = Array.from(new Map(steps.map(x => [x[1], x[0]]).concat([['apple','사과'],['cheese','치즈'],['strawberry','딸기'],['banana','바나나'],['tomato','토마토']])).entries()).slice(0, 9);
     const ingList = shuffle(allIngredients.slice(), Math.random);
     main.innerHTML = `
@@ -6289,6 +6889,17 @@
               </div>
             </div>
             <div class="cook-order" id="cookOrder" aria-label="요리 순서">${steps.map((s, i) => `<span class="cook-step-chip ${i === 0 ? 'next' : ''}" data-ci="${i}"><span class="cs-n">${i + 1}</span><span class="cook-ing-icon">${sprHtml(s[1], 'ing-photo')}</span></span>`).join('')}</div>
+            <div class="cook-action" id="cookAction" aria-hidden="true">
+              <div class="ca-title" id="caTitle">${recipe.act[0]} ${recipe.act[1]}</div>
+              <button class="ca-btn" id="cookActionBtn" type="button"><span class="ca-ico">${recipe.act[0]}</span><span class="ca-tap">톡톡!</span></button>
+              <div class="ca-bar"><i id="caFill"></i></div>
+              <div class="ca-hint" id="caHint">버튼을 여러 번 톡톡 눌러 게이지를 채워요!</div>
+            </div>
+            <div class="cook-serve" id="cookServe" aria-hidden="true">
+              <div class="cs-friend" id="csFriend">${friend}</div>
+              <div class="cs-bubble" id="csBubble">맛있겠다! 냠냠 먹여 줘!</div>
+              <button class="go-btn cs-btn" id="cookServeBtn" type="button">🍽️ ${friendName}에게 먹여 주기</button>
+            </div>
           </section>
           <section class="panel side-panel">
             <div class="pet-session cook-session" id="cookSessionBox">
@@ -6297,16 +6908,26 @@
             </div>
             <div class="fish-tip-box"><img src="assets/img/mascot_whale.webp" alt=""><div class="fish-tip" id="cookTip">${strict ? '아래 큰 순서 그림대로 재료를 톡톡 눌러 팬에 넣어 보세요!' : '재료를 마음대로 눌러도 멋지게 요리돼요!'}</div></div>
             <div class="ing-grid" id="ingGrid">
-              ${ingList.map(([em, nm]) => `<button class="ing-btn" data-em="${em}" data-nm="${nm}"><span class="ii">${sprHtml(em, 'ing-photo')}</span><span>${nm}</span></button>`).join('')}
+              ${ingList.map(([em, nm]) => `<button class="ing-btn" data-em="${em}" data-nm="${nm}" type="button"><span class="ii">${sprHtml(em, 'ing-photo')}</span><span>${nm}</span></button>`).join('')}
             </div>
             <div style="display:flex;gap:.35rem;flex-wrap:wrap;margin-top:auto"><button class="btn green" id="cookAgainBtn" style="display:none">🍳 다른 요리 만들기</button><button class="btn" id="cookBack2Btn">🎮 게임방</button><button class="btn" id="cookStudyBtn">📚 공부하러 가기</button></div>
           </section>
         </div>
       </div>`;
     const tip = $('#cookTip'), order = $('#cookOrder'), pan = $('#cookPan'), itemsBox = $('#cookItems'), dish = $('#cookDish'), stageEl = $('#cookStage');
+    const actBox = $('#cookAction'), serveBox = $('#cookServe'), caFill = $('#caFill'), csFriend = $('#csFriend'), csBubble = $('#csBubble');
     const sizzleWords = ['지글지글~', '보글보글~', '싹싹!', '냠냠 조리 중~', '반짝반짝 ✨'];
     function updateOrder(){
-      $$('.cook-step-chip', order).forEach((el, i) => { el.classList.toggle('done', i < step); el.classList.toggle('next', i === step && !done); });
+      $$('.cook-step-chip', order).forEach((el, i) => { el.classList.toggle('done', i < step); el.classList.toggle('next', i === step && phase === 'ing' && !done); });
+    }
+    function setPhase(p){
+      phase = p;
+      actBox.classList.toggle('show', p === 'action');
+      actBox.setAttribute('aria-hidden', p === 'action' ? 'false' : 'true');
+      serveBox.classList.toggle('show', p === 'serve');
+      serveBox.setAttribute('aria-hidden', p === 'serve' ? 'false' : 'true');
+      stageEl.classList.toggle('phase-action', p === 'action');
+      updateOrder();
     }
     function spawnSpark(em, dx, dy){
       const el = document.createElement('span'); el.className = 'cook-spark'; el.textContent = em;
@@ -6314,28 +6935,43 @@
       el.style.setProperty('--dx', dx + 'px'); el.style.setProperty('--dy', dy + 'px');
       el.style.zIndex = '7'; pan.appendChild(el); setTimeout(() => { try { el.remove(); } catch(e){} }, 600);
     }
-    function completeDish(){
-      if (stopped || done) return;
-      done = true;
-      cookSetLeft = Math.max(0, cookSetLeft - 1);   // v3.2.1: 이번 코스 남은 요리 차감 (티켓 추가 차감 없음)
-      updateCookSessionDom();
-      $('#cookRecipeName').innerHTML = '🎉 완성! ' + sprHtml(recipe.dish, 'dish-mini') + ' ' + recipe.name + ' 🎉';
+    function enterAction(){
+      setPhase('action');
+      gauge = 0; caFill.style.width = '0%';
+      $('#caTitle').textContent = recipe.act[0] + ' ' + recipe.act[1];
+      $$('.ing-btn', main).forEach(b => { b.disabled = true; b.style.opacity = '.5'; });
+      tip.textContent = recipe.act[0] + ' ' + recipe.act[1] + ' 오른쪽 큰 버튼을 톡톡 눌러 주세요! (' + tapsNeed + '번이면 돼요)';
+      playSfx('click'); playSeq(['audio/c_wait.mp3']);
+      requestAnimationFrame(() => { const b = $('#cookActionBtn'); if (b) b.focus({ preventScroll: true }); });
+    }
+    function enterServe(){
+      setPhase('serve');
       pan.classList.add('finished', 'cooking'); pan.classList.remove('sizzle');
       dish.classList.add('show');
       for (let i = 0; i < 8; i++) setTimeout(() => spawnSpark(pick(['✨','⭐','💛','✨']), (Math.random() * 80 - 40), -30 - Math.random() * 40), i * 70);
-      playSfx('fanfare'); playSeq([pick(['audio/c_cheer1.mp3','audio/c_cheer2.mp3','audio/c_cheer3.mp3'])]);
-      fxBurst(SW * .5, SH * .35, 80, { power: 1.4 });
-      $$('.ing-btn', main).forEach(b => { b.disabled = true; b.style.opacity = '.55'; });
+      csFriend.textContent = friend; csBubble.textContent = '맛있겠다! 냠냠 먹여 줘!';
+      csFriend.classList.remove('eating'); csBubble.classList.remove('happy');
+      tip.textContent = '와! 맛있는 ' + recipe.name + ' 완성! ' + friendName + '에게 먹여 볼까요?';
+      playSfx('fanfare'); playSeq([pick(['audio/c_cheer1.mp3', 'audio/c_cheer2.mp3', 'audio/c_cheer3.mp3'])]);
+      fxBurst(SW * .5, SH * .35, 46, { power: 1.1 });
+      cheerPop(recipe.name + ' 완성!');
+    }
+    function completeDish(){
+      if (stopped || done) return;
+      done = true; setPhase('done');
+      cookSetLeft = Math.max(0, cookSetLeft - 1);
+      updateCookSessionDom();
+      $('#cookRecipeName').innerHTML = '🎉 완성! ' + sprHtml(recipe.dish, 'dish-mini') + ' ' + recipe.name + ' 🎉';
       const again = $('#cookAgainBtn'); again.style.display = '';
       const canAgain = unlimited() || state.tickets > 0;
       if (cookSetLeft > 0) {
-        tip.textContent = '와! 맛있는 ' + recipe.name + ' 완성! 정말 잘했어요! 이번 코스 남은 요리 ' + cookSetLeft + '가지도 만들어 볼까요?';
-        cheerPop('요리 완성! ' + recipe.name);
-        again.textContent = '🍳 다른 요리 만들기';
+        tip.textContent = '냠냠! ' + friendName + '이(가) ' + recipe.name + '을(를) 맛있게 먹었어요! 이번 코스 남은 요리 ' + cookSetLeft + '가지도 만들어 볼까요?';
+        again.textContent = '🍳 다음 코스 요리 만들기 ▶';
       } else {
         const bonus = 15;
         const px = grantPetXp(bonus);
-        tip.textContent = '🎉 요리 코스 완료! ' + COOK_SET_SIZE + '가지 요리를 모두 만들었어요! 보너스로 공룡 경험치 +' + bonus + (px.leveled ? ' · 레벨 업! 🦕 Lv.' + px.level : '') + (canAgain ? ' · 티켓 1장으로 새 코스를 시작해요!' : ' · 티켓이 없어요. 오늘의 공부를 하나 끝내면 티켓을 받을 수 있어요!');
+        addPetFood(2, true);
+        tip.textContent = '🎉 요리 코스 완료! ' + COOK_SET_SIZE + '가지 요리를 모두 만들었어요! 보너스로 공룡 경험치 +' + bonus + ' · 먹이 +2개' + (px.leveled ? ' · 레벨 업! 🦕 Lv.' + px.level : '') + (canAgain ? ' · 티켓 1장으로 새 코스를 시작해요!' : ' · 티켓이 없어요. 오늘의 공부를 하나 끝내면 티켓을 받을 수 있어요!');
         cheerPop('코스 완료! 🎉');
         again.textContent = canAgain ? '🎟️ 새 코스 시작 (티켓 1장)' : '📚 공부하러 가기';
       }
@@ -6373,7 +7009,7 @@
       w.style.zIndex = '7'; pan.appendChild(w); setTimeout(() => { try { w.remove(); } catch(e){} }, 620);
     }
     $$('.ing-btn', main).forEach(b => b.addEventListener('click', () => {
-      if (done) return; const expected = steps[step];
+      if (done || phase !== 'ing') return; const expected = steps[step];
       const ok = !strict || b.dataset.em === expected[1];
       if (!ok) { b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong'); playSfx('nibble', .55); tip.textContent = '앗, 지금은 ' + expected[0] + ' 차례예요! 아래 큰 그림을 다시 볼까?'; return; }
       const em = strict ? expected[1] : b.dataset.em;
@@ -6383,10 +7019,37 @@
         if (stopped) return;
         landIngredient(em);
         playSfx('pop', .8); playSfx('correct', .65); step++; updateOrder();
-        tip.textContent = strict ? ('맛있는 ' + expected[0] + '이(가) 팬에 쏙! 다음 재료는? ' + (steps[step] ? steps[step][1] : '마지막!)')) : '톡톡! 맛있는 재료가 팬에 차곡차곡 들어가요!';
-        if (step >= steps.length) setTimeout(() => { if (!stopped) completeDish(); }, 320);
+        tip.textContent = strict ? ('맛있는 ' + expected[0] + '이(가) 팬에 쏙! ' + (steps[step] ? '다음 재료는? ' + steps[step][1] : '재료를 다 담았어요!')) : '톡톡! 맛있는 재료가 팬에 차곡차곡 들어가요!';
+        if (step >= steps.length) setTimeout(() => { if (!stopped && phase === 'ing') enterAction(); }, 380);
       });
     }));
+    /* ② 썰기·섞기·굽기 터치 미니액션 */
+    $('#cookActionBtn').addEventListener('click', () => {
+      if (stopped || phase !== 'action') return;
+      gauge = Math.min(100, gauge + 100 / tapsNeed);
+      caFill.style.width = gauge + '%';
+      playSfx('ratchet', .7); playSfx('click', .3);
+      const btn = $('#cookActionBtn');
+      btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit');
+      pan.classList.remove('sizzle'); void pan.offsetWidth; pan.classList.add('sizzle', 'cooking');
+      const r = btn.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 2, 8, { power: .5 });
+      const ems = recipe.act[2] === 'chop' ? ['🔪', '🥕', '✨'] : (recipe.act[2] === 'bake' ? ['🔥', '🧀', '✨'] : ['🥄', '🌀', '✨']);
+      spawnSpark(pick(ems), (Math.random() * 60 - 30), -30);
+      playSfx(pick(['pop', 'star', 'click']), .5);
+      if (gauge >= 100) setTimeout(() => { if (!stopped && phase === 'action') enterServe(); }, 260);
+      else { spawnSpark(pick(ems), 0, -24); tip.textContent = (recipe.act[0] + ' ' + recipe.act[1]) + ' 계속 톡톡! ' + Math.round(gauge) + '%'; }
+    });
+    /* ③ 완성 요리를 친구에게 서빙 → 냠냠 리액션 */
+    $('#cookServeBtn').addEventListener('click', () => {
+      if (stopped || phase !== 'serve' || serving) return;
+      serving = true; playSfx('click');
+      csFriend.classList.add('eating'); csBubble.textContent = '냠냠! ' + recipe.name + ' 정말 맛있어요! 😋';
+      csBubble.classList.add('happy');
+      for (let i = 0; i < 5; i++) setTimeout(() => { if (stopped) return; const r = csFriend.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 3, 12, { power: .6, up: 1 }); }, i * 150);
+      playSfx('correct', .9); playSeq([{ src: 'audio/c_cheer2.mp3', gap: 150 }, { src: 'audio/praise_goodjob.mp3' }]);
+      cheerPop('냠냠! 😋');
+      setTimeout(() => { if (!stopped) completeDish(); }, 950);
+    });
     gameCleanup = () => { stopped = true; };
     $('#cookBackBtn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
     $('#cookBack2Btn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
@@ -6397,6 +7060,8 @@
       if (unlimited() || state.tickets > 0) { stopGames(); renderCookGame(false); return; }
       currentGame = null; go('study');
     });
+    setPhase('ing');
+    window.__kwCookDebug = { recipe: recipe.name, steps: steps.map(s => s[1]), tapsNeed, phase: () => phase, gauge: () => gauge, left: () => cookSetLeft };
   }
 
   /* ───────────── 🫧 pop ───────────── */
@@ -6450,7 +7115,8 @@
       if (newBest) { state.gameBest.pop = score; saveState(); }
       $('#popFinal').textContent = score;
       $('#popResultTitle').textContent = newBest ? '🏆 신기록!' : '신나게 톡톡!';
-      $('#popResultMsg').textContent = newBest ? '최고 기록을 세웠어요! 정말 대단해요!' : (score >= 8 ? '우와! 방울을 정말 많이 터뜨렸어요!' : '다음엔 더 많이 터뜨려 볼까? 정말 잘했어요!');
+      $('#popResultMsg').textContent = (newBest ? '최고 기록을 세웠어요! 정말 대단해요!' : (score >= 8 ? '우와! 방울을 정말 많이 터뜨렸어요!' : '다음엔 더 많이 터뜨려 볼까? 정말 잘했어요!')) + ' 🦕 공룡 먹이 +2개!';
+      addPetFood(2, true);
       result.classList.add('show');
       playSfx(newBest ? 'bigcatch' : 'fanfare'); playSeq([pick(['audio/c_cheer1.mp3','audio/c_cheer2.mp3','audio/c_cheer3.mp3'])]);
       $('#popAgainBtn').textContent = (unlimited() || state.tickets > 0) ? '🫧 다시 하기' : '🎮 게임방으로';
@@ -6534,9 +7200,9 @@
         </div>
         <section class="game-panel race-panel" id="racePanel">
           <canvas id="raceCanvas"></canvas>
-          <div class="race-hud"><span class="pill static">⭐ <b id="raceScore">0</b></span><span class="pill static">⏱️ <b id="raceTime">${duration}</b>초</span><span class="pill static">🏆 <b id="raceBest">${bestPrev}</b></span></div>
+          <div class="race-hud"><span class="pill static">⭐ <b id="raceScore">0</b></span><span class="pill static">⏱️ <b id="raceTime">${duration}</b>초</span><span class="pill static">🏆 <b id="raceBest">${bestPrev}</b></span><span class="pill static" id="raceLane">⬜🟦⬜</span></div>
           <div class="race-flash" id="raceFlash"></div>
-          <div class="race-hint" id="raceHint">화면 왼쪽/오른쪽을 톡! 또는 아래 버튼으로 차를 움직여요</div>
+          <div class="race-hint" id="raceHint">아래 큰 ◀ 왼쪽 / 오른쪽 ▶ 버튼을 톡톡! 3차선으로 움직여요</div>
           <div class="race-result" id="raceResult"><div class="race-result-card">
             <div style="font-size:clamp(2rem,7cqh,3.4rem)">🏁</div>
             <h3 id="raceResultTitle">씽씽 달렸어요!</h3>
@@ -6545,7 +7211,7 @@
             <div style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center;margin-top:.2rem"><button class="btn green" id="raceAgainBtn">🚗 다시 달리기</button><button class="btn" id="raceRoomBtn">🎮 게임방</button></div>
           </div></div>
         </section>
-        <div class="race-controls"><button class="race-ctrl" id="raceLeft">◀ 왼쪽</button><button class="race-ctrl" id="raceRight">오른쪽 ▶</button></div>
+        <div class="race-controls"><button class="race-ctrl" id="raceLeft" type="button" aria-label="왼쪽 차선으로 이동">◀ 왼쪽</button><button class="race-ctrl" id="raceRight" type="button" aria-label="오른쪽 차선으로 이동">오른쪽 ▶</button></div>
       </div>`;
     const canvas = $('#raceCanvas'), panel = $('#racePanel'), ctx = canvas.getContext('2d'), result = $('#raceResult'), hint = $('#raceHint'), flash = $('#raceFlash');
     let W = 0, H = 0, dpr = 1;
@@ -6577,18 +7243,36 @@
         items.push({ lane: lane2, z: Z_SPAWN + 1.3, type: Math.random() < .55 ? 'obstacle' : 'star', color: pick(colors), hit: false });
       }
     }
-    function move(d){ targetLane = _clamp(targetLane + d, -1, 1); playSfx('click', .45); }
-    canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); const r = canvas.getBoundingClientRect(); move((e.clientX - r.left) < W / 2 ? -1 : 1); });
-    $('#raceLeft').addEventListener('click', () => move(-1));
-    $('#raceRight').addEventListener('click', () => move(1));
-    const onKey = (e) => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1); };
+    let swipeStart = null, lastLaneShown = 9;
+    function paintLane(){
+      const el = $('#raceLane'); if (!el) return;
+      el.textContent = targetLane < 0 ? '🟦⬜⬜' : (targetLane > 0 ? '⬜⬜🟦' : '⬜🟦⬜');
+      lastLaneShown = targetLane;
+    }
+    function move(d){
+      const n = _clamp(targetLane + d, -1, 1);
+      if (n === targetLane) { playSfx('nibble', .28); return; }
+      targetLane = n; paintLane(); playSfx('click', .5);
+    }
+    canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); swipeStart = { x: e.clientX, y: e.clientY }; });
+    canvas.addEventListener('pointerup', (e) => {
+      if (!swipeStart) return; const dx = e.clientX - swipeStart.x, dy = e.clientY - swipeStart.y; swipeStart = null;
+      if (Math.abs(dx) >= 22 && Math.abs(dx) > Math.abs(dy)) { move(dx < 0 ? -1 : 1); return; }
+      if (Math.abs(dx) < 16 && Math.abs(dy) < 16) { const r = canvas.getBoundingClientRect(); move((e.clientX - r.left) < W / 2 ? -1 : 1); }
+    });
+    canvas.addEventListener('pointercancel', () => { swipeStart = null; });
+    const bindCtrl = (el, d) => { if (window.PointerEvent) el.addEventListener('pointerdown', (e) => { e.preventDefault(); move(d); }); else el.addEventListener('click', () => move(d)); };
+    bindCtrl($('#raceLeft'), -1); bindCtrl($('#raceRight'), 1);
+    const onKey = (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); } if (e.key === 'ArrowRight') { e.preventDefault(); move(1); } };
     addEventListener('keydown', onKey);
+    paintLane();
     function say(msg, ms){ hint.textContent = msg; msgUntil = performance.now() + (ms || 1500); }
     function finish(){
       if (!running) return; running = false; cancelAnimationFrame(raf);
       const newBest = score > bestPrev; if (newBest) { state.gameBest.racing = score; saveState(); }
       $('#raceFinal').textContent = score; $('#raceResultTitle').textContent = newBest ? '🏆 신기록!' : '씽씽 달렸어요!';
-      $('#raceResultMsg').textContent = newBest ? '최고 기록을 세웠어요! 멋진 운전사예요!' : (score >= 15 ? '별과 보물을 정말 많이 모았어요!' : '부딪혀도 괜찮아요! 다시 달리면 더 잘할 수 있어요!');
+      $('#raceResultMsg').textContent = (newBest ? '최고 기록을 세웠어요! 멋진 운전사예요!' : (score >= 15 ? '별과 보물을 정말 많이 모았어요!' : '부딪혀도 괜찮아요! 다시 달리면 더 잘할 수 있어요!')) + ' 🦕 공룡 먹이 +2개!';
+      addPetFood(2, true);
       result.classList.add('show'); playSfx(newBest ? 'bigcatch' : 'fanfare'); playSeq([pick(['audio/c_cheer1.mp3','audio/c_cheer2.mp3','audio/c_cheer3.mp3'])]);
       $('#raceAgainBtn').textContent = (unlimited() || state.tickets > 0) ? '🚗 다시 달리기' : '🎮 게임방으로';
       $('#raceTicketPill').textContent = '🎟️ ' + (unlimited() ? '무제한' : state.tickets + '장');
@@ -6773,8 +7457,9 @@
       if (travel - lastSpawnTravel > spawnGap){ lastSpawnTravel = travel; spawnItem(); }
 
       // 플레이어 좌우 이동 (부드럽게 + 몸 기울기)
-      targetLane = _clamp(targetLane, -1, 1);
-      playerLane += (targetLane - playerLane) * Math.min(1, dt * 9.5);
+      targetLane = _clamp(Math.round(targetLane), -1, 1);
+      playerLane += (targetLane - playerLane) * Math.min(1, dt * 17);
+      if (Math.abs(targetLane - playerLane) < 0.015) playerLane = targetLane;
       tilt += ((targetLane - playerLane) * .22 - tilt) * Math.min(1, dt * 12);
       const shakePx = shake > 0 ? shake * (W * .012) : 0;
       if (bumpUntil > now) shake = Math.max(0, (bumpUntil - now) / 520); else shake = 0;
@@ -6797,7 +7482,7 @@
         it.z -= speed * dt;
         if (it.z < zBot() * .82) { items.splice(i, 1); continue; }
         if (!it.hit && prevZ > Z_PLAYER && it.z <= Z_PLAYER){
-          const same = Math.abs(playerLane - it.lane) < (it.type === 'obstacle' ? .52 : .62);
+          const same = Math.abs(playerLane - it.lane) < (it.type === 'obstacle' ? .46 : .72);
           if (it.type === 'obstacle'){
             if (same && now > invincibleUntil){
               invincibleUntil = now + 1400; bumpUntil = now + 520; bumpDir = playerLane >= 0 ? -1 : 1;
@@ -6853,7 +7538,7 @@
       particles.forEach(p => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; p.life -= dt * 1.6; }); particles = particles.filter(p => p.life > 0);
       particles.forEach(p => { ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.c || '#FDE047'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.restore(); });
       ctx.restore();
-      if (msgUntil && now > msgUntil) { msgUntil = 0; hint.textContent = '화면 왼쪽/오른쪽을 톡! 또는 아래 버튼으로 차를 움직여요'; }
+      if (msgUntil && now > msgUntil) { msgUntil = 0; hint.textContent = '아래 큰 ◀ 왼쪽 / 오른쪽 ▶ 버튼을 톡톡! 3차선으로 움직여요'; }
       } catch(e){ window.__kwRaceErr = String((e && e.stack) || e); }
       if (running) raf = requestAnimationFrame(loop);
     }
@@ -6862,6 +7547,7 @@
     $('#raceRoomBtn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
     $('#raceAgainBtn').addEventListener('click', () => { playSfx('click'); if (unlimited() || state.tickets > 0) { stopGames(); renderRacingGame(); } else { currentGame = null; go('games'); } });
     gameCleanup = () => { running = false; cancelAnimationFrame(raf); ro.disconnect(); removeEventListener('keydown', onKey); stopVoice(); };
+    window.__kwRaceDebug = { lane: () => targetLane, player: () => playerLane, score: () => score, move };
   }
 
   /* ══════════════ v3.1.0: 최초 온보딩 · 4자리 PIN 키패드 ══════════════ */
@@ -7153,7 +7839,9 @@
     const summaries = profiles.map(profileSummary);
     const activeSummary = summaries.find(x => x.id === activeId) || summaries[0];
     const tierOver = lsGet('k1_cfg_tier', 'auto');
-    const glvlKeys = [['fishing','🎣 낚시'],['cook','🍳 요리'],['pop','🫧 톡톡'],['racing','🚗 레이싱'],['pet','🦕 밥주기']];
+    const glvlKeys = [['fishing','🎣 낚시'],['cook','🍳 요리'],['pop','🫧 톡톡'],['racing','🚗 레이싱']];
+    const autoNext = isAutoNext();
+    const gmode = gameRoomMode();
     const lvlNames = { auto:'자동', easy:'쉬움', normal:'보통', hard:'도전' };
 
     main.innerHTML = `
@@ -7199,9 +7887,9 @@
             </div>
             <h3 style="margin-top:.2rem">📝 챕터당 문항 수</h3>
             <div class="chip-row">
-              ${[4, 6, 8].map(n => `<button class="mini-chip cnt-btn ${dailyCount === n ? 'on' : ''}" data-n="${n}">${n}문항</button>`).join('')}
+              ${[4, 6, 8, 10].map(n => `<button class="mini-chip cnt-btn ${dailyCount === n ? 'on' : ''}" data-n="${n}">${n}문항</button>`).join('')}
             </div>
-            <p style="margin:0;font-size:.62rem;color:var(--muted);line-height:1.25">생년월 단계에 따라 실제 문항 수는 자동 조정돼요. (현재 ${dailyCount}문항)</p>
+            <p style="margin:0;font-size:.62rem;color:var(--muted);line-height:1.25">현재 ${dailyCount}문항 · 베이비 모드는 3문항으로 자동 조절돼요.</p>
           </div>
 
           <div class="parent-card">
@@ -7227,6 +7915,20 @@
             <div class="chip-row">
               ${SPEEDS.map((r, i) => `<button class="mini-chip spd-btn ${speedIdx === i ? 'on' : ''}" data-i="${i}">${r}배속</button>`).join('')}
             </div>
+          </div>
+
+          <div class="parent-card">
+            <h3>⏭️ 해설 후 넘기기 · 🎮 게임방 방식</h3>
+            <div class="chip-row">
+              <button class="mini-chip ${autoNext ? '' : 'on'}" id="manualNextBtn">✋ 직접 다음(기본)</button>
+              <button class="mini-chip ${autoNext ? 'on' : ''}" id="autoNextBtn">⏱️ 4초 자동 넘김</button>
+            </div>
+            <p style="margin:0;font-size:.62rem;color:var(--muted);line-height:1.25">정답을 맞히면 해설 화면과 「다음 문제 ▶」 버튼이 나와요. 4초 자동 넘김을 고르면 해설을 들을 수 있는 만큼 4초 뒤에 넘어가요.</p>
+            <div class="chip-row">
+              <button class="mini-chip ${gmode === 'random' ? 'on' : ''}" id="gmRandomBtn">🎲 랜덤 뽑기(기본)</button>
+              <button class="mini-chip ${gmode === 'pick' ? 'on' : ''}" id="gmPickBtn">🎯 직접 선택 허용</button>
+            </div>
+            <p style="margin:0;font-size:.62rem;color:var(--muted);line-height:1.25">랜덤 뽑기는 티켓 1장으로 게임을 랜덤하게 뽑아요 (낚시 45% · 요리 20% · 레이싱 20% · 톡톡 15%, 바로 전 게임은 제외). 공룡 친구는 티켓 없이 무료 공간이에요.</p>
           </div>
 
           <div class="parent-card">
@@ -7279,7 +7981,7 @@
 
           <div class="parent-card">
             <h3>📖 도감 현황</h3>
-            <p style="margin:0;font-size:.72rem;color:var(--muted);line-height:1.35">발견한 물고기 <b>${dexFoundCount()}</b> / ${D.FISH.length}종<br>종별 최고 길이·무게 기록 저장 · 🦕 펫 Lv.${(state.pet && state.pet.level) || 1}</p>
+            <p style="margin:0;font-size:.72rem;color:var(--muted);line-height:1.35">발견한 물고기 <b>${dexFoundCount()}</b> / ${D.FISH.length}종<br>종별 최고 길이·무게 기록 저장 · 🦕 공룡 친구 Lv.${(state.pet && state.pet.level) || 1} · 먹이 ${Number((state.pet && state.pet.food) || 0)}개 · 💗 친밀도 Lv.${petIntimacyLevel((state.pet && state.pet.aff) || 0)}</p>
             <div class="chip-row"><button class="mini-chip" id="parentDexBtn">🐟 도감 보기</button></div>
           </div>
         </div>
@@ -7306,6 +8008,10 @@
     $('#resetTicketsBtn').addEventListener('click', () => { playSfx('click'); state.tickets = 0; saveState(); syncHeader(); renderParent(); });
     $('#soundFirstBtn').addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_soundfirst', isSoundFirst() ? '0' : '1'); renderParent(); });
     $('#bilingualBtn').addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_bilingual', isBilingual() ? '0' : '1'); renderParent(); });
+    $('#manualNextBtn').addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_autonext', '0'); renderParent(); });
+    $('#autoNextBtn').addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_autonext', '1'); renderParent(); });
+    $('#gmRandomBtn').addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_gameroom', 'random'); renderParent(); });
+    $('#gmPickBtn').addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_gameroom', 'pick'); renderParent(); });
     $$('.spd-btn', main).forEach(b => b.addEventListener('click', () => { playSfx('click'); speedIdx = Number(b.dataset.i); lsSet('k1_speed_idx', speedIdx); syncHeader(); renderParent(); playSeq(['audio/c_cheer1.mp3']); }));
     $$('.tier-chip[data-ti]', main).forEach(b => b.addEventListener('click', () => { playSfx('click'); lsSet('k1_cfg_tier', b.dataset.ti); tier = currentTier(); syncHeader(); renderParent(); }));
     $$('.mini-select[data-glvl]', main).forEach(sel => sel.addEventListener('change', () => { playSfx('click'); lsSet('k1_cfg_lvl_' + sel.dataset.glvl, sel.value); renderParent(); }));
@@ -7339,7 +8045,7 @@
       }
       clearTimeout(resetTimer); playSfx('click');
       state.day = 1; state.maxDay = 1; state.done = {}; state.cleared = { hangul:false, english:false, number:false, puzzle:false };
-      state.step = { hangul:0, english:0, number:0, puzzle:0 }; state.tickets = 0; state.fishTotal = 0; state.dex = {}; state.records = {}; state.stars = 0; state.stats = {}; state.solvedTotal = 0; state.pet = { level:1, xp:0, stage:0, fed:0, name:'' }; state.gameBest = { pop:0, racing:0, cook:0, pet:0 };
+      state.step = { hangul:0, english:0, number:0, puzzle:0 }; state.tickets = 0; state.fishTotal = 0; state.dex = {}; state.records = {}; state.stars = 0; state.stats = {}; state.solvedTotal = 0; state.pet = { level:1, xp:0, stage:0, fed:0, name:'', food:0, aff:0, species:'trex' }; state.gameBest = { pop:0, racing:0, cook:0, pet:0 };
       Object.keys(skill).forEach(k => delete skill[k]); lsSetJSON('k1_skill', {}); lsSetJSON('k1_baby_today', { date:'', ids:[] }); babyPairIdx = null;
       ['k1_dex_고등어','k1_dex_니모','k1_dex_아기 상어','k1_dex_문어','k1_dex_바다거북'].forEach(k => { try { rawSet(pkey(k), ''); localStorage.removeItem(pkey(k)); } catch(_){} });
       saveState(); syncHeader(); renderParent(); toast('이 프로필의 진행을 처음부터 다시 시작해요!');
@@ -7385,7 +8091,8 @@
   document.addEventListener('pointerdown', unlock, { once: true });
 
   preloadSprites();
-  try { window.__kwDebug = { drawSeaCreature, drawFishThumb, FISH: D.FISH, openFishModal, fillCatchCard, rollCatch, getDayQuestions, subjectLevel, gameLevel, subjectLevelLabel: (k) => SUBJ_LVL_INFO[subjectLevel(k)], themeOfDay, themeWords, growthDiagnosis, skill, objOf, traceGlyphs }; } catch(e){}
+  try { window.__kwDebug = { drawSeaCreature, drawFishThumb, FISH: D.FISH, openFishModal, fillCatchCard, rollCatch, getDayQuestions, subjectLevel, gameLevel, subjectLevelLabel: (k) => SUBJ_LVL_INFO[subjectLevel(k)], themeOfDay, themeWords, growthDiagnosis, skill, objOf, traceGlyphs, pickRandomGameId, gameRoomMode, petStageFor, petSpeciesOf, PET_SPECIES, PET_STAGES, explainInfo }; } catch(e){}
+  try { window.__kwGameRoomDebug = { pickRandomGameId, gameRoomMode }; } catch(e){}
   initOrientation();
   render();
 })();
