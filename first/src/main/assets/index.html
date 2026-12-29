@@ -372,16 +372,16 @@
     background: linear-gradient(180deg,#C6ECFF 0%, #7FD0F7 18%, #2AA7E0 52%, #0C77B5 100%);
   }
   .sea-panel canvas#seaCanvas{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
-  .stage-badge{ position:absolute; top: clamp(6px,1.2cqh,12px); left: clamp(6px,1cqw,12px); z-index:5; background: rgba(255,255,255,.92); border-radius:999px; padding:.18rem .7rem; font-family:'Jua',sans-serif; font-size: clamp(.82rem, 2.2cqh, 1.05rem); color:#075985; }
+  .stage-badge{ position:absolute; top: clamp(6px,1.2cqh,12px); left: clamp(6px,1cqw,12px); z-index:5; background: rgba(255,255,255,.92); border-radius:999px; padding:.18rem .7rem; font-family:'Jua',sans-serif; font-size: clamp(.82rem, 2.2cqh, 1.05rem); color:#075985; pointer-events:none; }
   .bite-banner{
-    position:absolute; top: clamp(10px, 2.2cqh, 22px); left:50%; transform: translateX(-50%); z-index:8; display:none;
+    position:absolute; top: clamp(10px, 2.2cqh, 22px); left:50%; transform: translateX(-50%); z-index:8; display:none; pointer-events:none;
     background: linear-gradient(180deg,#FDE047,#F59E0B); color:#7C2D12; border: 4px solid #fff; border-radius: 1.4rem;
     padding: .25rem clamp(12px, 2cqw, 26px); font-family:'Jua',sans-serif; font-size: clamp(1.4rem, 5.2cqh, 2.6rem); text-align:center;
     box-shadow: 0 .4rem 0 rgba(120,53,15,.35); white-space:nowrap;
   }
   .bite-banner.show{ display:block; animation: bitePulse .35s infinite alternate; }
   @keyframes bitePulse{ from{ transform: translateX(-50%) scale(1);} to{ transform: translateX(-50%) scale(1.08);} }
-  .bite-bar{ position:absolute; top: clamp(54px, 10cqh, 96px); left:50%; transform:translateX(-50%); width: min(46%, 320px); height: .55rem; border-radius:999px; background: rgba(255,255,255,.65); z-index:8; display:none; overflow:hidden; }
+  .bite-bar{ position:absolute; top: clamp(54px, 10cqh, 96px); left:50%; transform:translateX(-50%); width: min(46%, 320px); height: .55rem; border-radius:999px; background: rgba(255,255,255,.65); z-index:8; display:none; overflow:hidden; pointer-events:none; }
   .bite-bar.show{ display:block; }
   .bite-bar > i{ display:block; height:100%; width:100%; background: linear-gradient(90deg,#F97316,#FDE047); border-radius:999px; }
 
@@ -1002,7 +1002,7 @@
   .reel-bar{ position:relative; }
   .reel-bar > i{ transition: width .05s linear; }
   .reel-bar #reelFishMark{ position:absolute; top:50%; left:30%; transform:translate(-50%,-50%); font-size:clamp(.85rem,2.5cqh,1.2rem); transition:left .05s linear; pointer-events:none; filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
-  .reel-handle{ position:absolute; right:clamp(8px,2cqw,22px); bottom:clamp(86px,19cqh,120px); z-index:8; display:none; flex-direction:column; align-items:center; gap:.05rem; border:none; background:transparent; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+  .reel-handle{ position:absolute; right:clamp(8px,2cqw,22px); bottom:clamp(86px,19cqh,120px); z-index:8; display:none; flex-direction:column; align-items:center; gap:.05rem; border:none; background:transparent; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
   .reel-handle.show{ display:flex; }
   .reel-handle .rh-wheel{ width:clamp(58px,13cqh,86px); height:clamp(58px,13cqh,86px); border-radius:50%; background:radial-gradient(circle at 34% 30%,#fff,#BAE6FD 42%,#0EA5E9 78%,#0369A1); border:4px solid #fff; box-shadow:0 .3rem 0 #075985, 0 6px 14px rgba(0,0,0,.28); display:flex; align-items:center; justify-content:center; font-size:clamp(1.5rem,5cqh,2.4rem); transition:transform .08s ease-out; }
   .reel-handle:active .rh-wheel{ box-shadow:0 .12rem 0 #075985, 0 3px 8px rgba(0,0,0,.25); }
@@ -1140,6 +1140,8 @@
   .trace-hint{ flex:0 0 auto; font-family:'Jua',sans-serif; font-size: clamp(.66rem, 1.8cqh, .85rem); color: var(--muted); text-align:center; }
   canvas.guide-pad{ position:absolute; inset:0; z-index:1; width:100%; height:100%; display:block; pointer-events:none; }
   canvas.draw-pad{ position:relative; z-index:2; }
+  /* v3.6.2: 번호·화살표·끝점 가이드는 아이가 그린 획(tracePad) 위에 그려 지워지지 않게 */
+  canvas.marker-pad{ position:absolute; inset:0; z-index:3; width:100%; height:100%; display:block; pointer-events:none; }
   /* cook · pet 실물 사진 */
   .ing-photo{ width: clamp(30px, 7.4cqh, 56px); height: clamp(30px, 7.4cqh, 56px); border-radius:.7rem; }
   .cook-step-chip .ing-photo{ width: 82%; height: 82%; border-radius:.6rem; }
@@ -5891,7 +5893,7 @@
       </div>`;
     } else if (isTrace) {
       const guide = q.type === 'hangulTrace' ? q.word : (q.type === 'engTrace' ? q.letter : q.guide);
-      zone.innerHTML = `<div class="canvas-wrap"><canvas class="guide-pad" id="guidePad"></canvas><canvas class="draw-pad" id="tracePad"></canvas></div>
+      zone.innerHTML = `<div class="canvas-wrap"><canvas class="guide-pad" id="guidePad"></canvas><canvas class="draw-pad" id="tracePad"></canvas><canvas class="marker-pad" id="markerPad"></canvas></div>
         <div class="trace-hint" id="traceHint"><b style="color:#EA580C">주황 번호=시작</b> · <b style="color:#0284C7">화살표=쓰는 방향</b> · <b style="color:#059669">동그라미=끝</b> — 따라 써 보세요 ✏️</div>
         <div class="btn-row" style="display:flex;gap:.4rem;justify-content:center"><button class="btn" id="clearPadBtn" type="button">🧹 지우기</button><button class="btn green" id="donePadBtn" type="button">다 썼어요! →</button></div>`;
     } else if (q.type === 'jamoCombine') {
@@ -6687,145 +6689,240 @@
     });
     return out;
   }
-  /* v3.5.1: 시작 번호(주황 원) · 진행 방향 화살표(▶) · 끝점(초록 동그라미) 가이드 */
+  /* v3.6.2: 따라쓰기 가이드 —
+     · 레이어 분리: guidePad(바탕 트랙) → tracePad(아이 획) → markerPad(번호·화살표·끝점, pointer-events:none)
+       → 아이가 획을 그어도 번호·화살표·끝점이 가려지지 않는다.
+     · 획 진행에 맞춘 자동 포커스: 지금 쓸 획(cur)과 바로 다음 획(next)만 선명하게,
+       지나간 획·먼 획은 연하게/간소화 → 쌍자음(ㅃ·ㄸ·ㄲ…)처럼 획이 많은 글자도 번호·화살표가 빽빽하게 겹치지 않는다. */
+  function traceGuideTotalStrokes(glyphs){
+    let total = 0;
+    glyphs.forEach(g => { const st = (D.STROKES && D.STROKES[g]) || null; if (st && st.p) total += st.p.length; });
+    return total;
+  }
   function drawTraceGuide(glyphs, ctx, cw, ch, opts){
     opts = opts || {};
+    const layer = opts.layer || 'all';                   // 'tracks' | 'markers' | 'all'
+    const forMask = !!opts.forMask;
+    const drawTracks = forMask || layer === 'tracks' || layer === 'all';
+    const drawMarkers = !forMask && (layer === 'markers' || layer === 'all');
     ctx.clearRect(0, 0, cw, ch);
     const cells = traceLayout(cw, ch, glyphs);
+    const total = traceGuideTotalStrokes(glyphs);
+    const cur = opts.focus ? Math.max(0, Math.min(total, opts.focus.current | 0)) : 0;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    cells.forEach((c) => {
-      if (!c.st || !c.st.p || !c.st.p.length) {
-        ctx.font = '700 ' + Math.round(c.s * 0.9) + "px 'Jua', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.setLineDash([]); ctx.fillStyle = opts.forMask ? '#fff' : 'rgba(14,165,233,.18)';
-        ctx.fillText(c.g, c.cx, c.cy); return;
-      }
-      const paths = c.st.p;
-      const mapPt = (p) => [c.x + p[0] * c.w, c.y + p[1] * c.h];
-      const tracePath = (s) => { ctx.beginPath(); s.forEach((p, i) => { const q = mapPt(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); };
-      // 1) 흐린 글자 모양
-      ctx.setLineDash([]);
-      ctx.strokeStyle = opts.forMask ? '#fff' : 'rgba(14,165,233,.16)';
-      ctx.lineWidth = Math.max(6, c.s * 0.17);
-      paths.forEach(s => { if (s.length < 2) return; tracePath(s); ctx.stroke(); });
-      if (opts.forMask) return;
-      // 2) 점선 획순 가이드
-      ctx.setLineDash([Math.max(2.5, c.s * 0.03), Math.max(5, c.s * 0.06)]);
-      ctx.lineWidth = Math.max(2.5, c.s * 0.036);
-      ctx.strokeStyle = opts.pulse ? 'rgba(234,88,12,.9)' : 'rgba(2,132,199,.62)';
-      paths.forEach(s => { if (s.length < 2) return; tracePath(s); ctx.stroke(); });
-      ctx.setLineDash([]);
-      /* v3.6.1: 획 수·글자 크기에 맞춰 번호 원 크기를 조정(름·빨·딸처럼 획이 많은 글자의 겹침 방지) */
-      const nSt = paths.length;
-      const cellArea = Math.max(1, c.w * c.h);
-      const numR = Math.max(7, Math.min(19, c.s * 0.085, Math.sqrt(cellArea / (Math.max(1, nSt) * 26))));
-      const arrowSz = Math.max(5, numR * 0.64);
-      const endR = Math.max(3.2, numR * 0.46);
-      // 3) 진행 방향 화살표(▶) — 획 길이에 맞게 0~2개만 (짧은 획에 화살표·번호·끝점이 겹치지 않게)
-      paths.forEach((s) => {
-        if (s.length < 2) return;
-        const pts = s.map(mapPt);
-        const lenPx = strokeLength(pts);
-        let fracs;
-        if (lenPx < arrowSz * 3.3) fracs = [];
-        else if (lenPx < arrowSz * 6.0) fracs = [0.5];
-        else fracs = [0.42, 0.76];
-        fracs.forEach((f) => {
-          const m = pointAtFraction(pts, f);
-          ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.ang);
-          ctx.beginPath(); ctx.moveTo(arrowSz, 0); ctx.lineTo(-arrowSz * .80, -arrowSz * .82); ctx.lineTo(-arrowSz * .80, arrowSz * .82); ctx.closePath();
-          ctx.fillStyle = opts.pulse ? '#DC2626' : '#0EA5E9'; ctx.fill();
-          ctx.lineWidth = Math.max(1.6, arrowSz * .38); ctx.strokeStyle = '#FFFFFF'; ctx.lineJoin = 'round'; ctx.stroke();
+
+    /* ── 1) 바탕 트랙 레이어(guidePad): 흐린 글자 모양 + 획별 점선(완료/현재/다음/나중) ── */
+    if (drawTracks) {
+      let gIdx = 0;
+      cells.forEach((c) => {
+        if (!c.st || !c.st.p || !c.st.p.length) {
+          ctx.font = '700 ' + Math.round(c.s * 0.9) + "px 'Jua', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.setLineDash([]); ctx.fillStyle = forMask ? '#fff' : 'rgba(14,165,233,.18)';
+          ctx.fillText(c.g, c.cx, c.cy);
+          return;
+        }
+        const paths = c.st.p; const nSt = paths.length;
+        const mapPt = (p) => [c.x + p[0] * c.w, c.y + p[1] * c.h];
+        const tracePath = (s) => { ctx.beginPath(); s.forEach((p, i) => { const q = mapPt(p); i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]); }); };
+        if (forMask) {
+          ctx.setLineDash([]); ctx.strokeStyle = '#fff'; ctx.lineWidth = Math.max(6, c.s * 0.17);
+          paths.forEach(s => { if (s.length >= 2) { tracePath(s); ctx.stroke(); } });
+          gIdx += nSt; return;
+        }
+        // 흐린 글자 전체 모양
+        ctx.setLineDash([]); ctx.strokeStyle = 'rgba(14,165,233,.13)'; ctx.lineWidth = Math.max(6, c.s * 0.17);
+        paths.forEach(s => { if (s.length >= 2) { tracePath(s); ctx.stroke(); } });
+        // 획별 점선 트랙 — 상태별 강조(완료=연한 초록 실선 / 현재=주황 굵은 점선 / 다음=파랑 점선 / 나중=연한 점선)
+        paths.forEach((s, si) => {
+          if (s.length < 2) return;
+          const gi = gIdx + si;
+          const state = gi < cur ? 'done' : (gi === cur ? 'cur' : (gi === cur + 1 ? 'next' : 'future'));
+          ctx.save();
+          if (state === 'cur') {
+            ctx.setLineDash([Math.max(3, c.s * 0.036), Math.max(4, c.s * 0.05)]);
+            ctx.lineWidth = Math.max(3.2, c.s * 0.05);
+            ctx.strokeStyle = opts.pulse ? 'rgba(220,38,38,.95)' : 'rgba(234,88,12,.92)';
+          } else if (state === 'next') {
+            ctx.setLineDash([Math.max(2.5, c.s * 0.03), Math.max(5, c.s * 0.06)]);
+            ctx.lineWidth = Math.max(2.6, c.s * 0.038);
+            ctx.strokeStyle = 'rgba(2,132,199,.6)';
+          } else if (state === 'done') {
+            ctx.setLineDash([]);
+            ctx.lineWidth = Math.max(2, c.s * 0.03);
+            ctx.strokeStyle = 'rgba(5,150,105,.32)';
+          } else {
+            ctx.setLineDash([Math.max(2, c.s * 0.024), Math.max(6, c.s * 0.075)]);
+            ctx.lineWidth = Math.max(2, c.s * 0.028);
+            ctx.strokeStyle = 'rgba(2,132,199,.24)';
+          }
+          tracePath(s); ctx.stroke();
           ctx.restore();
         });
+        ctx.setLineDash([]);
+        gIdx += nSt;
       });
-      // 4) 끝점 표시 (초록 동그라미)
-      const endPts = [];
-      paths.forEach((s) => {
-        if (!s.length) return;
-        const e = mapPt(s[s.length - 1]); endPts.push(e);
-        ctx.beginPath(); ctx.arc(e[0], e[1], endR, 0, 6.2832);
-        ctx.fillStyle = opts.pulse ? '#FEE2E2' : '#FFFFFF'; ctx.fill();
-        ctx.lineWidth = Math.max(2, endR * .62); ctx.strokeStyle = opts.pulse ? '#DC2626' : '#059669'; ctx.stroke();
-        ctx.beginPath(); ctx.arc(e[0], e[1], Math.max(1.3, endR * .36), 0, 6.2832); ctx.fillStyle = opts.pulse ? '#DC2626' : '#059669'; ctx.fill();
-      });
-      // 5) 획 시작 번호 (주황 원 1 → 2 → 3 …) — 겹치면 가까운 빈자리로 비켜 놓고 실제 시작점과 연결
-      ctx.font = '700 ' + Math.round(numR * 1.35) + "px 'Jua', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      const placed = [];
-      const samplePts = [];
-      paths.forEach((s) => {
-        if (!s.length) return;
-        s.forEach((p, i) => { if (i === 0 || i === s.length - 1 || s.length <= 6 || i === (s.length >> 1)) samplePts.push(mapPt(p)); });
-        if (s.length === 2) samplePts.push(mapPt([(s[0][0] + s[1][0]) / 2, (s[0][1] + s[1][1]) / 2]));
-      });
-      paths.forEach((s, si) => {
-        if (!s.length) return; const p0 = mapPt(s[0]);
-        let px = Math.max(numR + 2, Math.min(cw - numR - 2, p0[0]));
-        let py = Math.max(numR + 2, Math.min(ch - numR - 2, p0[1]));
-        const collides = (x, y) => placed.some(q => Math.hypot(q.px - x, q.py - y) < numR * 2.02)
-          || endPts.some(e => Math.hypot(e[0] - x, e[1] - y) < numR + endR + 0.8);
-        if (collides(px, py)) {
-          let best = null, bestScore = 1e9;
-          const inBox = (x, y) => x >= c.x - numR * 0.35 && x <= c.x + c.w + numR * 0.35 && y >= c.y - numR * 0.35 && y <= c.y + c.h + numR * 0.35;
-          const strokeGap = (x, y) => {
-            let m = 1e9;
-            for (const q of samplePts) {
-              if (Math.hypot(q[0] - p0[0], q[1] - p0[1]) < numR * 1.25) continue;
-              const d = Math.hypot(q[0] - x, q[1] - y); if (d < m) m = d;
-            }
-            return m;
-          };
-          const a0 = Math.atan2(p0[1] - c.cy, p0[0] - c.cx);
-          for (let ri = 0; ri < 7; ri++) {
-            const rad = numR * (1.45 + ri * 0.52);
-            for (let ai = 0; ai < 16; ai++) {
-              const ang = a0 + ai * (Math.PI / 8) * (ai % 2 ? 1 : -1);
-              const tx = Math.max(numR + 2, Math.min(cw - numR - 2, p0[0] + Math.cos(ang) * rad));
-              const ty = Math.max(numR + 2, Math.min(ch - numR - 2, p0[1] + Math.sin(ang) * rad));
-              if (collides(tx, ty)) continue;
-              const dist = Math.hypot(tx - p0[0], ty - p0[1]);
-              if (dist < numR * 1.15) continue;
-              const gap = strokeGap(tx, ty);
-              let score = dist / numR + (inBox(tx, ty) ? 0 : 1.2);
-              if (gap < numR * 1.15) score += (numR * 1.15 - gap) / numR * 3.2;
-              if (score < bestScore) { bestScore = score; best = [tx, ty]; }
-            }
-            if (best && bestScore < 2.0) break;
-          }
-          if (best) { px = best[0]; py = best[1]; }
-          else { const dx = px - c.cx, dy = py - c.cy; const d = Math.hypot(dx, dy) || 1; px += dx / d * numR * 1.6; py += dy / d * numR * 1.6; }
+    }
+    if (!drawMarkers) { if (!forMask) window.__kwTraceLastMarkers = []; return; }
+
+    /* ── 2) 마커 레이어(markerPad): 현재 획(강조) + 바로 다음 획(보조)만 번호·화살표·끝점 표시 ── */
+    const shown = [];   // { gi, si, ci, cell, pts(px), role:'cur'|'next' }
+    let gi0 = 0;
+    cells.forEach((c, ci) => {
+      const n = (c.st && c.st.p) ? c.st.p.length : 0;
+      for (let si = 0; si < n; si++) {
+        const gi = gi0 + si;
+        if (gi === cur || gi === cur + 1) {
+          const s = c.st.p[si];
+          if (s && s.length) shown.push({ gi, si, ci, cell: c, pts: s.map(p => [c.x + p[0] * c.w, c.y + p[1] * c.h]), role: gi === cur ? 'cur' : 'next' });
         }
-        px = Math.max(numR + 2, Math.min(cw - numR - 2, px));
-        py = Math.max(numR + 2, Math.min(ch - numR - 2, py));
-        placed.push({ px, py, p0, si });
-      });
-      // v3.6.1: 연결선·시작점 점을 먼저 그린 뒤 번호 원을 나중에 그려, 같은 시작점을 쓰는 획의 점이 번호를 가리지 않게
-      placed.forEach(({ px, py, p0 }) => {
-        if (Math.hypot(px - p0[0], py - p0[1]) > 2){
-          ctx.strokeStyle = opts.pulse ? '#EA580C' : '#F59E0B'; ctx.lineWidth = Math.max(1.5, numR * .2);
-          ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(px, py); ctx.stroke();
-          ctx.beginPath(); ctx.arc(p0[0], p0[1], Math.max(2.2, numR * .28), 0, 6.2832); ctx.fillStyle = '#F59E0B'; ctx.fill();
-        }
-      });
-      placed.forEach(({ px, py, si }) => {
-        ctx.fillStyle = opts.pulse ? 'rgba(255,251,235,.98)' : 'rgba(255,255,255,.97)';
-        ctx.beginPath(); ctx.arc(px, py, numR, 0, 6.2832); ctx.fill();
-        ctx.lineWidth = Math.max(1.8, numR * 0.26); ctx.strokeStyle = opts.pulse ? '#EA580C' : '#F59E0B';
-        ctx.beginPath(); ctx.arc(px, py, numR, 0, 6.2832); ctx.stroke();
-        ctx.fillStyle = '#B45309'; ctx.fillText(String(si + 1), px, py + 0.5);
+      }
+      gi0 += n;
+    });
+    if (!shown.length) { window.__kwTraceLastMarkers = []; return; }
+
+    // 크기: 현재 획은 크고 진하게, 다음 획은 조금 작고 부드럽게
+    const dims = (item) => {
+      const s = item.cell.s; const strong = item.role === 'cur';
+      const numR = strong ? Math.max(9, Math.min(21, s * 0.088)) : Math.max(7.5, Math.min(16.5, s * 0.088 * 0.78));
+      return { strong, numR, arrowSz: Math.max(strong ? 5 : 4, numR * (strong ? 0.64 : 0.54)), endR: Math.max(strong ? 3.4 : 2.8, numR * (strong ? 0.46 : 0.4)) };
+    };
+
+    // 2-1) 진행 방향 화살표 — 현재 획은 길이에 맞춰 1~2개, 다음 획은 1개(간소화)
+    shown.forEach((item) => {
+      const d = dims(item); const pts = item.pts; const lenPx = strokeLength(pts);
+      let fracs;
+      if (lenPx < d.arrowSz * 3.3) fracs = [];
+      else if (item.role === 'next') fracs = [0.55];
+      else if (lenPx < d.arrowSz * 6.0) fracs = [0.5];
+      else fracs = [0.42, 0.76];
+      fracs.forEach((f) => {
+        const m = pointAtFraction(pts, f);
+        ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.ang);
+        ctx.beginPath(); ctx.moveTo(d.arrowSz, 0); ctx.lineTo(-d.arrowSz * .80, -d.arrowSz * .82); ctx.lineTo(-d.arrowSz * .80, d.arrowSz * .82); ctx.closePath();
+        if (opts.pulse && d.strong) ctx.fillStyle = '#DC2626';
+        else ctx.fillStyle = d.strong ? '#0EA5E9' : 'rgba(14,165,233,.78)';
+        ctx.fill();
+        ctx.lineWidth = Math.max(1.6, d.arrowSz * .38); ctx.strokeStyle = '#FFFFFF'; ctx.lineJoin = 'round'; ctx.stroke();
+        ctx.restore();
       });
     });
+
+    // 2-2) 끝점 (초록 동그라미)
+    const endPts = [];
+    shown.forEach((item) => {
+      const d = dims(item); const e = item.pts[item.pts.length - 1];
+      endPts.push({ x: e[0], y: e[1], r: d.endR });
+      ctx.beginPath(); ctx.arc(e[0], e[1], d.endR, 0, 6.2832);
+      ctx.fillStyle = (opts.pulse && d.strong) ? '#FEE2E2' : 'rgba(255,255,255,.96)'; ctx.fill();
+      ctx.lineWidth = Math.max(2, d.endR * .62); ctx.strokeStyle = (opts.pulse && d.strong) ? '#DC2626' : (d.strong ? '#059669' : 'rgba(5,150,105,.8)'); ctx.stroke();
+      ctx.beginPath(); ctx.arc(e[0], e[1], Math.max(1.3, d.endR * .36), 0, 6.2832); ctx.fillStyle = (opts.pulse && d.strong) ? '#DC2626' : '#059669'; ctx.fill();
+    });
+
+    // 2-3) 시작 번호 원 배치 — 겹치면 가까운 빈자리로 비켜 놓고 실제 시작점과 연결선으로 잇는다
+    const samplePts = [];
+    cells.forEach((c) => { if (!c.st || !c.st.p) return; c.st.p.forEach(s => s.forEach((p, i) => { if (i === 0 || i === s.length - 1 || s.length <= 6 || i === (s.length >> 1)) samplePts.push([c.x + p[0] * c.w, c.y + p[1] * c.h]); })); });
+    const placed = [];
+    shown.forEach((item) => {
+      const d = dims(item); const numR = d.numR; const p0 = item.pts[0]; const c = item.cell;
+      let px = Math.max(numR + 2, Math.min(cw - numR - 2, p0[0]));
+      let py = Math.max(numR + 2, Math.min(ch - numR - 2, p0[1]));
+      const collides = (x, y, r) => placed.some(q => Math.hypot(q.px - x, q.py - y) < r + q.r + 2)
+        || endPts.some(e => Math.hypot(e.x - x, e.y - y) < r + e.r + 1.5);
+      if (collides(px, py, numR)) {
+        let best = null, bestScore = 1e9;
+        const inBox = (x, y) => x >= c.x - numR * 0.35 && x <= c.x + c.w + numR * 0.35 && y >= c.y - numR * 0.35 && y <= c.y + c.h + numR * 0.35;
+        const strokeGap = (x, y) => { let m = 1e9; for (const q of samplePts) { if (Math.hypot(q[0] - p0[0], q[1] - p0[1]) < numR * 1.25) continue; const dd = Math.hypot(q[0] - x, q[1] - y); if (dd < m) m = dd; } return m; };
+        const a0 = Math.atan2(p0[1] - c.cy, p0[0] - c.cx);
+        for (let ri = 0; ri < 7; ri++) {
+          const rad = numR * (1.45 + ri * 0.52);
+          for (let ai = 0; ai < 16; ai++) {
+            const ang = a0 + ai * (Math.PI / 8) * (ai % 2 ? 1 : -1);
+            const tx = Math.max(numR + 2, Math.min(cw - numR - 2, p0[0] + Math.cos(ang) * rad));
+            const ty = Math.max(numR + 2, Math.min(ch - numR - 2, p0[1] + Math.sin(ang) * rad));
+            if (collides(tx, ty, numR)) continue;
+            const dist = Math.hypot(tx - p0[0], ty - p0[1]);
+            if (dist < numR * 1.15) continue;
+            const gap = strokeGap(tx, ty);
+            let score = dist / numR + (inBox(tx, ty) ? 0 : 1.2);
+            if (gap < numR * 1.15) score += (numR * 1.15 - gap) / numR * 3.2;
+            if (score < bestScore) { bestScore = score; best = [tx, ty]; }
+          }
+          if (best && bestScore < 2.0) break;
+        }
+        if (best) { px = best[0]; py = best[1]; }
+        else { const dx = px - c.cx, dy = py - c.cy; const dd = Math.hypot(dx, dy) || 1; px = Math.max(numR + 2, Math.min(cw - numR - 2, px + dx / dd * numR * 1.6)); py = Math.max(numR + 2, Math.min(ch - numR - 2, py + dy / dd * numR * 1.6)); }
+      }
+      placed.push({ px, py, p0, r: numR, si: item.si, gi: item.gi, role: item.role });
+    });
+
+    // 2-4) 연결선·시작점 점을 먼저 그린 뒤 번호 원을 나중에 그려, 점이 번호를 가리지 않게
+    placed.forEach(({ px, py, p0, r }) => {
+      if (Math.hypot(px - p0[0], py - p0[1]) > 2) {
+        ctx.strokeStyle = opts.pulse ? '#EA580C' : '#F59E0B'; ctx.lineWidth = Math.max(1.5, r * .2);
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(px, py); ctx.stroke();
+        ctx.beginPath(); ctx.arc(p0[0], p0[1], Math.max(2.2, r * .28), 0, 6.2832); ctx.fillStyle = '#F59E0B'; ctx.fill();
+      }
+    });
+    placed.forEach(({ px, py, r, si, role }) => {
+      const strong = role === 'cur';
+      ctx.fillStyle = (opts.pulse && strong) ? 'rgba(255,251,235,.99)' : 'rgba(255,255,255,.97)';
+      ctx.beginPath(); ctx.arc(px, py, r, 0, 6.2832); ctx.fill();
+      ctx.lineWidth = Math.max(strong ? 1.8 : 1.5, r * (strong ? 0.26 : 0.22));
+      ctx.strokeStyle = (opts.pulse && strong) ? '#EA580C' : (strong ? '#F59E0B' : 'rgba(245,158,11,.82)');
+      ctx.beginPath(); ctx.arc(px, py, r, 0, 6.2832); ctx.stroke();
+      ctx.font = '700 ' + Math.round(r * 1.35) + "px 'Jua', sans-serif"; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = strong ? '#B45309' : 'rgba(180,83,9,.9)';
+      ctx.fillText(String(si + 1), px, py + 0.5);
+    });
+    window.__kwTraceLastMarkers = placed.map(p => ({ gi: p.gi, n: p.si + 1, role: p.role, x: Math.round(p.px), y: Math.round(p.py), r: Math.round(p.r) }));
   }
   window.__kwTraceHint = null;
 
   function bindTrace(){
     const st = currentStudy; const q = st.q; const zone = $('#answerZone');
-    const canvas = $('#tracePad'); const guide = $('#guidePad');
-    const ctx = canvas.getContext('2d'), gctx = guide ? guide.getContext('2d') : null;
+    const canvas = $('#tracePad'); const guide = $('#guidePad'); const marker = $('#markerPad');
+    const ctx = canvas.getContext('2d'), gctx = guide ? guide.getContext('2d') : null, mctx = marker ? marker.getContext('2d') : null;
     const glyphs = traceGlyphs(q);
     let cw = 0, ch = 0, dpr = 1, brushW = 14;
     let strokes = [];         // canvas-relative normalized points: [[x,y],...]
     let drawing = null;
     let maskCv = null, maskData = null, maskCount = 0;
+    /* v3.6.2: 현재 쓸 획 자동 포커스 — 가이드 트랙(guidePad) → 아이 획(tracePad) → 번호·화살표·끝점(markerPad, 위 레이어) */
+    let focusCur = 0, focusTotal = traceGuideTotalStrokes(glyphs), focusPulse = false, lastFocusAt = 0, pulseTimer = 0;
+    function drawTraceLayers(pulse){
+      focusPulse = !!pulse;
+      const f = { current: focusCur, total: focusTotal };
+      if (gctx) drawTraceGuide(glyphs, gctx, cw, ch, { layer: 'tracks', focus: f, pulse: focusPulse });
+      if (mctx) drawTraceGuide(glyphs, mctx, cw, ch, { layer: 'markers', focus: f, pulse: focusPulse });
+    }
+    function sampleGuideStroke(pts, step){
+      // 양 끝 12%는 다른 획과 맞닿는 자리라 제외하고 안쪽 구간만 샘플(이웃 획의 짧은 히트를 '다 그린 것'으로 착각하지 않게)
+      const out = []; const L = strokeLength(pts); const n = Math.max(4, Math.min(30, Math.ceil((L * 0.76) / Math.max(3, step))));
+      for (let i = 0; i <= n; i++) { const m = pointAtFraction(pts, 0.12 + 0.76 * i / n); out.push([m.x, m.y]); }
+      return out;
+    }
+    function computeTraceFocus(){
+      const cells = traceLayout(cw, ch, glyphs); const list = [];
+      cells.forEach(c => { if (!c.st || !c.st.p) return; c.st.p.forEach(s => { const pts = s.map(p => [c.x + p[0] * c.w, c.y + p[1] * c.h]); list.push({ cell: c, pts }); }); });
+      focusTotal = list.length;
+      if (!strokes.length) return 0;
+      const userPts = [];
+      strokes.forEach(s => { let lx = -1e9, ly = -1e9; s.forEach(p => { const x = p[0] * cw, y = p[1] * ch; if (Math.hypot(x - lx, y - ly) >= 3) { userPts.push([x, y]); lx = x; ly = y; } }); });
+      if (!userPts.length) return 0;
+      const cov = list.map(item => {
+        const tol = Math.max(6, Math.min(15, brushW * 0.55, item.cell.s * 0.05)), tol2 = tol * tol;
+        const samples = sampleGuideStroke(item.pts, Math.max(4, item.cell.s * 0.03)); let hit = 0;
+        for (const sp of samples) { for (const up of userPts) { const dx = sp[0] - up[0], dy = sp[1] - up[1]; if (dx * dx + dy * dy <= tol2) { hit++; break; } } }
+        return samples.length ? hit / samples.length : 0;
+      });
+      let k = 0; while (k < list.length && cov[k] >= 0.55) k++;   // 앞 획부터 차례로: 처음으로 덜 그린 획이 '현재 획'
+      return k;
+    }
+    function refreshTraceFocus(force){
+      const k = computeTraceFocus(); const changed = k !== focusCur; focusCur = k;
+      if (changed || force) drawTraceLayers(false);
+      return changed;
+    }
 
     function buildMask(){
       const lw = Math.max(48, Math.round(cw / 4)), lh = Math.max(36, Math.round(ch / 4));
@@ -6871,18 +6968,20 @@
       const rect = canvas.getBoundingClientRect(); if (!rect.width || !rect.height) return;
       cw = rect.width; ch = rect.height;
       dpr = Math.min(2, window.devicePixelRatio || 1);
-      [canvas, guide].forEach(cv => { if (!cv) return; cv.width = Math.max(1, Math.floor(cw * dpr)); cv.height = Math.max(1, Math.floor(ch * dpr)); });
+      [canvas, guide, marker].forEach(cv => { if (!cv) return; cv.width = Math.max(1, Math.floor(cw * dpr)); cv.height = Math.max(1, Math.floor(ch * dpr)); });
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (gctx) gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (mctx) mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       brushW = Math.max(8, Math.min(26, ch * 0.07));
-      if (gctx) drawTraceGuide(glyphs, gctx, cw, ch, {});
+      focusCur = computeTraceFocus();
+      drawTraceLayers(focusPulse);
       redraw();
       buildMask();
     }
     sizePad();
     const padRo = makeRO(() => { if (!canvas.isConnected) { padRo.disconnect(); return; } sizePad(); });
     padRo.observe(canvas);
-    window.__kwTraceHint = () => { if (gctx && !st.answered) { drawTraceGuide(glyphs, gctx, cw, ch, { pulse: true }); } };
+    window.__kwTraceHint = () => { if ((gctx || mctx) && !st.answered) { focusCur = computeTraceFocus(); drawTraceLayers(true); if (pulseTimer) clearTimeout(pulseTimer); pulseTimer = setTimeout(() => { if (!st.answered && canvas.isConnected) drawTraceLayers(false); }, 1800); } };
 
     const pos = (e) => { const r = canvas.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; };
     canvas.addEventListener('pointerdown', e => {
@@ -6892,16 +6991,20 @@
       const p = drawing[0];
       ctx.lineWidth = brushW; ctx.strokeStyle = '#0284C7';
       ctx.beginPath(); ctx.moveTo(p[0] * cw, p[1] * ch); ctx.lineTo(p[0] * cw + 0.5, p[1] * ch + 0.5); ctx.stroke();
+      lastFocusAt = performance.now();
     });
     canvas.addEventListener('pointermove', e => {
       if (!drawing) return; e.preventDefault();
       const p = pos(e); drawing.push(p); const prev = drawing[drawing.length - 2];
       ctx.lineWidth = brushW; ctx.strokeStyle = '#0284C7';
       ctx.beginPath(); ctx.moveTo(prev[0] * cw, prev[1] * ch); ctx.lineTo(p[0] * cw, p[1] * ch); ctx.stroke();
+      // v3.6.2: 획을 따라 그리는 중에도 현재 획 하이라이트가 다음 획으로 넘어가도록 (약 140ms 간격)
+      const nowT = performance.now();
+      if (nowT - lastFocusAt > 140) { lastFocusAt = nowT; refreshTraceFocus(false); }
     });
-    const stop = () => { drawing = null; };
+    const stop = () => { if (!drawing) return; drawing = null; refreshTraceFocus(false); };
     canvas.addEventListener('pointerup', stop); canvas.addEventListener('pointercancel', stop);
-    $('#clearPadBtn').addEventListener('click', () => { playSfx('click'); strokes = []; drawing = null; redraw(); });
+    $('#clearPadBtn').addEventListener('click', () => { playSfx('click'); strokes = []; drawing = null; focusCur = 0; drawTraceLayers(false); redraw(); });
     $('#donePadBtn').addEventListener('click', () => {
       if (st.answered) return;
       const fb = $('#feedback');
@@ -6912,7 +7015,7 @@
         if (fb) { fb.classList.add('warn'); fb.textContent = vocative(kidName()) + ', 조금만 더 글자를 따라 써 볼까요? 점선 위를 천천히 그려 보세요!'; }
         mascotReact('wrong', vocative(kidName()) + ', 거의 다 왔어! 한 번 더!');
         playSeq(['audio/p_trace_more.mp3']); skillBump('traceFail');
-        if (gctx) { drawTraceGuide(glyphs, gctx, cw, ch, { pulse: true }); setTimeout(() => { if (gctx && !st.answered) drawTraceGuide(glyphs, gctx, cw, ch, {}); }, 1800); }
+        focusCur = computeTraceFocus(); drawTraceLayers(true); setTimeout(() => { if (!st.answered && canvas.isConnected) drawTraceLayers(false); }, 1800);
         const r = canvas.getBoundingClientRect(); fxBurst(r.left + r.width * .5, r.top + r.height * .5, 10, { power: .5 });
         window.__kwLastCoverage = cov;
         return;
@@ -6929,7 +7032,7 @@
       showExplain(q);
     });
     // 테스트/검증용
-    window.__kwTraceDebug = { coverage: traceCoverage, glyphs, size: () => ({ cw, ch, brushW }), layout: () => traceLayout(cw, ch, glyphs), markers: () => traceMarkerInfo(glyphs, cw, ch), canvasRect: () => { const r = canvas.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; } };
+    window.__kwTraceDebug = { coverage: traceCoverage, glyphs, size: () => ({ cw, ch, brushW }), layout: () => traceLayout(cw, ch, glyphs), markers: () => traceMarkerInfo(glyphs, cw, ch), focus: () => ({ current: focusCur, total: focusTotal, shown: window.__kwTraceLastMarkers || [] }), layers: () => { const rr = cv => cv ? (() => { const r = cv.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; })() : null; return { guide: rr(guide), draw: rr(canvas), marker: rr(marker), markerZ: marker ? getComputedStyle(marker).zIndex : null, markerPE: marker ? getComputedStyle(marker).pointerEvents : null }; }, canvasRect: () => { const r = canvas.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; } };
   }
 
   /* ══════════════ v3.4.0: 정답 후 해설 화면 · 음성 · 수동 '다음 문제 ▶' ══════════════ */
@@ -7509,10 +7612,9 @@
       updateFishLandEnd();
     };
     if (window.PointerEvent) canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); tap(e); }, { passive: false });
-    else {
-      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); tap(e.touches && e.touches[0]); }, { passive: false });
-      canvas.addEventListener('mousedown', tap);
-    }
+    // v3.6.2: PointerEvent가 없는/터치만 들어오는 환경도 바로 잡히도록 touchstart 폴백(60ms 중복 방지)
+    canvas.addEventListener('touchstart', (e) => { if (e.cancelable) e.preventDefault(); tap(e.touches && e.touches[0]); }, { passive: false });
+    if (!window.PointerEvent) canvas.addEventListener('mousedown', tap);
     $('#lcKo').addEventListener('click', () => { if (lastFish) playSeq(['audio/ko_fish_' + lastFish.id + '.mp3']); });
     $('#lcEn').addEventListener('click', () => { if (lastFish) playSeq(['audio/en_fish_' + lastFish.id + '.mp3']); });
     $('#lcDex').addEventListener('click', () => { playSfx('click'); currentGame = null; go('dex'); });
@@ -7589,6 +7691,9 @@
     let shadows = [], particles = [], rings = [], bubbles = [], ambient = [];
     let rodTip = { x: 0, y: 34 }, rodTarget = { x: 0, y: 34 }, rodBend = .12;
     let pointerDown = null, landCatchTimer = null, reelAngle = 0;
+    /* v3.6.2: 릴 터치 보강 상태 — 홀드 자동 감기 · 드래그 이동 탭 · 중복 터치 방지 */
+    let reelHold = null, lastMoveTapAt = 0, lastHandleDownAt = 0, lastCanvasDownAt = 0, handlePressed = false, hX = 0, hY = 0, hAccum = 0;
+    const MOVE_STEP = 20, HOLD_MS = 180, DUP_MS = 50;
     const AMBIENT_POOL = D.FISH.filter(f => f.rarity !== 'legendary');
 
     function makeAmbient(){
@@ -7617,7 +7722,7 @@
       biteBar.classList.toggle('show', s === 'BITE');
       reelBox.classList.toggle('show', s === 'REEL');
       reelHandle.classList.toggle('show', s === 'REEL');
-      if (s !== 'REEL') reelHandle.classList.remove('surge');
+      if (s !== 'REEL') { reelHandle.classList.remove('surge'); reelHold = null; }
       const labels = { IDLE:'① 찌 던지기', CHARGE:'① 파워 게이지! 한 번 더 톡!', CAST:'② 찌가 물속으로…', WAIT:'② 물고기 기다리기', BITE:'② 입질 왔다!', REEL:'③ 릴 당기기', LAND:'④ 대어 낚아 올리기!', MISS:'② 아깝다, 놓쳤어요', DONE:'🎉 낚시 성공!' };
       stageBadge.textContent = labels[s] || '🎣';
     }
@@ -7625,6 +7730,7 @@
     function resetToIdle(){
       stage = 'IDLE'; sp = null; reeling = null; landAnim = null; shadows = []; particles = []; rings = []; castCurve = null; power = 0; nibbleCount = 0;
       powerBox.classList.remove('show'); reelHandle.classList.remove('show', 'surge'); reelBox.classList.remove('show'); biteBanner.classList.remove('show'); biteBar.classList.remove('show');
+      pointerDown = null; reelHold = null; handlePressed = false;
       bob.x = W * .5; bob.y = 30; bob.tx = W * .5; bob.ty = 30; bob.dip = 0; bob.dipPulse = 0;
       rodTip.x = W * .5; rodTip.y = 34;
       setStage('IDLE');
@@ -7708,7 +7814,7 @@
       tip.textContent = '릴 핸들을 빙글빙글! 물고기가 수면 위로 올라와요!';
     }
     function landFish(){
-      reeling = null;
+      reeling = null; reelHold = null;
       landAnim = { t0: performance.now(), dur: 950, fromX: bob.x, fromY: bob.y, done: false };
       setStage('LAND');
       reelHandle.classList.remove('show', 'surge'); reelBox.classList.remove('show');
@@ -7763,26 +7869,110 @@
     }
 
     btn.addEventListener('click', (e) => { e.stopPropagation(); playSfx('click', .5); catchTap(); });
-    reelHandle.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); reelTap(); });
-    const onCanvasDown = (e) => { if (e && e.cancelable) e.preventDefault(); const pt = (e.touches && e.touches[0]) || e; pointerDown = { x: pt.clientX, y: pt.clientY, t: performance.now() }; };
+
+    /* ════════ v3.6.2: 릴 터치 인식 보강 — ① 톡톡 탭 ② 드래그(빙글빙글) ③ 꾹 누르기(홀드) 모두 릴이 감긴다 ════════ */
+    const nowMs = () => performance.now();
+    function startHold(kind){ if (!reelHold) reelHold = { kind, last: nowMs() }; else { reelHold.kind = kind; reelHold.last = nowMs(); } }
+    function stopHold(kind){ if (reelHold && (!kind || reelHold.kind === kind)) reelHold = null; }
+    function dragReel(accum){            // 누적 이동 거리가 MOVE_STEP를 넘으면 reelTap() (드래그로 빙글빙글)
+      if (accum < MOVE_STEP) return false;
+      const now = nowMs();
+      if (now - lastMoveTapAt < 24) return false;
+      lastMoveTapAt = now; reelTap(); return true;
+    }
+    // ── 릴 핸들: pointerdown + touchstart 폴백 + click 폴백(50ms 중복 방지) + 드래그 + 홀드 ──
+    const onHandleDown = (e) => {
+      if (e && e.cancelable) e.preventDefault();
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (e && e.pointerId != null && reelHandle.setPointerCapture) { try { reelHandle.setPointerCapture(e.pointerId); } catch(_){} }
+      const now = nowMs();
+      if (now - lastHandleDownAt < DUP_MS) return;         // 같은 손가락에서 pointerdown + touchstart가 겹쳐 들어올 때 한 번만
+      lastHandleDownAt = now;
+      const pt = (e && e.touches && e.touches[0]) || e || {};
+      hX = pt.clientX || 0; hY = pt.clientY || 0; hAccum = 0; handlePressed = true;
+      if (stage === 'REEL') { reelTap(); startHold('handle'); }
+    };
+    const onHandleMove = (e) => {
+      if (!handlePressed) return;
+      if (e && e.type === 'touchmove' && e.cancelable) e.preventDefault();
+      const pt = (e && e.touches && e.touches[0]) || e || {};
+      const x = pt.clientX || 0, y = pt.clientY || 0;
+      const d = Math.hypot(x - hX, y - hY);
+      if (d <= 0) return;
+      hX = x; hY = y; hAccum += d;
+      if (dragReel(hAccum)) hAccum = 0;
+    };
+    const onHandleUp = (e) => {
+      if (e && e.type === 'touchend' && e.cancelable) e.preventDefault();
+      handlePressed = false; hAccum = 0; stopHold('handle');
+    };
+    reelHandle.addEventListener('pointerdown', onHandleDown);
+    reelHandle.addEventListener('pointermove', onHandleMove);
+    reelHandle.addEventListener('pointerup', onHandleUp);
+    reelHandle.addEventListener('pointercancel', onHandleUp);
+    reelHandle.addEventListener('lostpointercapture', onHandleUp);
+    reelHandle.addEventListener('touchstart', onHandleDown, { passive: false });
+    reelHandle.addEventListener('touchmove', onHandleMove, { passive: false });
+    reelHandle.addEventListener('touchend', onHandleUp, { passive: false });
+    reelHandle.addEventListener('touchcancel', onHandleUp);
+    reelHandle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const now = nowMs();
+      // 터치/포인터로 이미 처리한 직후에 따라오는 합성 click은 무시하고, 포인터 이벤트가 없을 때의 폴백으로만 쓴다
+      if (now - lastHandleDownAt < 600) return;
+      lastHandleDownAt = now; reelTap();
+    });
+
+    // ── 바다 캔버스: 누르는 즉시 반응 + 드래그로도 감기 + pointercancel에도 터치가 씹히지 않게 ──
+    const onCanvasDown = (e) => {
+      if (e && e.cancelable) e.preventDefault();
+      const now = nowMs();
+      if (now - lastCanvasDownAt < DUP_MS) return;         // pointerdown + touchstart 중복 방지
+      lastCanvasDownAt = now;
+      const pt = (e.touches && e.touches[0]) || e || {};
+      const x = pt.clientX || 0, y = pt.clientY || 0;
+      pointerDown = { x, y, lastX: x, lastY: y, t: now, moved: 0, handled: false };
+      // v3.6.2: 손을 대는 순간 바로 catchTap() — 손가락이 살짝 흔들려 pointercancel이 나도 터치가 씹히지 않는다
+      if (stage === 'IDLE' || stage === 'CHARGE' || stage === 'BITE' || stage === 'REEL') { pointerDown.handled = true; catchTap(); }
+      if (stage === 'REEL' && pointerDown) startHold('sea');
+    };
+    const onCanvasMove = (e) => {
+      if (!pointerDown) return;
+      if (e && e.type === 'touchmove' && e.cancelable) e.preventDefault();
+      const pt = (e.touches && e.touches[0]) || e || {};
+      const x = pt.clientX || 0, y = pt.clientY || 0;
+      const d = Math.hypot(x - pointerDown.lastX, y - pointerDown.lastY);
+      if (d <= 0) return;
+      pointerDown.lastX = x; pointerDown.lastY = y; pointerDown.moved += d;
+      if (stage === 'REEL' && dragReel(pointerDown.moved)) pointerDown.moved = 0;
+    };
     const onCanvasUp = (e) => {
       if (!pointerDown) return;
-      const pt = (e.changedTouches && e.changedTouches[0]) || e;
+      const pt = (e.changedTouches && e.changedTouches[0]) || e || {};
       const dx = (pt.clientX || 0) - pointerDown.x, dy = (pt.clientY || 0) - pointerDown.y;
       const wasSwipeUp = dy < -30 && Math.abs(dy) > Math.abs(dx);
+      const handled = pointerDown.handled;
       pointerDown = null;
+      stopHold('sea');
+      if (handled) return;                                 // pointerdown에서 이미 반응했으니 같은 터치로 두 번 동작하지 않게
       if (stage === 'IDLE' && wasSwipeUp) { startCharge(); return; }
       catchTap();
     };
+    const onCanvasCancel = () => { pointerDown = null; stopHold('sea'); };
     if (window.PointerEvent) {
       canvas.addEventListener('pointerdown', onCanvasDown);
+      canvas.addEventListener('pointermove', onCanvasMove);
       canvas.addEventListener('pointerup', onCanvasUp);
-      canvas.addEventListener('pointercancel', () => { pointerDown = null; });
-    } else {
-      canvas.addEventListener('touchstart', onCanvasDown, { passive: false });
-      canvas.addEventListener('touchend', (e) => { if (e.cancelable) e.preventDefault(); onCanvasUp(e); }, { passive: false });
-      canvas.addEventListener('touchcancel', () => { pointerDown = null; });
+      canvas.addEventListener('pointercancel', onCanvasCancel);
+    }
+    // touch 폴백은 PointerEvent 유무와 무관하게 등록(50ms 중복 방지로 pointer 이벤트와 겹쳐도 한 번만 반응)
+    canvas.addEventListener('touchstart', onCanvasDown, { passive: false });
+    canvas.addEventListener('touchmove', onCanvasMove, { passive: false });
+    canvas.addEventListener('touchend', (e) => { if (e.cancelable) e.preventDefault(); onCanvasUp(e); }, { passive: false });
+    canvas.addEventListener('touchcancel', onCanvasCancel);
+    if (!window.PointerEvent) {
       canvas.addEventListener('mousedown', onCanvasDown);
+      canvas.addEventListener('mousemove', onCanvasMove);
       canvas.addEventListener('mouseup', onCanvasUp);
     }
 
@@ -7839,6 +8029,8 @@
         if (el > biteDur) beginMiss();
       } else if (stage === 'REEL' && reeling) {
         const el = now - reeling.t0;
+        // v3.6.2: 꾹 누르고 있는 동안(홀드) 일정 간격으로 자동 reelTap()
+        if (reelHold && now - reelHold.last >= HOLD_MS) { reelHold.last = now; reelTap(); }
         if (now > reeling.nextSurge && !reeling.surge) { reeling.surge = true; reeling.surgeEnd = now + rand2(460, 600); reeling.nextSurge = reeling.surgeEnd + rand2(650, 1150); }
         if (reeling.surge && now > reeling.surgeEnd) reeling.surge = false;
         if (reeling.surge !== reeling._surgeUi) { reeling._surgeUi = reeling.surge; reelHandle.classList.toggle('surge', reeling.surge); }
@@ -8031,9 +8223,11 @@
     raf = requestAnimationFrame(loop);
     window.__kwFishStage = () => stage;
     window.__kwFishPower = () => power;
+    window.__kwFishReel = () => (reeling ? { progress: reeling.progress, taps: reeling.taps, ready: reeling.ready, surge: reeling.surge, hold: !!reelHold } : null);
 
     fishCleanup = () => {
       running = false; cancelAnimationFrame(raf); ro.disconnect(); stopVoice(); landCard.classList.remove('show');
+      pointerDown = null; reelHold = null; handlePressed = false;
       if (landCatchTimer) { clearTimeout(landCatchTimer); landCatchTimer = null; }
       clearInterval(stageWatchdog);
       try { powerBox.classList.remove('show'); reelHandle.classList.remove('show', 'surge'); reelHandle.classList.remove('show'); } catch(e){}
