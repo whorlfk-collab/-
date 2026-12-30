@@ -1,4 +1,4 @@
-package com.uagong.kidsfirst;
+package com.mallang.learn;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;

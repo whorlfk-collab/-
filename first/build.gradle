@@ -3,15 +3,15 @@ plugins {
 }
 
 android {
-    namespace 'com.uagong.kidsfirst'
+    namespace 'com.mallang.learn'
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.uagong.kidsfirst"
+        applicationId "com.mallang.learn"
         minSdk 24
         targetSdk 35
-        versionCode 18
-        versionName "3.6.2"
+        versionCode 19
+        versionName "4.0.0"
     }
 
     buildTypes {

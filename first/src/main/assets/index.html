@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-<title>우리아이 공부방</title>
+<title>말랑배움</title>
+<meta name="description" content="말랑배움 — 하루 3분, 90일 놀이 학습. 아이 이름과 생년월로 맞춰지는 우리 아이 첫 학습 앱" />
+<meta name="theme-color" content="#7DDCE9" />
+<link rel="icon" type="image/png" href="assets/img/icon_mallang.png" />
+<link rel="apple-touch-icon" href="assets/img/icon_mallang.png" />
 <style>
   :root{
     --bg:#E8F6FF; --bg2:#D3EEFF; --panel:#FFFFFF; --soft:#F3FAFF; --ink:#17324A; --muted:#5F7B93;
@@ -40,6 +44,8 @@
   .brand{ display:flex; align-items:center; gap:.45rem; min-width:0; flex:0 0 auto; }
   .brand-img{ height: clamp(32px, 6.4cqh, 44px); width:auto; display:block; filter: drop-shadow(0 2px 2px rgba(0,0,0,.12)); }
   .brand-name{ font-family:'Jua',sans-serif; font-size: clamp(1.05rem, 2.9cqh, 1.5rem); line-height:1.05; white-space:nowrap; }
+  .brand-logo{ border-radius: .68rem; box-shadow: 0 2px 5px rgba(14,116,144,.22); }
+  .ob-hero .ob-logo{ width: clamp(64px, 16cqh, 104px); height:auto; border-radius: 1.4rem; display:inline-block; box-shadow: 0 6px 14px rgba(14,116,144,.22); }
   .brand-sub{ font-size: .72rem; color: var(--muted); white-space:nowrap; }
   .tabs{ flex:1 1 max-content; min-width:0; display:flex; justify-content:center; flex-wrap:wrap; gap:.22rem; overflow:visible; }
   .tab-btn{
@@ -456,6 +462,56 @@
   .wk span{ font-size:.55rem; color: var(--muted); }
   @media (max-width: 860px){ .parent-grid{ grid-template-columns: repeat(4, minmax(0,1fr)); } }
 
+  /* ───────────── v4.0.0: 90일 성장 리포트 · 매일 1줄 부모 회고 ───────────── */
+  .parent-card.gr-card{ grid-column: 1 / -1; background: linear-gradient(180deg, #F2FCFF, var(--soft)); border-color:#A9E3F3; }
+  .gr-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+  .gr-sub{ margin:1px 0 0; font-size:.68rem; color:var(--muted); }
+  .gr-now{ display:flex; align-items:baseline; gap:.25rem; background:var(--panel); border:2px solid var(--line); border-radius:999px; padding:.1rem .65rem; font-family:'Jua',sans-serif; color:var(--blueD); white-space:nowrap; }
+  .gr-now span{ font-size:.66rem; color:var(--muted); }
+  .gr-now b{ font-size: clamp(.95rem, 2.6cqh, 1.25rem); }
+  .gr-now small{ font-size:.68rem; color:var(--muted); }
+  .gr-phases{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:.4rem; }
+  .gr-phase{ --phc:#0EA5E9; background:var(--panel); border:2.5px solid var(--line); border-radius:1rem; padding: clamp(4px,.8cqh,8px) clamp(6px,.8cqw,10px); display:flex; flex-direction:column; gap:.22rem; min-width:0; }
+  .gr-phase.current{ border-color: var(--phc); }
+  .gr-phase.complete{ background: linear-gradient(180deg,#ECFDF5,#F7FEFB); }
+  @media (prefers-color-scheme: dark){ .gr-phase.complete{ background: linear-gradient(180deg,#14382E,#12303C); } }
+  .gr-phase-top{ display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; }
+  .gr-phase-num{ font-family:'Jua',sans-serif; font-size:.72rem; color:#fff; background:var(--phc); border-radius:999px; padding:.02rem .45rem; line-height:1.35; }
+  .gr-phase-range{ font-size:.6rem; color:var(--muted); font-weight:700; white-space:nowrap; }
+  .gr-phase-flag{ font-family:'Jua',sans-serif; font-size:.62rem; color:var(--greenD); margin-left:auto; white-space:nowrap; }
+  .gr-phase-flag.cur{ color:var(--amberD); }
+  .gr-phase-flag.soft{ color:var(--muted); }
+  .gr-phase-name{ font-family:'Jua',sans-serif; font-size: clamp(.86rem, 2.3cqh, 1.05rem); color:var(--ink); }
+  .gr-phase-bar{ height:.55rem; background:var(--line); border-radius:999px; overflow:hidden; }
+  .gr-phase-bar > i{ display:block; height:100%; background:linear-gradient(90deg, var(--phc), #7DD3FC); border-radius:999px; transition:width .3s; }
+  .gr-phase-meta{ font-size:.62rem; color:var(--muted); }
+  .gr-timeline{ display:flex; flex-direction:column; gap:.1rem; padding-top:.15rem; }
+  .gr-tl-bar{ position:relative; height:.85rem; border-radius:999px; background:linear-gradient(90deg, #D8F3FF 0 33.3%, #D8F3FF 33.3% 66.6%, #E4E0FF 66.6% 100%); border:2px solid var(--line); }
+  .gr-tl-bar > i{ position:absolute; top:0; bottom:0; left:0; border-radius:999px; background:linear-gradient(90deg,#34D399,#0EA5E9); opacity:.85; }
+  .gr-tl-mark{ position:absolute; top:50%; transform:translate(-50%,-50%); background:var(--panel); border:2px solid var(--amber); color:var(--amberD); font-family:'Jua',sans-serif; font-size:.64rem; border-radius:999px; padding:0 .35rem; white-space:nowrap; box-shadow:0 2px 6px rgba(0,0,0,.08); line-height:1.3; }
+  .gr-tl-ticks{ display:flex; justify-content:space-between; font-size:.58rem; color:var(--muted); padding:0 .1rem; }
+  .gr-metrics{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:.35rem; }
+  .gr-metric{ background:var(--panel); border:2px solid var(--line); border-radius:.9rem; padding:.2rem .3rem; text-align:center; min-width:0; }
+  .gr-metric b{ display:block; font-family:'Jua',sans-serif; font-size: clamp(.95rem, 2.6cqh, 1.3rem); color:var(--blueD); line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .gr-metric b.sm{ font-size: clamp(.78rem, 2.05cqh, 1rem); padding-top:.14rem; }
+  .gr-metric span{ display:block; font-size:.62rem; color:var(--muted); line-height:1.15; }
+  .gr-memo{ background:var(--panel); border:2px dashed #A9E3F3; border-radius:1rem; padding: clamp(4px,.8cqh,8px) clamp(6px,.9cqw,12px); display:flex; flex-direction:column; gap:.3rem; }
+  .gr-memo-head{ display:flex; align-items:baseline; gap:.4rem; flex-wrap:wrap; }
+  .gr-memo-head h3{ font-size: clamp(.82rem, 2.15cqh, 1rem); }
+  .gr-memo-head span{ font-size:.62rem; color:var(--muted); }
+  .gr-memo-form{ display:flex; gap:.3rem; align-items:stretch; }
+  .gr-memo-input{ flex:1 1 auto; min-width:0; height:38px; border-radius:.8rem; border:2.5px solid var(--line); background:var(--soft); color:var(--ink); font-family:'Pretendard','Apple SD Gothic Neo',sans-serif; font-weight:600; font-size: clamp(.78rem, 2.05cqh, .95rem); padding:0 .65rem; outline:none; user-select:text; -webkit-user-select:text; }
+  .gr-memo-input:focus{ border-color:var(--blue); background:#fff; }
+  .gr-memo-input::placeholder{ color:#8AA6BC; font-weight:500; }
+  .gr-memo-list{ display:flex; flex-direction:column; gap:.2rem; max-height: 108px; overflow-y:auto; scrollbar-width:thin; }
+  .gr-memo-empty{ font-size:.7rem; color:var(--muted); padding:.15rem 0; }
+  .gr-memo-item{ display:flex; align-items:flex-start; gap:.4rem; font-size: clamp(.76rem, 2cqh, .9rem); background:var(--soft); border:2px solid var(--line); border-radius:.75rem; padding:.14rem .5rem; }
+  .gr-memo-item.today{ border-color:#FBBF24; background:#FFFBEB; }
+  @media (prefers-color-scheme: dark){ .gr-memo-item.today{ background:#3A3011; } .gr-memo-input:focus{ background:#1E3A53; } }
+  .gr-memo-date{ flex:0 0 auto; font-family:'Jua',sans-serif; font-size:.72em; color:#fff; background:var(--blue); border-radius:999px; padding:.02rem .4rem; line-height:1.5; margin-top:.08rem; }
+  .gr-memo-item.today .gr-memo-date{ background:var(--amber); }
+  .gr-memo-text{ flex:1 1 auto; min-width:0; word-break:keep-all; overflow-wrap:anywhere; color:var(--ink); }
+
   /* ───────────── overlays / fx ───────────── */
   canvas#fx{ position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:900; }
   .cheer-pop{ position:fixed; z-index:950; pointer-events:none; display:flex; align-items:center; gap:.5rem; transform: translate(-50%,-50%); animation: cheerUp 1.05s forwards; }
@@ -633,6 +689,12 @@
   html.orient-portrait .parent-card h3{ font-size:1rem;}
   html.orient-portrait .mini-chip{ height:36px; font-size:.82rem; padding:0 11px;}
   html.orient-portrait .week{ height:48px;}
+  html.orient-portrait .gr-phases{ grid-template-columns: minmax(0,1fr);}
+  html.orient-portrait .gr-metrics{ grid-template-columns: repeat(3, minmax(0,1fr));}
+  html.orient-portrait .gr-memo-list{ max-height: 160px;}
+  html.orient-portrait .gr-memo-form{ flex-wrap:wrap;}
+  html.orient-portrait .gr-memo-input{ flex:1 1 100%; height:42px;}
+  html.orient-portrait .gr-memo-form .mini-chip{ flex:1 1 100%; justify-content:center;}
   html.orient-portrait .overlay{ padding:14px;}
   html.orient-portrait .overlay-card{ width:100%; max-width:100%; padding:14px 16px;}
   html.orient-portrait .overlay-row{ flex-wrap:wrap;}
@@ -890,7 +952,7 @@
   .onboard-view{ height:100%; min-height:0; display:flex; align-items:center; justify-content:center; overflow-y:auto; }
   .ob-card{ width:min(96%,760px); max-height:100%; overflow-y:auto; background:var(--panel); border:3px solid var(--line); border-radius:1.8rem; box-shadow:var(--shadow); padding: clamp(10px,2.2cqh,24px) clamp(12px,2.4cqw,28px); display:flex; flex-direction:column; gap: clamp(6px,1.3cqh,14px); text-align:left; }
   .ob-hero{ text-align:center; font-size: clamp(1.8rem, 6.4cqh, 3.2rem); line-height:1; }
-  .ob-title{ font-family:'Jua',sans-serif; font-size: clamp(1.15rem, 3.6cqh, 1.85rem); margin:0; text-align:center; }
+  .ob-title{ font-family:'Jua',sans-serif; font-size: clamp(1.15rem, 3.6cqh, 1.85rem); margin:0; text-align:center; word-break:keep-all; overflow-wrap:normal; }
   .ob-sub{ margin:0; text-align:center; color:var(--muted); font-size: clamp(.76rem, 2.05cqh, .98rem); }
   .ob-kids{ display:flex; flex-direction:column; gap: clamp(6px,1.1cqh,12px); }
   .ob-kid{ border:2.5px solid var(--line); background:var(--soft); border-radius:1.1rem; padding: clamp(7px,1.3cqh,14px) clamp(8px,1.4cqw,16px); display:flex; flex-direction:column; gap: clamp(5px,.9cqh,10px); }
@@ -1927,10 +1989,10 @@
 <div class="app">
   <header class="topbar">
     <div class="brand">
-      <img class="brand-img" src="assets/img/mascot_dino.webp" alt="" />
+      <img class="brand-img brand-logo" src="assets/img/icon_mallang.png" alt="말랑배움 로고" />
       <div>
-        <div class="brand-name">🎓 우리아이 공부방</div>
-        <div class="brand-sub" id="brandSub">Day 1 · 오늘의 모험</div>
+        <div class="brand-name">말랑배움</div>
+        <div class="brand-sub" id="brandSub">하루 3분, 90일 놀이 학습</div>
       </div>
     </div>
     <nav class="tabs" id="mainTabs">
@@ -9607,9 +9669,9 @@
     const kids = obState.kids;
     const bandBtns = (i, sel) => OB_BANDS.map(b => `<button type="button" class="ob-band ${sel === b.key ? 'on' : ''}" data-i="${i}" data-band="${b.key}">${b.emoji} ${b.name}<small>${b.ages}</small></button>`).join('');
     main.innerHTML = `<div class="view onboard-view"><div class="ob-card">
-      <div class="ob-hero">🎓</div>
-      <h2 class="ob-title">우리아이 공부방에 오신 걸 환영해요!</h2>
-      <p class="ob-sub">아이 이름과 나이대를 알려 주시면 딱 맞는 학습을 준비할게요.</p>
+      <div class="ob-hero"><img class="ob-logo" src="assets/img/icon_mallang.png" alt="말랑배움 로고" /></div>
+      <h2 class="ob-title">말랑배움에 오신 걸 환영해요!</h2>
+      <p class="ob-sub">하루 3분, 90일 놀이 학습<br>아이 이름과 나이대를 알려 주시면 딱 맞는 학습을 준비할게요.</p>
       <div class="ob-kids" id="obKids">
         ${kids.map((k, i) => `<div class="ob-kid" data-i="${i}">
           <div class="ob-kid-head"><span>${i === 0 ? '👶 첫 번째 아이' : '👶 아이 ' + (i + 1)}</span>${kids.length > 1 ? `<button type="button" class="ob-remove" data-remove="${i}" title="삭제">✕</button>` : ''}</div>
@@ -9766,6 +9828,105 @@
   }
 
 
+  /* ══════════════ v4.0.0: 말랑배움 90일 성장 리포트 · 매일 1줄 부모 회고 ══════════════ */
+  const GROWTH_PHASES = [
+    { key:'p1', from:1,  to:30, num:'PHASE 1', range:'DAY 1~30',  name:'기반 설계',  icon:'🌱', color:'#10B981' },
+    { key:'p2', from:31, to:60, num:'PHASE 2', range:'DAY 31~60', name:'유입·확장', icon:'🏡', color:'#0EA5E9' },
+    { key:'p3', from:61, to:90, num:'PHASE 3', range:'DAY 61~90', name:'숙달·전환', icon:'🚀', color:'#8B5CF6' }
+  ];
+  const MEMO_KEY = 'k1_parent_memo';
+  function growthMetrics(profile){
+    const st = rawGetJSON(pkey('k1_stats', profile), {});
+    const sk = rawGetJSON(pkey('k1_skill', profile), {});
+    const done = rawGetJSON(pkey('k1_done_days', profile), {});
+    const dex = rawGetJSON(pkey('k1_fishdex', profile), {});
+    const pet = rawGetJSON(pkey('k1_pet', profile), { level:1 });
+    const solvedRaw = rawGet(pkey('k1_solved_total', profile), 0);
+    const solvedTotal = Number(solvedRaw) || 0;
+    /* 누적 학습일: 활동이 기록된 날짜(일별 통계 날짜 + 완료한 Day의 날짜) */
+    const dateSet = new Set();
+    Object.keys(st || {}).forEach(k => { const s = st[k] || {}; if ((s.solved || 0) > 0 || (s.spoke || 0) > 0 || (s.fish || 0) > 0 || (s.subject || 0) > 0) dateSet.add(k); });
+    Object.keys(done || {}).forEach(d => { const r = done[d]; if (r && r.date) dateSet.add(r.date); });
+    const studyDays = dateSet.size;
+    let doneDays = 0; Object.keys(done || {}).forEach(d => { if (done[d]) doneDays += 1; });
+    const subjKeys = ['hangul','english','number','puzzle','quiz'];
+    let ok = 0, wrong = 0;
+    subjKeys.forEach(k => { ok += Number(sk[k + '_ok'] || 0); wrong += Number(sk[k + '_wrong'] || 0); });
+    const acc = (ok + wrong) > 0 ? Math.round(ok / (ok + wrong) * 100) : null;
+    const traceOk = Number(sk.traceOk || 0), traceFail = Number(sk.traceFail || 0);
+    const dexCount = D.FISH.filter(f => Number((dex || {})[f.id] || 0) > 0).length;
+    const petLv = Number((pet && pet.level) || 1);
+    const petStage = petStageFor(petLv);
+    const petSpecies = petSpeciesOf(pet && pet.species);
+    return { studyDays, doneDays, solvedTotal, traceOk, traceFail, acc, ok, wrong, dexCount, dexTotal: D.FISH.length, petLv, petStage, petSpecies };
+  }
+  function growthPhaseDone(profile, from, to){
+    const done = rawGetJSON(pkey('k1_done_days', profile), {});
+    let n = 0; for (let d = from; d <= to; d++) { if (done[d]) n += 1; }
+    return n;
+  }
+  function growthMemoLoad(profile){ const m = rawGetJSON(pkey(MEMO_KEY, profile), {}); return (m && typeof m === 'object') ? m : {}; }
+  function growthMemoListHtml(profile){
+    const memo = growthMemoLoad(profile);
+    const keys = Object.keys(memo).filter(k => String(memo[k] || '').trim()).sort().reverse();
+    if (!keys.length) return '<div class="gr-memo-empty">아직 회고 메모가 없어요. 오늘 아이가 잘한 점을 한 줄로 남겨 보세요 🌱</div>';
+    return keys.slice(0, 30).map(k => {
+      const parts = k.split('-'); const isToday = k === dateKey();
+      const label = isToday ? '오늘' : (Number(parts[1]) + '/' + Number(parts[2]));
+      return `<div class="gr-memo-item ${isToday ? 'today' : ''}" data-mk="${esc(k)}"><span class="gr-memo-date">${label}</span><span class="gr-memo-text">${esc(memo[k])}</span></div>`;
+    }).join('');
+  }
+  function growthReportHtml(profile){
+    const m = growthMetrics(profile);
+    const dayNow = state.day;
+    const totalDays = MAX_DAY;
+    const pctNow = Math.max(2, Math.min(100, Math.round(dayNow / totalDays * 100)));
+    const phasesHtml = GROWTH_PHASES.map(ph => {
+      const phaseLen = ph.to - ph.from + 1;
+      const doneN = growthPhaseDone(profile, ph.from, ph.to);
+      const donePct = Math.round(doneN / phaseLen * 100);
+      const isCur = dayNow >= ph.from && dayNow <= ph.to;
+      const isPast = dayNow > ph.to;
+      const isComplete = doneN >= phaseLen;
+      const flag = isComplete ? '<span class="gr-phase-flag">✓ 완주</span>' : (isCur ? '<span class="gr-phase-flag cur">📍 지금 여기</span>' : (isPast ? '<span class="gr-phase-flag soft">지나온 길</span>' : ''));
+      return `<div class="gr-phase ${isCur ? 'current' : ''} ${isComplete ? 'complete' : ''}" data-phase="${ph.key}" style="--phc:${ph.color}">
+        <div class="gr-phase-top"><span class="gr-phase-num">${ph.num}</span><span class="gr-phase-range">${ph.range}</span>${flag}</div>
+        <div class="gr-phase-name">${ph.icon} ${ph.name}</div>
+        <div class="gr-phase-bar"><i style="width:${donePct}%"></i></div>
+        <div class="gr-phase-meta">완료 ${doneN}일 / ${phaseLen}일</div>
+      </div>`;
+    }).join('');
+    const memoToday = String((growthMemoLoad(profile) || {})[dateKey()] || '');
+    const accTxt = m.acc === null ? '—' : (m.acc + '%');
+    return `<div class="parent-card gr-card" id="growthReport">
+      <div class="gr-head">
+        <div><h3>📊 90일 성장 리포트</h3><p class="gr-sub">말랑배움 90일 여정 · ${esc(profile && profile.name ? profile.name : '아이')}의 지금 위치</p></div>
+        <div class="gr-now"><span>현재</span><b>Day ${dayNow}</b><small>/ ${totalDays}</small></div>
+      </div>
+      <div class="gr-phases">${phasesHtml}</div>
+      <div class="gr-timeline" aria-label="현재 Day 위치">
+        <div class="gr-tl-bar"><i style="width:${pctNow}%"></i><span class="gr-tl-mark" style="left:${pctNow}%">🦕 Day ${dayNow}</span></div>
+        <div class="gr-tl-ticks"><span>Day 1</span><span>Day 30</span><span>Day 60</span><span>Day ${totalDays}</span></div>
+      </div>
+      <div class="gr-metrics">
+        <div class="gr-metric" data-gm="studyDays"><b>${m.studyDays}일</b><span>누적 학습일</span></div>
+        <div class="gr-metric" data-gm="solvedTotal"><b>${m.solvedTotal}문제</b><span>누적 풀이 문항</span></div>
+        <div class="gr-metric" data-gm="traceOk"><b>${m.traceOk}회</b><span>누적 따라쓰기</span></div>
+        <div class="gr-metric" data-gm="acc"><b>${accTxt}</b><span>평균 정답률</span></div>
+        <div class="gr-metric" data-gm="dex"><b>${m.dexCount}/${m.dexTotal}종</b><span>도감 수집</span></div>
+        <div class="gr-metric" data-gm="pet"><b class="sm">${m.petStage.emoji} ${esc(m.petStage.name)}</b><span>공룡 성장 · Lv.${m.petLv}</span></div>
+      </div>
+      <div class="gr-memo">
+        <div class="gr-memo-head"><h3>📝 매일 1줄 부모 회고</h3><span>오늘 아이가 잘한 점 · 어려워한 점을 한 줄로 남겨요</span></div>
+        <div class="gr-memo-form">
+          <input id="grMemoInput" class="gr-memo-input" type="text" maxlength="120" autocomplete="off" placeholder="예: 빵 따라쓰기를 끝까지 해냈어요! / 숫자 세기는 조금 어려워했어요" value="${esc(memoToday)}" />
+          <button class="mini-chip on" id="grMemoSave" type="button">오늘 메모 저장</button>
+        </div>
+        <div class="gr-memo-list" id="grMemoList">${growthMemoListHtml(profile)}</div>
+      </div>
+    </div>`;
+  }
+
   /* ══════════════ PARENT MASTER MODE ══════════════ */
   function switchToParentProfile(id){
     playSfx('click');
@@ -9814,7 +9975,7 @@
         <div class="parent-topline">
           <div>
             <h2 class="disp" style="margin:0;font-size:clamp(1.05rem,3cqh,1.5rem)">👨‍👩‍👧‍👦 부모 마스터 모드</h2>
-            <p style="margin:1px 0 0;font-size:.76rem;color:var(--muted)">현재 편집: <b>${activeSummary.avatar} ${esc(activeSummary.name)}</b> · ${activeSummary.birth}생 · ${activeSummary.months}개월 · ${activeSummary.tier.emoji} ${activeSummary.tier.name}${tierOver === 'auto' ? ' (자동)' : ' (부모 설정)'}</p>
+            <p style="margin:1px 0 0;font-size:.76rem;color:var(--muted)">말랑배움 · 하루 3분, 90일 놀이 학습<br>현재 편집: <b>${activeSummary.avatar} ${esc(activeSummary.name)}</b> · ${activeSummary.birth}생 · ${activeSummary.months}개월 · ${activeSummary.tier.emoji} ${activeSummary.tier.name}${tierOver === 'auto' ? ' (자동)' : ' (부모 설정)'}</p>
           </div>
           <div class="chip-row">
             <button class="mini-chip" id="masterAddProfile">＋ 새 프로필 추가</button>
@@ -9832,6 +9993,7 @@
           </button>`).join('')}
         </div>
         <div class="parent-grid">
+          ${growthReportHtml(activeSummary)}
           <div class="parent-card">
             <h3>📊 오늘의 학습 요약</h3>
             <div class="stat-row">
@@ -9961,6 +10123,18 @@
         </div>
       </div>`;
 
+    /* v4.0.0: 매일 1줄 부모 회고 저장 */
+    const memoSave = () => {
+      const inp = $('#grMemoInput'); if (!inp) return;
+      const val = String(inp.value || '').trim().slice(0, 120);
+      const memo = growthMemoLoad(currentProfile);
+      if (!val) { delete memo[dateKey()]; } else { memo[dateKey()] = val; }
+      lsSetJSON(MEMO_KEY, memo);
+      const list = $('#grMemoList'); if (list) list.innerHTML = growthMemoListHtml(currentProfile);
+      toast(val ? '📝 오늘의 부모 회고를 저장했어요.' : '오늘 메모를 비웠어요.');
+    };
+    const memoBtn = $('#grMemoSave'); if (memoBtn) memoBtn.addEventListener('click', () => { playSfx('click'); memoSave(); });
+    const memoInp = $('#grMemoInput'); if (memoInp) memoInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); playSfx('click'); memoSave(); } });
     $('#exitParentBtn').addEventListener('click', () => { parentUnlocked = false; go('home'); });
     $('#masterAddProfile').addEventListener('click', () => { playSfx('click'); openProfileModal(); });
     $('#masterEditProfile').addEventListener('click', () => { playSfx('click'); openProfileModal(activeId); });
@@ -10082,7 +10256,8 @@
     curStageNum, curStageInfo, vocative, kidName, MAX_DAY, isGuardOn, clockSvg, choseongOf, SHAPE_IDS, PHONICS: D.PHONICS, RIDDLE: D.RIDDLE, OPPOSITES: D.OPPOSITES,
     mapPageNow: () => mapPage, guardState: () => currentStudy ? { active: !!currentStudy.guardActive, locked: !!document.querySelector('#answerZone.guard-lock'), wrongCount: currentStudy.wrongCount || 0, answered: !!currentStudy.answered, combo: currentStudy.combo || 0 } : null,
     studyState: () => currentStudy ? { idx: currentStudy.idx, total: currentStudy.total, subj: currentStudy.subj, type: currentStudy.q && currentStudy.q.type, wrongCount: currentStudy.wrongCount || 0, answered: !!currentStudy.answered, hintShown: !!currentStudy.hintShown, guardActive: !!currentStudy.guardActive, combo: currentStudy.combo || 0 } : null,
-    study: () => currentStudy, completeDay, goNextGameOrAgain, goHomeDirect, closeTopModal, grantPetXp }; } catch(e){}
+    study: () => currentStudy, completeDay, goNextGameOrAgain, goHomeDirect, closeTopModal, grantPetXp,
+    growthMetrics: () => growthMetrics(currentProfile), growthPhases: GROWTH_PHASES, growthMemo: () => growthMemoLoad(currentProfile) }; } catch(e){}
   try { window.__kwGameRoomDebug = { pickRandomGameId, gameRoomMode }; } catch(e){}
   initOrientation();
   render();
