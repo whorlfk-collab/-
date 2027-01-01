@@ -94,6 +94,7 @@
 ## 5. 현재 배포 정보 (v4.0.0)
 
 - **미니앱**: `74f13ba5-2a5a-4660-a23a-f947c1fc694a` (제목 `말랑배움`, 아이콘 🐳) — 저장값 유지
-- **APK**: `downloads/mallang-study-v4.0.0.apk` (versionCode 19 / versionName 4.0.0, `com.mallang.learn`) · 호환용 복사본 `downloads/kids-study-room.apk`
-- **GitHub Release**: `whorlfk-collab/-` `v4.0.0`
+- **APK**: `downloads/mallang-study-v4.1.0.apk` (versionCode 20 / versionName 4.1.0, `com.mallang.learn` — v4.0.0 위 덮어쓰기 업데이트) · 호환용 복사본 `downloads/kids-study-room.apk`
+- **GitHub Release**: `whorlfk-collab/-` `v4.1.0` (이전 `v4.0.0`: `downloads/mallang-study-v4.0.0.apk`)
+- **v4.1.0 변경**: 상단 슬림화(속도 토글 부모 모드로 이동·상태 배지 통합·버튼 확대·태블릿 한 줄), 말놀이 단계별 안내(0/2→1/2→2/2), 집중 모드 슬림 바, 완료 후 큰 메뉴 허브
 - **설치 안내**: 패키지명이 `com.uagong.kidsfirst`에서 `com.mallang.learn`으로 바뀌어 **기존 앱과 별도로 새로 설치**해야 합니다(기존 앱 데이터는 새 앱으로 자동 이전되지 않음).

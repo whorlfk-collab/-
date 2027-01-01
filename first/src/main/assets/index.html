@@ -1982,12 +1982,104 @@
   .opt-btn.rhyme-opt .ro-emo{ font-size:1.1em; line-height:1; }
   .answer-zone .compare-row{ margin-top:clamp(14px,3.4cqh,28px); }
   @media (prefers-reduced-motion: reduce){ .mascot-wrap, .view, .mission-card, .day-node, .preview-card, .game-card, .baby-card, .opt-btn, .compare-card, .explain-card, .mascot-wrap .eye-lid, .overlay-mascot{ animation:none !important; } }
+
+  /* ══════════════ v4.1.0: 상단 슬림화 · 집중 바 · 큰 메뉴 허브 · 말놀이 단계 안내 ══════════════ */
+  /* ── (1) 평상시 상단: 버튼 확대 + 상태 배지 통합 · 음성 속도 토글은 부모 모드 안으로 ── */
+  .topbar{ padding-top: 5px; padding-bottom: 5px; column-gap:.45rem; }
+  .topbar .tab-btn{ height: clamp(38px, 7.2cqh, 46px); padding: 0 clamp(5px, .75cqw, 12px); font-size: clamp(.88rem, 2.45cqh, 1.08rem); border-width: 3px; }
+  .topbar .pill{ height: clamp(38px, 7.2cqh, 46px); padding: 0 clamp(7px, .85cqw, 13px); font-size: clamp(.84rem, 2.35cqh, 1.04rem); border-width: 3px; }
+  .topbar .hbadges{ gap: .28rem; }
+  .topbar .nav-group{ gap: .28rem; }
+  .topbar .pill.nav-pill{ background:#EEF6FF; border-color:#93C5FD; color:#075985; }
+  .status-badge{ gap: .32rem; padding: 0 clamp(7px, .9cqw, 14px); cursor: default; }
+  .status-badge .sb-item{ display:inline-flex; align-items:center; gap:.1rem; }
+  .status-badge .sb-item b{ font-family:'Jua',sans-serif; font-weight:400; }
+  .status-badge .sb-item + .sb-item{ padding-left: .32rem; border-left: 2px solid var(--line); }
+  /* 태블릿 가로에서 한 줄 유지: 폭이 좁으면 브랜드 부제·프로필 등급명을 숨겨 여유 확보 */
+  @container stage (max-width: 1399px){ html.orient-landscape .brand-sub{ display:none; } html.orient-landscape .pf-tier{ display:none; } }
+
+  /* ── (2) 집중 모드: 한 줄 슬림 집중 바 (뒤로 · 홈 · 진행도 · 부모) ── */
+  .topbar .focus-bar{ display:none; width:100%; align-items:center; justify-content:space-between; gap:.5rem; }
+  .topbar.focus > .brand, .topbar.focus > .tabs, .topbar.focus > .hbadges{ display:none !important; }
+  .topbar.focus > .focus-bar{ display:flex; }
+  .topbar.focus{ padding-top:6px; padding-bottom:6px; }
+  .focus-bar .fx-left{ display:flex; align-items:center; gap:.5rem; flex:1 1 0; min-width:0; }
+  .focus-bar .fx-logo{ height: clamp(32px, 6.8cqh, 44px); }
+  .focus-bar .fx-title{ font-family:'Jua',sans-serif; font-size: clamp(1rem, 2.9cqh, 1.45rem); color:#0C4A6E; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .focus-bar .fx-progress{ flex:0 0 auto; display:inline-flex; align-items:center; gap:.28rem; font-family:'Jua',sans-serif; font-size: clamp(1.05rem, 3.1cqh, 1.6rem); color:#075985; background:#E0F2FE; border:2.5px solid #7DD3FC; border-radius:999px; padding: 0 clamp(10px, 1.2cqw, 18px); min-height: clamp(42px, 8cqh, 56px); white-space:nowrap; }
+  .focus-bar .fx-progress b{ font-weight:400; }
+  .focus-bar .fx-dots{ display:inline-flex; gap:.22rem; align-items:center; }
+  .focus-bar .fp-dot{ width: clamp(11px, 2.2cqh, 16px); height: clamp(11px, 2.2cqh, 16px); border-radius:50%; border:2.5px solid #0284C7; background:#fff; display:inline-block; }
+  .focus-bar .fp-dot.on{ background:#F59E0B; border-color:#D97706; }
+  .focus-bar .fx-actions{ display:flex; align-items:center; justify-content:flex-end; gap:.45rem; flex:1 1 0; min-width:0; }
+  .focus-bar .fx-btn{ height: clamp(44px, 8.4cqh, 58px); padding: 0 clamp(11px, 1.3cqw, 20px); font-size: clamp(.96rem, 2.7cqh, 1.15rem); border-width:3px; }
+  .focus-bar .fx-parent{ background:#FFF7ED; border-color:#FDBA74; color:#9A3412; }
+  .focus-bar .fx-btn:disabled{ opacity:.45; box-shadow:none; }
+  @container stage (max-width: 820px){ .focus-bar .fx-left{ display:none; } }
+  html.orient-portrait .focus-bar .fx-left{ display:none; }
+  html.orient-portrait .focus-bar .fx-btn{ height:40px; padding:0 9px; font-size: clamp(11.5px, 3.1cqw, 15px); border-width:2.5px; }
+  html.orient-portrait .focus-bar .fx-progress{ min-height:38px; font-size: clamp(13px, 3.6cqw, 18px); padding: 0 9px; }
+  html.orient-portrait .focus-bar .fp-dot{ width:11px; height:11px; }
+
+  /* 세로 폰: 상단 알약·탭을 조금 더 크고 또렷하게 */
+  html.orient-portrait .topbar .pill{ height:34px; padding:0 8px; font-size: clamp(11px, 2.8cqw, 15px); border-width:2px; }
+  html.orient-portrait .topbar .focus-bar .fx-btn{ height:42px; padding:0 10px; font-size: clamp(12px, 3.2cqw, 15px); border-width:2.5px; }
+  html.orient-portrait .topbar .focus-bar .fx-progress{ min-height:42px; }
+  html.orient-portrait .topbar .tab-btn{ height:38px; font-size: clamp(11px, 3cqw, 16px); }
+  html.orient-portrait .status-badge{ padding:0 8px; gap:.26rem; }
+  html.orient-portrait .status-badge .sb-item + .sb-item{ padding-left:.26rem; }
+
+  /* ── (3) 말놀이 단계 안내: 진행 점 · 안내 문구 · 남은 카드 강조 ── */
+  .baby-head .baby-progress{ display:flex; align-items:center; justify-content:center; gap:.5rem; flex-wrap:wrap; margin-top:.12rem; }
+  .baby-head .baby-progress .bp-dots{ display:inline-flex; align-items:center; gap:.28rem; }
+  .bp-dot{ display:inline-block; width: clamp(14px, 3cqh, 22px); height: clamp(14px, 3cqh, 22px); border-radius:50%; border:3px solid #38BDF8; background:#fff; }
+  .bp-dot.on{ background:#F59E0B; border-color:#D97706; box-shadow:0 0 0 3px rgba(245,158,11,.22); }
+  .baby-head .baby-progress .baby-sub{ font-family:'Jua',sans-serif; font-size: clamp(.88rem, 2.55cqh, 1.25rem); color:#075985; }
+  .baby-card.next-hint{ border-color:#F59E0B; animation: babyHint 1.15s ease-in-out infinite; }
+  .baby-card.next-hint::after{ content:'톡! 👆'; position:absolute; top: clamp(8px, 1.5cqh, 16px); left: clamp(8px, 1.1cqw, 16px); background:#F59E0B; color:#fff; font-family:'Jua',sans-serif; font-size: clamp(.82rem, 2.4cqh, 1.2rem); line-height:1.1; padding:.14rem .55rem; border-radius:999px; box-shadow:0 2px 0 rgba(180,83,9,.3); }
+  @keyframes babyHint{ 0%,100%{ border-color:#F59E0B; box-shadow:0 8px 20px rgba(14,116,144,.14), 0 0 0 0 rgba(245,158,11,.6); } 50%{ border-color:#FBBF24; box-shadow:0 8px 20px rgba(14,116,144,.14), 0 0 0 12px rgba(245,158,11,0); } }
+  .baby-foot .btn.baby-next-big{ min-height: clamp(52px, 10cqh, 68px); padding: 0 clamp(18px, 2.4cqw, 34px); font-size: clamp(1rem, 2.9cqh, 1.35rem); border-width:3px; border-radius:999px; }
+  html.orient-portrait .baby-head .baby-progress .baby-sub{ font-size: clamp(.94rem, 4.1cqw, 1.2rem); }
+  html.orient-portrait .baby-foot .btn.baby-next-big{ min-height:52px; }
+  html.orient-portrait .baby-card.next-hint::after{ font-size: clamp(.8rem, 3.6cqw, 1.05rem); }
+
+  /* ── (4) 큰 메뉴 허브: "다음 뭐 할까?" 큰 아이콘 카드 ── */
+  .hub-wrap{ flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap: clamp(6px, 1.4cqh, 16px); }
+  .study-done-panel .hub-wrap{ flex:0 0 auto; }
+  .hub-title{ font-family:'Jua',sans-serif; font-size: clamp(1.1rem, 3.4cqh, 1.85rem); color:#0C4A6E; text-align:center; }
+  .hub-grid{ width:100%; max-width: min(96%, 880px); display:grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(8px, 1.5cqw, 18px); }
+  .hub-card{ position:relative; display:flex; align-items:center; justify-content:center; gap: clamp(8px, 1.1cqw, 16px); min-height: clamp(76px, 16cqh, 132px); padding: clamp(8px, 1.5cqh, 16px) clamp(10px, 1.4cqw, 20px); border-radius: 1.4rem; border:3px solid var(--line); background: var(--panel); box-shadow: var(--shadow); cursor:pointer; font-family:'Jua',sans-serif; text-align:left; }
+  .hub-card:active{ transform: translateY(2px) scale(.985); }
+  .hub-card .hub-ico{ font-size: clamp(2rem, 6.8cqh, 3.4rem); line-height:1; flex:0 0 auto; }
+  .hub-card .hub-txt{ display:flex; flex-direction:column; gap:.16rem; min-width:0; }
+  .hub-card .hub-lbl{ font-size: clamp(1.05rem, 3.2cqh, 1.65rem); color: var(--ink); line-height:1.1; white-space:nowrap; }
+  .hub-card .hub-sub{ font-family:'Pretendard',sans-serif; font-weight:700; font-size: clamp(.72rem, 2cqh, .96rem); color: var(--muted); line-height:1.15; }
+  .hub-card.reward{ background: linear-gradient(180deg,#FDE68A,#F59E0B); border-color:#FBBF24; box-shadow: 0 .45rem 0 rgba(180,83,9,.35); animation: hubGlow 1.6s ease-in-out infinite; }
+  .hub-card.reward .hub-lbl{ color:#7C2D12; }
+  .hub-card.reward .hub-sub{ color:#9A3412; }
+  .hub-card.glow{ border-color:#F59E0B; background: linear-gradient(180deg,#FFFBEB,#FEF3C7); }
+  .hub-card.glow .hub-sub{ color:#B45309; }
+  @keyframes hubGlow{ 0%,100%{ box-shadow:0 .45rem 0 rgba(180,83,9,.35), 0 0 0 0 rgba(251,191,36,.55); } 50%{ box-shadow:0 .45rem 0 rgba(180,83,9,.35), 0 0 0 12px rgba(251,191,36,0); } }
+  html.orient-portrait .hub-grid{ max-width:100%; gap:8px; }
+  html.orient-portrait .hub-card{ min-height: 84px; padding: 8px 8px; gap:6px; border-radius:1.1rem; }
+  html.orient-portrait .hub-card .hub-ico{ font-size: clamp(1.6rem, 8cqw, 2.6rem); }
+  html.orient-portrait .hub-card .hub-lbl{ font-size: clamp(.94rem, 4.4cqw, 1.25rem); white-space:normal; }
+  html.orient-portrait .hub-card .hub-sub{ font-size: clamp(.62rem, 2.9cqw, .82rem); }
+  /* 오늘 완료 축하(보물상자) 안의 허브: 4장을 한 줄(가로)로 컴팩트하게 */
+  .overlay-card .hub-wrap{ flex:0 0 auto; gap: clamp(4px, .9cqh, 10px); }
+  .overlay-card .hub-grid{ max-width:100%; grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(5px, .8cqw, 10px); }
+  .overlay-card .hub-card{ min-height: 64px; padding: 6px 5px; gap:5px; border-radius:1rem; border-width:2.5px; flex-direction:column; text-align:center; }
+  .overlay-card .hub-card .hub-ico{ font-size: clamp(1.35rem, 4.2cqh, 2rem); }
+  .overlay-card .hub-card .hub-lbl{ font-size: clamp(.78rem, 2.15cqh, 1rem); white-space:normal; }
+  .overlay-card .hub-card .hub-sub{ font-size: clamp(.58rem, 1.6cqh, .74rem); }
+  html.orient-portrait .overlay-card .hub-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  html.orient-portrait .overlay-card .hub-card{ min-height:64px; }
 </style>
 </head>
 <body>
 <div id="stage">
 <div class="app">
-  <header class="topbar">
+  <header class="topbar" id="topbar">
     <div class="brand">
       <img class="brand-img brand-logo" src="assets/img/icon_mallang.png" alt="말랑배움 로고" />
       <div>
@@ -2003,13 +2095,26 @@
       <button class="tab-btn orient-tab" id="orientBtn" type="button" title="화면 방향 전환 (자동 → 가로 → 세로)">🔄 자동</button>
     </nav>
     <div class="hbadges">
+      <div class="pill static status-badge" id="statusBadge" title="별 · 티켓 · 물고기">
+        <span class="sb-item" title="별">⭐ <b id="starBadge">0</b></span>
+        <span class="sb-item" title="낚시 티켓">🎟️ <b id="ticketBadge">0</b></span>
+        <span class="sb-item" title="물고기">🐟 <b id="fishBadge">0</b></span>
+      </div>
       <button class="pill profile-pill" id="profileBtn">🦕 첫째 · 키즈</button>
-      <button class="pill" id="speedBtn">🔊 0.85배속</button>
-      <div class="pill static">⭐ <span id="starBadge">0</span></div>
-      <div class="pill static">🎟️ <span id="ticketBadge">0</span></div>
-      <div class="pill static">🐟 <span id="fishBadge">0</span></div>
       <span class="nav-group" id="navGroup"><button class="pill nav-pill" id="navBackBtn" type="button" title="직전 화면으로 돌아가기">◀ 뒤로</button><button class="pill nav-pill" id="navHomeBtn" type="button" title="모험 홈으로 가기">🏠 홈</button></span>
       <button class="pill" id="parentBtn">🔒 부모</button>
+    </div>
+    <div class="focus-bar" id="focusBar" aria-hidden="true">
+      <div class="fx-left">
+        <img class="brand-img fx-logo" src="assets/img/icon_mallang.png" alt="" />
+        <span class="fx-title" id="fxTitle"></span>
+      </div>
+      <span class="fx-progress" id="fxProgress"></span>
+      <div class="fx-actions">
+        <button class="pill nav-pill fx-btn" id="fxBack" type="button" title="직전 화면으로 돌아가기">◀ 뒤로</button>
+        <button class="pill nav-pill fx-btn" id="fxHome" type="button" title="모험 홈으로 가기">🏠 홈</button>
+        <button class="pill fx-btn fx-parent" id="fxParent" type="button">🔒 부모</button>
+      </div>
     </div>
   </header>
   <main class="main" id="main"></main>
@@ -5358,13 +5463,12 @@
     });
     const thNow = themeOfDay(state.day);
     $('#brandSub').textContent = tier === 'baby' ? ('🍼 ' + currentProfile.name + '의 놀이 시간 · ' + thNow.icon + ' ' + thNow.name) : ('Day ' + state.day + ' · ' + thNow.icon + ' ' + thNow.name + ' · 🪜 ' + curStageInfo(activeSubj || 'hangul', state.day).label);
-    $('#profileBtn').textContent = (currentProfile.avatar || '🦕') + ' ' + currentProfile.name + ' · ' + TIER_INFO[tier].name;
+    $('#profileBtn').innerHTML = `<span class="pf-av">${esc(currentProfile.avatar || '🦕')}</span> <span class="pf-name">${esc(currentProfile.name)}</span><span class="pf-tier"> · ${esc(TIER_INFO[tier].name)}</span>`;
     $('#starBadge').textContent = state.stars;
     $('#ticketBadge').textContent = unlimited() ? '∞' : state.tickets;
     $('#fishBadge').textContent = state.fishTotal;
-    $('#speedBtn').textContent = '🔊 ' + getSpeed() + '배속';
     $('#parentBtn').textContent = tab === 'parent' ? '👶 아이 모드' : '🔒 부모';
-    $('#speedBtn').classList.toggle('hidden', false);
+    const fxp = document.getElementById('fxParent'); if (fxp) fxp.textContent = tab === 'parent' ? '👶 아이 모드' : '🔒 부모';
   }
 
   function go(newTab, subj){
@@ -5391,6 +5495,12 @@
   function updateNavButtons(){
     const b = $('#navBackBtn'); if (b) b.disabled = !(hasOpenModal() || navStack.length > 0 || !!currentGame || tab !== 'home');
     const h = $('#navHomeBtn'); if (h) h.disabled = (tab === 'home' && !currentGame && !hasOpenModal());
+    /* v4.1.0: 집중 바의 뒤로/홈도 같은 상태를 따른다 (말놀이는 이전 친구/오늘 친구로 이동) */
+    if (focusState.on){
+      const fb = document.getElementById('fxBack'); const fh = document.getElementById('fxHome');
+      if (focusState.mode === 'baby'){ if (fb) fb.disabled = false; if (fh) fh.disabled = false; }
+      else { if (fb) fb.disabled = (b ? b.disabled : false); if (fh) fh.disabled = (h ? h.disabled : false); }
+    }
   }
   function closeTopModal(){
     const sp = $('#petSpeciesModal'); if (sp) { const b = $('#speciesCloseBtn', sp); if (b) b.click(); else sp.remove(); return true; }
@@ -5449,6 +5559,7 @@
     lastNav = { tab: tab, game: currentGame || null, subj: activeSubj, key: vk };
     if (vk !== lastViewKey){ lastViewKey = vk; const appEl = document.querySelector('.app'); if (appEl) { try { appEl.scrollTop = 0; } catch(e){} } main.scrollTop = 0; }
     document.documentElement.classList.remove('onboarding');
+    focusState = { on:false, mode:'', title:'', progressHtml:'' }; applyFocusUI();
     try { petObj(); } catch(e){}
     syncHeader(); updateNavButtons();
     main.innerHTML = '';
@@ -5486,23 +5597,147 @@
     { id:'car', ono:'부릉부릉!', audio:'audio/ono_car.mp3' }
   ];
   let babyPairIdx = null;
+  let babyToken = 0;
+
+  /* ══════════════ v4.1.0: 집중 모드 바 · 큰 메뉴 허브 · 말놀이 단계 안내 ══════════════ */
+  let focusState = { on:false, mode:'', title:'', progressHtml:'' };
+  function applyFocusUI(){
+    const tb = document.querySelector('.topbar');
+    if (tb) tb.classList.toggle('focus', !!focusState.on);
+    document.documentElement.classList.toggle('focus-mode', !!focusState.on);
+    const bar = document.getElementById('focusBar');
+    if (bar) bar.setAttribute('aria-hidden', focusState.on ? 'false' : 'true');
+    const t = document.getElementById('fxTitle'); if (t) t.textContent = focusState.title || '';
+    const p = document.getElementById('fxProgress'); if (p) p.innerHTML = focusState.progressHtml || '';
+    updateNavButtons();
+  }
+  function setFocusUI(on, mode, title, progressHtml){
+    focusState = { on: !!on, mode: mode || '', title: title || '', progressHtml: progressHtml || '' };
+    applyFocusUI();
+  }
+  function focusBack(){
+    if (focusState.mode === 'baby'){
+      const pairs = Math.ceil(BABY_CARDS.length / 2);
+      if (babyPairIdx === null) babyPairIdx = (Math.max(1, state.day) - 1) % pairs;
+      babyPairIdx = (babyPairIdx - 1 + pairs) % pairs;
+      renderBabyPlay();
+      return;
+    }
+    handleAppBack();
+  }
+  function focusHome(){
+    if (focusState.mode === 'baby'){ babyPairIdx = null; goHomeDirect(); return; }
+    goHomeDirect();
+  }
+
+  /* 큰 메뉴 허브 — 카드 순서는 항상 보상 → 다음 → 게임방 → 공룡 → 모험 지도 로 일관 */
+  const HUB_ORDER = ['reward', 'next', 'games', 'pet', 'map'];
+  function hubCardHtml(c){
+    return `<button class="hub-card hub-${c.key} ${c.cls || ''}" ${c.id ? `id="${c.id}"` : ''} data-hub="${c.key}" type="button">
+      <span class="hub-ico">${c.icon}</span>
+      <span class="hub-txt"><span class="hub-lbl">${c.label}</span>${c.sub ? `<span class="hub-sub">${c.sub}</span>` : ''}</span>
+    </button>`;
+  }
+  function hubGridHtml(cards){
+    return `<div class="hub-grid" id="hubGrid">${HUB_ORDER.map(k => cards.find(c => c.key === k)).filter(Boolean).map(hubCardHtml).join('')}</div>`;
+  }
+  function wireHub(root, handlers){
+    $$('.hub-card', root).forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.hub;
+      playSfx('click');
+      try { if (handlers && handlers[k]) handlers[k](b); } catch(e){}
+    }));
+  }
+  function hubTicketSub(){
+    if (unlimited()) return '무제한 자유 놀이!';
+    return state.tickets > 0 ? ('티켓 ' + state.tickets + '장으로 놀기!') : '공부하면 티켓을 받아요';
+  }
+  function hubCardsFor(kind, opt){
+    opt = opt || {};
+    const gamesGlow = (unlimited() || state.tickets > 0);
+    const games = { key:'games', icon:'🎮', label:'게임방', sub: hubTicketSub(), cls: gamesGlow ? 'glow' : '' };
+    const pet = { key:'pet', icon:'🦕', label:'공룡 친구', sub:'무료로 놀기' };
+    const map = { key:'map', icon:'🗺️', label:'모험 지도', sub:'Day ' + state.day + ' · 홈으로', id: opt.mapId || '' };
+    if (kind === 'baby') return [
+      { key:'reward', icon:'🎁', label:'오늘 놀이 보상', sub:'보물상자를 열어 봐요!', cls:'reward', id:'hubRewardBtn' },
+      { key:'next', icon:'🔄', label:'다른 친구', sub:'새 친구를 만나요', id:'hubNextBtn' },
+      games, pet
+    ];
+    if (kind === 'study'){
+      const nx = opt.next || (SUBJECTS.find(x => getEnabled()[x.key]) || SUBJECTS[0]);
+      return [
+        { key:'next', icon:'📖', label:'다음 학습 ▶', sub: nx.icon + ' ' + esc(nx.name) + ' 이어서', cls:'primary', id:'hubNextBtn' },
+        games, pet, map
+      ];
+    }
+    return [
+      { key:'next', icon:'📖', label:'다음 학습', sub:'Day ' + state.day + ' 시작 ▶', id:'ovNextStudy' },
+      games, pet, map
+    ];
+  }
+
+  /* 말놀이 단계 안내 */
+  function babyGuideText(tapped, total){
+    if (tapped <= 0) return `카드를 ${total}장 모두 톡! 눌러 봐요 (0/${total})`;
+    if (tapped >= total) return `와~ 다 들었어! 이제 뭐 할까? (${total}/${total})`;
+    return `잘했어! 나머지 친구도 톡! (${tapped}/${total})`;
+  }
+  function babyDotsHtml(tapped, total, cls){
+    const dots = Array.from({ length: total }, (_, i) => `<i class="bp-dot ${i < tapped ? 'on' : ''}"></i>`).join('');
+    return `<span class="bp-dots ${cls || ''}" aria-label="${tapped}/${total}">${dots}</span>`;
+  }
+  function babyTodayState(pair){
+    const cur = lsGetJSON('k1_baby_today', { date: '', ids: [] });
+    const todays = (cur.date === dateKey()) ? (cur.ids || []) : [];
+    const tapped = pair.filter(c => todays.includes(c.id)).length;
+    return { todays, tapped, total: pair.length, allTapped: pair.length > 0 && tapped >= pair.length };
+  }
+  function babyFocusProgress(st){
+    return babyDotsHtml(st.tapped, st.total, 'fx-dots') + `<b>${st.tapped}/${st.total}</b>`;
+  }
+  function updateBabyProgressDom(st){
+    const view = document.querySelector('.baby-view'); if (!view) return;
+    view.dataset.babyStep = String(st.tapped);
+    const guide = document.getElementById('babyGuide'); if (guide) guide.textContent = babyGuideText(st.tapped, st.total);
+    const dots = view.querySelector('.bp-dots-main');
+    if (dots){
+      dots.setAttribute('aria-label', st.tapped + '/' + st.total);
+      dots.querySelectorAll('.bp-dot').forEach((d, i) => d.classList.toggle('on', i < st.tapped));
+    }
+    $$('.baby-card', view).forEach(card => {
+      const id = card.dataset.baby; const on = st.todays.includes(id);
+      card.classList.toggle('on', on);
+      card.classList.toggle('next-hint', !st.allTapped && st.tapped >= 1 && !on);
+      let badge = card.querySelector('.bc-badge');
+      if (on && !badge){ badge = document.createElement('span'); badge.className = 'bc-badge'; badge.textContent = '⭐'; card.appendChild(badge); }
+      if (!on && badge) badge.remove();
+    });
+    const prog = document.getElementById('fxProgress');
+    if (prog) prog.innerHTML = babyFocusProgress(st);
+    focusState.progressHtml = babyFocusProgress(st);
+  }
+
   function renderBabyPlay(){
+    const tok = ++babyToken;
     const pairs = Math.ceil(BABY_CARDS.length / 2);
     if (babyPairIdx === null) babyPairIdx = (Math.max(1, state.day) - 1) % pairs;
     const pair = BABY_CARDS.slice(babyPairIdx * 2, babyPairIdx * 2 + 2);
-    const cur = lsGetJSON('k1_baby_today', { date: '', ids: [] });
-    const todays = (cur.date === dateKey()) ? cur.ids : [];
-    const allTapped = pair.length && pair.every(c => todays.includes(c.id));
+    const st = babyTodayState(pair);
     const nm = currentProfile ? currentProfile.name : '아기';
+    if (st.allTapped) { renderBabyHub(pair, nm); return; }
+    const hintOn = (st.tapped === 1);
     main.innerHTML = `
-      <div class="view baby-view">
+      <div class="view baby-view" data-baby-step="${st.tapped}" data-baby-total="${st.total}">
         <div class="baby-head">
           <div class="baby-title">🍼 ${esc(nm)}의 말놀이</div>
-          <div class="baby-sub">큰 사진을 손가락으로 톡! 눌러서 소리를 들어 봐요</div>
+          <div class="baby-progress">
+            ${babyDotsHtml(st.tapped, st.total, 'bp-dots-main')}
+            <div class="baby-sub" id="babyGuide">${babyGuideText(st.tapped, st.total)}</div>
+          </div>
         </div>
         <div class="baby-cards">
-          ${pair.map(c => { const o = objOf(c.id); const on = todays.includes(c.id);
-            return `<button class="baby-card ${on ? 'on' : ''}" data-baby="${c.id}" type="button">
+          ${pair.map(c => { const o = objOf(c.id); const on = st.todays.includes(c.id); const hint = hintOn && !on;
+            return `<button class="baby-card ${on ? 'on' : ''} ${hint ? 'next-hint' : ''}" data-baby="${c.id}" type="button">
               ${sprHtml(c.id, 'bc-photo')}
               <span class="bc-ono">${c.ono}</span>
               <span class="bc-name">${o.ko} <small>${o.en}</small></span>
@@ -5510,17 +5745,15 @@
             </button>`; }).join('')}
         </div>
         <div class="baby-foot">
-          <button class="btn" id="babyNextBtn" type="button">🔄 다른 친구</button>
-          <button class="btn blue" id="babyGamesBtn" type="button">🎮 게임방</button>
-          <button class="btn green" id="babyPetBtn" type="button">🦕 내 공룡 친구 (무료)</button>
-          ${allTapped ? '<button class="go-btn" id="babyRewardBtn" type="button">🎁 오늘 놀이 보상</button>' : ''}
+          <button class="btn baby-next-big" id="babyNextBtn" type="button">🔄 다른 친구</button>
         </div>
       </div>`;
+    setFocusUI(true, 'baby', '🍼 ' + nm + '의 말놀이', babyFocusProgress(st));
     $$('.baby-card', main).forEach(card => card.addEventListener('click', () => {
       const id = card.dataset.baby; const c = BABY_CARDS.find(x => x.id === id); if (!c) return;
       playSfx('pop', .8);
       const curNow = lsGetJSON('k1_baby_today', { date: '', ids: [] });
-      const ids = (curNow.date === dateKey()) ? curNow.ids.slice() : [];
+      const ids = (curNow.date === dateKey()) ? (curNow.ids || []).slice() : [];
       if (!ids.includes(id)) ids.push(id);
       lsSetJSON('k1_baby_today', { date: dateKey(), ids });
       card.classList.add('on');
@@ -5528,13 +5761,45 @@
       const r = card.getBoundingClientRect(); fxBurst(r.left + r.width / 2, r.top + r.height / 3, 30);
       playSeq([{ src: c.audio, gap: 280 }, { src: 'audio/ko_w_' + id + '.mp3', gap: 200 }, { src: 'audio/en_w_' + id + '.mp3', gap: 120 }, { src: pick(['audio/praise_goodjob.mp3', 'audio/praise_great.mp3', 'audio/praise_awesome.mp3']) }]);
       cheerPop(c.ono);
-      const now = new Set(ids);
-      if (pair.every(x => now.has(x.id))) { setTimeout(() => { if (tab === 'home' || tab === 'study') renderBabyPlay(); }, 850); }
+      const now = babyTodayState(pair);
+      updateBabyProgressDom(now);
+      if (now.allTapped) {
+        /* 2/2 완료: 기분 좋은 효과음·반짝 효과와 함께 큰 메뉴 허브로 자연스럽게 전환 */
+        playSfx('star'); try { waSfx('fanfare'); } catch(e){}
+        fxBurst(SW * .5, SH * .34, 70, { power: 1.15 });
+        setTimeout(() => { if (tok === babyToken && (tab === 'home' || tab === 'study')) renderBabyPlay(); }, 1000);
+      }
     }));
     $('#babyNextBtn').addEventListener('click', () => { playSfx('click'); babyPairIdx = (babyPairIdx + 1) % pairs; renderBabyPlay(); });
-    $('#babyGamesBtn').addEventListener('click', () => { playSfx('click'); currentGame = null; go('games'); });
-    const bpb = $('#babyPetBtn'); if (bpb) bpb.addEventListener('click', () => { playSfx('click'); currentGame = 'pet'; go('games'); });
-    const rw = $('#babyRewardBtn'); if (rw) rw.addEventListener('click', () => { playSfx('click'); completeDay(); });
+  }
+
+  function renderBabyHub(pair, nm){
+    const total = pair.length;
+    main.innerHTML = `
+      <div class="view baby-view baby-hub-view" data-baby-step="${total}" data-baby-total="${total}">
+        <div class="baby-head">
+          <div class="baby-title">🍼 ${esc(nm)}의 말놀이</div>
+          <div class="baby-progress">
+            ${babyDotsHtml(total, total, 'bp-dots-main')}
+            <div class="baby-sub" id="babyGuide">${babyGuideText(total, total)}</div>
+          </div>
+        </div>
+        <div class="hub-wrap" id="babyHub">
+          <div class="hub-title">🎉 다음 뭐 할까?</div>
+          ${hubGridHtml(hubCardsFor('baby'))}
+        </div>
+      </div>`;
+    setFocusUI(true, 'baby', '🍼 ' + nm + '의 말놀이', babyDotsHtml(total, total, 'fx-dots') + `<b>${total}/${total}</b>`);
+    wireHub(main, {
+      reward: () => {
+        /* 오늘의 놀이 보상: 누른 카드 기록을 비워 다음 놀이도 0/2부터 시작 */
+        lsSetJSON('k1_baby_today', { date: dateKey(), ids: [] });
+        completeDay();
+      },
+      next: () => { babyPairIdx = (babyPairIdx + 1) % Math.ceil(BABY_CARDS.length / 2); renderBabyPlay(); },
+      games: () => { currentGame = null; go('games'); },
+      pet: () => { currentGame = 'pet'; go('games'); }
+    });
   }
 
   function renderHome(){
@@ -5760,6 +6025,7 @@
           <button class="btn" id="previewSkipBtn" type="button">건너뛰고 바로 문제 풀기 →</button>
         </div>
       </div>`;
+    setFocusUI(true, 'study', subj.icon + ' ' + subj.name + ' · Day ' + state.day, '<span class="fx-prog-ico">' + subj.icon + '</span><b>0/' + total + '</b>');
     $$('.subj-pill', main).forEach(b => b.addEventListener('click', () => {
       playSfx('click'); activeSubj = b.dataset.subj; sessionStorage.setItem('k1_subj', activeSubj); syncHeader(); renderStudy();
     }));
@@ -5930,6 +6196,8 @@
           <div class="explain-zone" id="explainZone"></div>
         </section>
       </div>`;
+
+    setFocusUI(true, 'study', subj.icon + ' ' + subj.name + ' · Day ' + state.day, '<span class="fx-prog-ico">' + subj.icon + '</span><b>' + (st.idx + 1) + '/' + st.total + '</b>');
 
     // ── 아래 답 구역
     const zone = $('#answerZone');
@@ -7187,24 +7455,26 @@
     const enabled = getEnabled();
     const next = SUBJECTS.find(x => enabled[x.key] && !state.cleared[x.key]);
     main.innerHTML = `
-      <div class="view" style="display:flex;align-items:center;justify-content:center">
-        <div class="panel" style="max-width:min(92cqw,720px); width:100%; align-items:center; text-align:center; gap:clamp(4px,1cqh,10px); padding-block: clamp(10px,2.4cqh,24px)">
-          <img src="assets/img/mascot_dino.webp" style="height:clamp(80px,24cqh,180px);width:auto" alt="">
-          <h2 class="disp" style="margin:0;font-size:clamp(1.4rem,4.6cqh,2.3rem)">${s.icon} ${s.name} 챕터 완료! 🎉</h2>
-          <p style="margin:0;color:var(--muted);font-size:clamp(.85rem,2.4cqh,1.1rem)">${esc(vocative(kidName()))}, ${total}문제를 모두 풀었어요! 정말 대단해요 ⭐</p>
-          <div style="display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.4rem">
-            ${next ? `<button class="go-btn" id="nextSubjBtn">${next.icon} 다음은 ${next.name} ▶</button>` : ''}
-            <button class="btn blue" id="toFishBtn">🎣 보상 낚시터</button>
-            <button class="btn" id="toHomeBtn">🏠 오늘의 모험</button>
+      <div class="view study-done-view" style="display:flex;align-items:center;justify-content:center">
+        <div class="panel study-done-panel" style="max-width:min(94cqw,860px); width:100%; align-items:center; text-align:center; gap:clamp(3px,.9cqh,10px); padding-block: clamp(8px,2cqh,20px)">
+          <img src="assets/img/mascot_dino.webp" style="height:clamp(58px,16cqh,140px);width:auto" alt="">
+          <h2 class="disp" style="margin:0;font-size:clamp(1.3rem,4.2cqh,2.2rem)">${s.icon} ${s.name} 챕터 완료! 🎉</h2>
+          <p style="margin:0;color:var(--muted);font-size:clamp(.85rem,2.3cqh,1.1rem)">${esc(vocative(kidName()))}, ${total}문제를 모두 풀었어요! 정말 대단해요 ⭐</p>
+          <div class="hub-wrap" id="studyHub">
+            <div class="hub-title">🤔 다음 뭐 할까?</div>
+            ${hubGridHtml(hubCardsFor('study', { next }))}
           </div>
         </div>
       </div>`;
+    setFocusUI(true, 'study', '🎉 ' + s.name + ' 완료', '<span class="fx-prog-ico">' + s.icon + '</span><b>' + total + '/' + total + '</b>');
     playSfx('fanfare'); fxBurst(SW * .5, SH * .36, 70, { power: 1.2 });
     playSeq([{ src:'audio/c_star.mp3', gap:150 }, { src:'audio/c_cheer2.mp3' }]);
-    $$('.subj-pill', main).forEach(()=>{});
-    const ns = $('#nextSubjBtn'); if (ns) ns.addEventListener('click', () => { playSfx('click'); go('study', next.key); });
-    $('#toFishBtn').addEventListener('click', () => { playSfx('click'); go('fishing'); });
-    $('#toHomeBtn').addEventListener('click', () => { playSfx('click'); go('home'); });
+    wireHub(main, {
+      next: () => { if (next) go('study', next.key); else go('home'); },
+      games: () => { currentGame = null; go('games'); },
+      pet: () => { currentGame = 'pet'; go('games'); },
+      map: () => { go('home'); }
+    });
   }
 
   /* ══════════════ day complete celebration ══════════════ */
@@ -7266,8 +7536,9 @@
               ${[1, 2, 3, 4, 5].map(n => `<button class="review-num" type="button" data-rn="${n}"><b>${n}</b><span>${D.NUM_KO[n]}</span><small>${D.NUM_EN[n]}</small></button>`).join('')}
             </div>
           </div>
-          <div class="overlay-row">
-            <button class="go-btn" id="ovGoHome">🏠 오늘의 모험으로</button>
+          <div class="hub-wrap" id="dayHubWrap">
+            <div class="hub-title">🎉 다음 뭐 할까?</div>
+            ${hubGridHtml(hubCardsFor('day', { mapId: 'ovGoHome' }))}
           </div>
         </div>`;
         playSfx('star'); playSeq(['audio/c_treasure.mp3']);
@@ -7285,7 +7556,12 @@
           b.animate([{ transform: 'scale(.94)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 360 });
           playSeq(biSeq([{ src: 'audio/ko_num_' + n + '.mp3', gap: 240 }, { src: 'audio/en_num_' + n + '.mp3' }]));
         }));
-        $('#ovGoHome', overlay).addEventListener('click', () => { playSfx('click'); overlay.remove(); go('home'); });
+        wireHub(overlay, {
+          next: () => { const en = getEnabled(); const nx = SUBJECTS.find(x => en[x.key]) || SUBJECTS[0]; overlay.remove(); go('study', nx.key); },
+          games: () => { overlay.remove(); currentGame = null; go('games'); },
+          pet: () => { overlay.remove(); currentGame = 'pet'; go('games'); },
+          map: () => { overlay.remove(); go('home'); }
+        });
         syncHeader();
       }, 700);
     });
@@ -10223,11 +10499,10 @@
     if (b.dataset.tab === 'games') { currentGame = null; go('games'); return; }
     go(b.dataset.tab);
   });
-  $('#speedBtn').addEventListener('click', () => {
-    speedIdx = (speedIdx + 1) % SPEEDS.length;
-    lsSet('k1_speed_idx', speedIdx); syncHeader(); playSfx('click');
-    toast('음성 속도 ' + getSpeed() + '배속');
-  });
+  /* v4.1.0: 음성 속도 토글은 부모 모드 안(🐢 음성 속도)으로 이동 — 상단 집중 바 버튼 */
+  const _fxb = $('#fxBack'); if (_fxb) _fxb.addEventListener('click', () => { playSfx('click'); focusBack(); });
+  const _fxh = $('#fxHome'); if (_fxh) _fxh.addEventListener('click', () => { playSfx('click'); focusHome(); });
+  const _fxp = $('#fxParent'); if (_fxp) _fxp.addEventListener('click', () => { $('#parentBtn').click(); });
   $('#parentBtn').addEventListener('click', () => {
     playSfx('click');
     if (tab === 'parent') { parentUnlocked = false; go('home'); return; }
@@ -10244,7 +10519,7 @@
   document.addEventListener('pointerdown', unlock, { once: true });
   // v3.6.0: 버튼 터치 손맛 — 눌림 바운스 + 아주 작은 톡 소리
   document.addEventListener('pointerdown', (e) => {
-    const t = e.target && e.target.closest && e.target.closest('.btn, .opt-btn, .go-btn, .mini-chip, .day-node, .mission-card, .game-card, .preview-card, .baby-card, .compare-card, .subj-pill, .map-page');
+    const t = e.target && e.target.closest && e.target.closest('.btn, .opt-btn, .go-btn, .mini-chip, .day-node, .mission-card, .game-card, .preview-card, .baby-card, .compare-card, .subj-pill, .map-page, .hub-card');
     if (!t) return;
     t.classList.remove('tapped'); void t.offsetWidth; t.classList.add('tapped');
     setTimeout(() => t.classList.remove('tapped'), 240);
